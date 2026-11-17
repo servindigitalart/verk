@@ -1,63 +1,33 @@
 # 26 · Publicador de Instagram
 
-> Estado al 2026-11-11: **operación automática diaria autorizada.** El cron de `social.yml` está activo y `SOCIAL_ENABLED=true` (interruptor general). Cada ejecución programada genera, valida, guarda en Drive y publica a la hora exacta, sin aprobación humana. Si una pieza no pasa la validación, no se publica: el error queda en su manifest y los demás horarios siguen. El workflow `social-publish-ready` se conserva para publicar a mano una pieza `ready`.
+> Estado al 2026-11-17: **operación automática diaria con el director de arte autónomo (Lean).** El cron de `social.yml` está activo y `SOCIAL_ENABLED=true`. Cada ejecución programada genera, valida, guarda en Drive y publica a la hora exacta, sin aprobación humana. Una pieza que no supera las puertas objetivas o la regla de calidad no se publica: queda `failed` en Drive con todas sus imágenes, y el horario se queda sin publicación (no hay respaldo con el sistema anterior). `social-publish-ready` se conserva para publicar a mano una pieza `ready`.
 
 ## 1. Qué hace
 
-En cada horario (08:00 y 13:00, imagen individual; 19:00, carrusel; hora de León, UTC−6 todo el año):
+En cada horario (08:00 y 13:00, imagen individual; 19:00, carrusel de 5 slides; hora de León, UTC−6 todo el año):
 
-1. Revisa el `manifest.json` del horario en Drive y no hace nada si ya está publicado.
-2. **Director** (`TEXT_MODEL`): elige `TEMA`, `OBJETIVO` y `SEGMENTO` con `00` y `05`, sin repetir los temas recientes.
-3. **Biblioteca, literal:** `01` (individual) o `02` → `03` (carrusel). El código solo sustituye las líneas de ENTRADA (`TEMA`, `OBJETIVO`, `SEGMENTO`, `HISTORIAL`, `NÚMERO DE SLIDES = 5`) y el `{{DOCUMENTO_MAESTRO}}` de `03`. El resto del prompt se envía byte a byte.
-4. **Lectura del formato fijo:**
-   - copy aprobado;
-   - prompt visual;
-   - `LOGO · ADJUNTAR` y `LOGO · USO`.
-
-   La tabla de verificación de `03` se aplica en código: copy, `▶ ADJUNTAR`, `ATTACHED` y `USE IN THIS IMAGE` deben ser literales. Si una respuesta sale fuera de formato, la ejecución se detiene (una sola ejecución editorial) y la respuesta original queda en el manifest.
-5. **Imagen** (`IMAGE_MODEL`, 1088×1360, `quality: high`, JPEG): prompt literal más los archivos oficiales de `public/images/` que pide su línea «▶ ADJUNTAR» (§3). El generador integra el logo. Si no hay logo adjunto, se usa `/images/generations`.
-6. Se reduce a 1080×1350 (misma proporción, sin recorte).
-7. **Sin composición posterior:** el logo se verifica con `checkLogo`, nunca se repara (§3).
-8. **Autoridad creativa: los prompts.** La imagen publicada es la del generador. Solo se valida lo objetivo; ningún modelo de IA tiene veto por interpretación visual.
-   - **Bloquea y regenera** (máximo 2 veces):
-     - archivo ilegible;
-     - proporción distinta de 4:5 (no se recorta ni se deforma);
-     - no es JPEG 1080×1350 ≤ 8 MB después del procesamiento;
-     - el copy aprobado no aparece en la imagen: comparación letra por letra con la transcripción, normalizando solo espacios.
-   - **Procesamiento determinista:**
-     - reescalado uniforme a 1080×1350 (Lanczos) y JPEG de calidad 95, 4:4:4;
-     - sin recortes, rellenos, repintado ni composición;
-     - si la imagen ya cumple, se conserva byte a byte.
-   - **Solo diagnóstico** (se guarda en `manifest.validation.diagnostics`, nunca rechaza):
-     - medición del logo (`checkLogo`);
-     - superficie dominante;
-     - observaciones de `VISION_MODEL` con `06` §8 y `04` §3, sin exigir precisión de píxeles ni buscar las barras del isotipo en el wordmark.
-9. Si una imagen sigue fallando tras 2 regeneraciones, la pieza queda `failed` y no se publica. Cada rechazo queda en `manifest.validation.rejections` y en `rechazos/` de Drive.
-   - **Antes de pagar imágenes también bloquean** (reglas objetivas de la biblioteca sobre el texto):
-     - formato de `01`/`02`/`03`;
-     - palabras prohibidas, hashtags y cifras en copy y caption (`05`);
-     - CTA solo en el último slide;
-     - superficies contiguas distintas (`06` §1);
-     - que existan los archivos de logo que nombra «▶ ADJUNTAR».
-   - `01`, `02` y `03` se ejecutan **una sola vez** por pieza.
-   - **Antes de publicar:** la secuencia debe estar completa (todas las imágenes, en orden).
-10. **Drive:** se guardan `original/` (salida de OpenAI), `final/` (la imagen publicada), `rechazos/`, `manifest.json` y, en carrusel, `hoja-de-contacto.jpg` (`04` §5).
-11. Espera a la hora exacta del horario.
-12. **Publicación:**
-    - comparte `final/*.jpg` («cualquiera con el enlace»);
-    - descarga sin autenticación `drive.usercontent.google.com/download?id=…` y exige bytes JPEG reales;
-    - crea los contenedores y espera `FINISHED` en todos;
-    - llama a `media_publish`;
-    - **verifica la publicación:** `GET /{media-id}` debe ser `IMAGE`, o `CAROUSEL_ALBUM` con 5 hijos. El permalink queda en el manifest. Si la verificación falla, no se republica: el workflow termina en rojo para revisión;
-    - **retira siempre el permiso público**, también si algo falla.
+1. Revisa el `manifest.json` del horario en Drive y no hace nada si ya está publicado (o, en el respaldo, si ya existe).
+2. **Editor** (`TEXT_MODEL`): elige tema y objetivo (sin repetir los temas recientes) y escribe el copy con `00` y `05`: titular y texto secundario por imagen; CTA y microcopy en el cierre (carrusel) o cuando el objetivo es conversión (individual). Sin microencabezados. Salida estructurada estricta; las reglas de copy (`05`), las cifras y el caption se comprueban en código **antes de pagar imágenes**.
+3. **Director de arte** (`TEXT_MODEL`, `08`): dos tratamientos divergentes, «encaje» y «comodín», con tesis visual, metáfora, lenguaje de la biblioteca, materia, paleta, luz, composición, firmas y plan de cada imagen. La memoria visual (manifests recientes) excluye los lenguajes recientes y prohíbe repetir metáforas y motivos. En el individual el concepto es de una sola imagen; nunca una slide suelta.
+4. **Exploración:** un boceto barato de la primera imagen de cada tratamiento (`low`, 768×960) → `exploracion/` en Drive.
+5. **Selección** (`VISION_MODEL`): comparación por pares con la rúbrica de `08`; los empates van al tratamiento más ambicioso.
+6. **Producción** (`high`, 1088×1360): la imagen final es una edición del boceto elegido (conserva la composición). En el carrusel, las slides 2–5 se generan en paralelo con la portada como referencia de **estilo** (no de composición).
+7. **Acabado determinista:** reducción a 1080×1350 (misma proporción) y **wordmark oficial compuesto desde `src/assets/brand/wordmark.svg`** en la esquina inferior que dejó libre la dirección (§3).
+8. **Puerta objetiva** (una llamada de visión para todas las imágenes, vistas a 390 px de ancho): copy letra por letra, texto no solicitado (encabezados, numeración, etiquetas), marcas tipo logo y marcas de terceros.
+9. **Crítico** (una llamada de visión): rúbrica de `08` con evidencia, anclas de calidad en `scripts/social/anchors/` y la huella visual para la memoria.
+10. **Refinamiento acotado:** como mucho 1 imagen (individual) o 2 (carrusel), solo por problemas objetivos o «mayores» del crítico, y solo si cabe en el presupuesto. Se vuelve a pasar la puerta por las imágenes refinadas y, si el motivo era del crítico, el crítico una vez más. La versión anterior queda en `rechazos/`.
+11. **Regla de publicación** (código, `creative.mjs decide`): todas las puertas superadas; ninguna dimensión ≤ 2; idea ≥ 4 e identidad ≥ 4 (y coherencia ≥ 4 en el carrusel); media ≥ 3.5. Si no se cumple: `failed`, sin publicar.
+12. **Drive:** `exploracion/`, `original/`, `final/`, `rechazos/`, `manifest.json` y, en carrusel, `hoja-de-contacto.jpg`.
+13. Espera a la hora exacta del horario y **publica** (sin cambios respecto a la versión anterior): comparte `final/*.jpg`, comprueba bytes JPEG públicos, crea los contenedores, `media_publish`, verifica (`IMAGE` o `CAROUSEL_ALBUM` con 5 hijos), guarda el permalink y **retira siempre el permiso público**.
 
 ## 2. Archivos
 
 | Archivo | Función |
 |---|---|
 | `scripts/social/run.mjs` | Orquestador y CLI: `--slot 0800\|1300\|1900 [--dry-run] [--now]` |
-| `scripts/social/library.mjs` | Carga y rellena `01`/`02`/`03`, lee sus salidas y arma el caption |
-| `scripts/social/logo.mjs` | Referencias oficiales (`public/images/`), lectura de `LOGO · USO`, `checkLogo` |
+| `scripts/social/creative.mjs` | Director de arte autónomo: editor, dirección, bocetos, selección, producción, wordmark, puerta, crítico, refinamiento, regla de publicación, memoria |
+| `docs/creative-prompts/08-DIRECCION-DE-ARTE.md` | Núcleo de identidad, licencia editorial, firmas, biblioteca de lenguajes y rúbrica (el código las envía literales) |
+| `scripts/social/anchors/` | Anclas del crítico: sistema anterior (nivel 2) y carrusel Lean del 2026-11-13 (nivel 4 de calidad, no de estilo) |
 | `scripts/social/validate.mjs` | Imagen, copy, caption, comparación de texto, URL pública |
 | `scripts/social/openai.mjs` | Verificación de modelos, imágenes, Responses, costo por llamada |
 | `scripts/social/instagram.mjs` | Contenedores, estado, individual, carrusel, conciliación |
@@ -67,71 +37,38 @@ En cada horario (08:00 y 13:00, imagen individual; 19:00, carrusel; hora de Leó
 | `scripts/social/drive-check.mjs` | Prueba de conexión con Drive (E2), sin OpenAI ni Instagram |
 | `.github/workflows/social-drive-check.yml` | Manual: prueba de Drive con los tres secretos de Google |
 | `.github/workflows/social-publish-ready.yml` | Manual: publica una pieza ya `ready`, con confirmación escrita; nunca genera |
-| `scripts/social/social.test.mjs` | 25 pruebas con red simulada |
-| `.github/workflows/social.yml` | Solo `workflow_dispatch`; cron comentado |
+| `scripts/social/social.test.mjs` | 38 pruebas con red y OpenAI simulados (se ejecutan antes de cada generación en CI) |
+| `.github/workflows/social.yml` | Cron de los tres horarios + respaldos, y ejecución manual |
 
 Sin dependencias nuevas ni cambios en `package.json`. `sharp` llega como dependencia de Astro: si Astro dejara de traerlo, habría que declararlo.
 
-## 3. Logo: integrado por el generador, verificado (nunca reparado)
+## 3. Identidad: wordmark oficial y marcas
 
-- **Referencias oficiales:** el generador recibe como imagen de referencia, en `/v1/images/edits` (`images[]`), los archivos originales que nombra la línea «▶ ADJUNTAR AL GENERADOR» de cada prompt:
+- **Wordmark:** nunca lo dibuja el generador. El código lo compone desde `src/assets/brand/wordmark.svg` (220 px de ancho en 1080, margen 48 px) en la esquina inferior planificada. Mide la esquina **antes** de componer: color medio, contraste y ocupación (desviación tras desenfoque, que ignora el grano de papel y detecta objetos).
+  - Color: **ink** si alcanza el mínimo (sobre cream, violet, lime y tonos medios); **cream** solo donde ink no llega (fondos oscuros).
+  - Mínimo de contraste **3:1**. Un logotipo no es texto: WCAG 1.4.3 exime a los logotipos, y 3:1 es el criterio de objetos gráficos (1.4.11). El umbral de 4.5:1 de texto normal no se aplica.
+  - Ocupación ≤ 24. Calibrado con el carrusel del 2026-11-13: violeta con grano 2–4; zona con objetos 65–80.
+  - Si la esquina planificada no es apta se prueba la otra esquina inferior; si ninguna lo es, es un problema objetivo (se refina o no se publica).
+- **Isotipo:** no se genera ni se compone en esta versión. Nunca se combina con el wordmark.
+- **Marcas inventadas o de terceros:** la puerta pregunta por marcas que se lean como logo (letras, monograma, insignia, icono, barras paralelas dispuestas como logo) y por marcas de terceros. Cualquiera bloquea.
 
-  | Nombre en el prompt (biblioteca, sin cambios) | Archivo enviado, byte a byte |
-  |---|---|
-  | `lab/brand/wordmark-ink.png` / `-on-cream` | `public/images/logo-simple.png` (wordmark) |
-  | `lab/brand/isotipo-ink.png` / `-on-cream` | `public/images/isotipo.png` (isotipo) |
+## 4. Texto, encabezados y caption
 
-  Un nombre desconocido detiene la pieza antes de pagar imágenes. El fondo claro de los archivos y el color violeta del isotipo están previstos en FIJO-4: «the background of the reference file … is not part of the logo» y «recolor it to one flat palette color».
-- **Integración:** la imagen publicada es la del generador, solo reducida de 1088×1360 a 1080×1350 (misma proporción). No se compone, repinta ni superpone nada. Así lo pide `04` §6: «Añadir, mover, recolorear o reemplazar el logo a mano … si algo está mal, se regenera el slide».
-- **Medición (`checkLogo`, solo diagnóstico):** por cada logo de `LOGO · USO`, busca la silueta oficial, extraída del archivo de `public/`, en el color declarado:
-  - escala de 0.75 a 1.3 veces;
-  - centro a ±max(40 px, 25 %) de la posición declarada.
-
-  Registra la coincidencia (IoU), la caja medida y el contraste según `06` §10. **No rechaza ni modifica la imagen** (decisión del 2026-11-11: los prompts son la autoridad creativa).
-- **Calibración de la medición con muestras sintéticas** (`social.test.mjs`):
-
-  | Muestra | Coincidencia | Medición |
-  |---|---|---|
-  | Wordmark oficial de 190–270 px, desplazado hasta 30 px | ≥ 0.836 | Acepta |
-  | Render fiel no idéntico | 0.938 | Acepta |
-  | Isotipo con línea conductora | 0.974 | Acepta |
-  | «verk» tecleado | 0.39 | Rechaza |
-  | «VERK» | 0.50 | Rechaza |
-  | Wordmark deformado | 0.46–0.58 | Rechaza |
-  | Isotipo espejado | 0.45 | Rechaza |
-  | Isotipo con 2 barras | 0.67 | Rechaza |
-  | Otro logo, otro color o fuera de zona | — | Rechaza |
-  | Cream sobre lima | — | Rechaza por contraste |
-- **Revisión visual (solo diagnóstico):** `VISION_MODEL` recibe la pieza, las referencias oficiales y la medición del logo, y anota observaciones con `06` §8 y `04` §3. No exige precisión de píxeles y no busca las barras del isotipo en el wordmark. Nunca rechaza.
-- **Diagnóstico:**
-  - las salidas de `01`/`02`/`03`, los prompts finales, `▶ ADJUNTAR` y las referencias quedan en el manifest (`library`) antes de generar imágenes;
-  - cada intento rechazado se guarda en `rechazos/` (original y versión evaluada), con su motivo y la medición del logo en `validation.rejections`.
-- **Límite de gasto por ejecución:** `MAX_PIECE_USD` (5 USD por defecto) detiene la ejecución si se supera.
-
-**Tolerancia de formato** (sin relajar el contenido): el lector de `01`/`02`/`03` acepta
-- comillas «», “” o "";
-- negritas, `__` y código en línea alrededor de las etiquetas;
-- `·`, `-`, `—` o `:` en etiquetas compuestas (`COPY · TITULAR`);
-- viñetas `-`, `*` o `•`;
-- encabezados `## SLIDE 1/5`;
-- un titular entre comillas que continúa en la línea siguiente.
-
-El copy sigue siendo obligatorio y siempre entre comillas.
-
-## 4. Texto y caption
-
-- **Texto de la imagen:**
-  - se compara campo por campo y por segmento «·», porque `SITIO · WHATSAPP · CRM` se dibuja como etiquetas separadas;
-  - solo se normalizan espacios y saltos de línea; acentos, mayúsculas y puntuación deben coincidir.
-  - Las palabras extra se registran en el manifest (`validation.extraWords`), pero no bloquean la publicación, porque la biblioteca pide anotación técnica en mono.
-- **Caption:** solo copy aprobado por la biblioteca. Sin hashtags ni texto nuevo.
-  - **Individual (`01`):** `01` no define caption, así que se usa el copy de la pieza en su orden de lectura: Titular, Texto secundario y «CTA · microcopy» (si hay CTA). La etiqueta mono no se incluye porque es anotación visual.
-  - **Carrusel (`02`/`04`):** `04` §5 dice «el texto del post sale del maestro (B · HOOK / CTA)». Se usan HOOK y «CTA · microcopy del último slide». `DESARROLLO` no se usa porque es una nota de producción, no copy.
-- **Validación del caption:**
-  - ≤ 2 200 caracteres;
-  - sin `#`;
-  - sin cifras;
-  - sin palabras prohibidas (`05` §5–6).
+- **Sin microencabezados (individual y carrusel):** ni numeración, ni contadores («01 / 05»), ni categorías, etiquetas, antetítulos o encabezados técnicos, ni equivalentes. Se aplica en cuatro capas:
+  1. **redacción:** el esquema del editor no tiene campo de etiqueta y la instrucción lo prohíbe;
+  2. **dirección de arte:** `08` y el prompt del director;
+  3. **prompts de imagen:** cada prompt prohíbe cualquier texto de cabecera y pide usar ese espacio como aire, sin simplificar la imagen;
+  4. **validación:** la puerta lo detecta y bloquea (abajo).
+- **Copy en la imagen:** cada texto aprobado debe aparecer letra por letra en la transcripción a 390 px (solo se normalizan espacios, saltos de línea y palabras partidas con guion).
+- **Texto no solicitado, sin falsos positivos:**
+  - el copy nunca lleva cifras (se comprueba antes), así que **cualquier cifra** en la imagen es no solicitada (`01 / 05`, contadores);
+  - un bloque que la visión marca como no solicitado cuenta solo si contiene una palabra ajena al copy;
+  - cualquier otro bloque, solo si contiene dos;
+  - nunca cuentan fragmentos de palabras del copy (cortes de línea o guiones) ni transcripciones imperfectas (distancia de edición 1–2).
+- **Pantallas y documentos** dentro de la imagen muestran líneas abstractas, no palabras: todo texto visible es copy aprobado.
+- **Caption** (sin hashtags, sin cifras, ≤ 2 200 caracteres, sin palabras prohibidas):
+  - individual: titular, texto secundario y «CTA · microcopy» si hay CTA;
+  - carrusel: el hook del editor y «Solicitar auditoría · Auditoría gratuita y personalizada · Por WhatsApp».
 
 ## 5. Seguridad operativa
 
@@ -160,7 +97,7 @@ El copy sigue siendo obligatorio y siempre entre comillas.
 
 ## 6. Medición de consumo por pieza
 
-- Cada llamada a OpenAI (director, `01`/`02`/`03`, cada intento de imagen, cada transcripción) se guarda en `manifest.usage[]` con `step`, `model`, `usage` (tokens tal como los devuelve la API) y `costUsd`.
+- Cada llamada a OpenAI (editor, director de arte, bocetos, selección, imágenes finales, puerta, crítico, refinamientos) se guarda en `manifest.usage[]` con `step`, `model`, `usage` (tokens tal como los devuelve la API) y `costUsd`.
 - `manifest.cost.usd` es la suma de la pieza y `manifest.cost.prices` la fecha de la tabla de precios. Las regeneraciones cuentan.
 - La tabla está en `scripts/social/openai.mjs` (`PRICES`, verificada el 2026-11-10, en USD por 1M tokens):
 
@@ -184,7 +121,7 @@ Recomendación: un **proyecto dedicado** (p. ej. «verk-social») con su propia 
    2. En **Spend**, pulsa **Edit spend limit**.
    3. Fija el **Monthly spend limit** y activa **Enforce a hard limit**. Sin el límite estricto, solo hay avisos.
 3. **Al llegar al límite:** la API responde **HTTP 429** con `project_spend_limit_exceeded` u `organization_spend_limit_exceeded`. El publicador no reintenta, marca la pieza `failed` y no publica. Las siguientes ejecuciones fallan igual hasta el mes siguiente o hasta que subas el límite.
-4. **Referencia:** la estimación previa es de ~65–90 USD al mes con 3 piezas diarias. La cifra real sale de `manifest.cost` en la etapa E4.
+4. **Referencia:** con el director Lean, ~20–25 USD al mes con 3 piezas diarias (§13). La cifra real sale de `manifest.cost`.
 
 La documentación de OpenAI no describe límites por API key ni restricción de modelos por proyecto, así que no se usan.
 
@@ -234,8 +171,7 @@ La documentación de OpenAI no describe límites por API key ni restricción de 
 
 ## 11. Operación
 
-**Horarios** (León, UTC−6 todo el año): 08:00 y 13:00, imagen individual (`01`); 19:00, carrusel de 5 slides (`02` → `03`).
-El cron, todavía comentado, arranca 90 min antes (12:30, 17:30 y 23:30 UTC), y la publicación espera a la hora exacta.
+**Horarios** (León, UTC−6 todo el año): 08:00 y 13:00, imagen individual; 19:00, carrusel de 5 slides. El cron arranca 90 min antes (12:30, 17:30 y 23:30 UTC), y la publicación espera a la hora exacta.
 
 **Pieza revisada por una persona** (primer carrusel y cualquier pieza que quieras aprobar a mano):
 1. Actions → `social` → slot `1900`, `dry_run` activado. Genera, valida y deja la pieza `ready` en `VERK Social/AAAA/MM/AAAA-MM-DD/1900-carrusel/`.
@@ -263,22 +199,22 @@ El cron, todavía comentado, arranca 90 min antes (12:30, 17:30 y 23:30 UTC), y 
 
 | Estado del manifest / síntoma | Qué pasó | Qué hacer |
 |---|---|---|
-| `failed`, `step: generate` | Una respuesta de la biblioteca fuera de formato, un `LOGO · USO` no interpretable, un slide sin versión válida tras 3 intentos, o un error de OpenAI | Revisa `errors[]` (si falló `01`/`02`/`03`, `detail.raw` guarda la respuesta original del modelo) y `validation.rejections`. Para recuperar el horario: Actions → `social` con `date` y `slot` del horario, `dry_run` desactivado, `now` activado y, si quieres conservarlo, `objetivo`. Genera desde cero en el mismo manifest; los intentos anteriores y su costo quedan en `attempts[]`, y el total del horario en `cost.slotUsd` |
+| `failed`, `step: generate`, «calidad insuficiente» | La pieza no superó la puerta objetiva o la regla de calidad (`errors[].detail` lista los motivos; `validation` guarda puerta, crítico y refinamientos; las imágenes están en `final/`) | No se publica por diseño. Si quieres esa franja cubierta, genera una pieza nueva como se indica abajo; nunca se publica la rechazada |
+| `failed`, `step: generate` (otro mensaje) | Copy o dirección de arte inválidos, o un error de OpenAI | Revisa `errors[]`. Para recuperar el horario: Actions → `social` con `date` y `slot` del horario, `dry_run` desactivado, `now` activado y, si quieres conservarlo, `objetivo`. Genera desde cero en el mismo manifest; los intentos anteriores y su costo quedan en `attempts[]`, y el total del horario en `cost.slotUsd` |
 | `ready` con un error en `errors[]` (`step: publish`) | Meta rechazó la URL o un contenedor quedó en `ERROR`/`EXPIRED`; no se publicó nada; los permisos se retiraron | Corrige la causa y lanza `social-publish-ready`: solo publica, sin regenerar |
 | `publishing` | La respuesta de `media_publish` fue incierta y la conciliación no encontró la publicación | No reintentes a mano. La siguiente ejecución del horario (o `social-publish-ready`) vuelve a conciliar. Si la encuentra, queda `published`; si no, `failed`, sin publicar de nuevo. Comprueba el perfil antes de volver a generar |
 | `published`, `verification.ok = false` | Publicado, pero la consulta posterior no coincidió (tipo o número de hijos) o falló | Revisa el permalink en el perfil. Nunca se republica automáticamente |
 | Workflow en rojo con «la cuenta de Instagram es @…» | El token apunta a otra cuenta | Corrige `INSTAGRAM_ACCESS_TOKEN` o `INSTAGRAM_USERNAME` |
 | `organization_spend_limit_exceeded` / `project_spend_limit_exceeded` / `credit_balance_exhausted` | Límite de gasto alcanzado o créditos agotados (§7) | Sube el límite o añade créditos. Ningún error de API o infraestructura cuenta como rechazo ni provoca regeneraciones: la ejecución se detiene al instante |
-| Falló después de `03` (sin pieza publicada) | Las salidas de la biblioteca ya están en `manifest.library` | Actions → `social` con `date`, `slot` y **`reuse_library`**: rehace las imágenes con la misma pieza editorial, sin llamar a `00`/`02`/`03` ni crear una nueva |
 | «no se pudo retirar el permiso público» en el log | Falló la retirada del enlace público | Retíralo a mano en Drive (Compartir → Restringido) |
 
-## 13. Costo por pieza (estimación previa a la medición real)
+## 13. Costo por pieza (medido)
 
-OpenAI no publica los tokens por imagen; la cifra real sale de `manifest.cost` (§6).
+Prueba integral Lean del 2026-11-13 (carrusel, 12 llamadas): **0.4357 USD** — editor 0.023, director de arte 0.045, 2 bocetos 0.047, selección 0.006, 5 imágenes finales 0.300, puerta 0.003, crítico 0.013. Imagen `high` 1088×1360 ≈ 0.060 USD; boceto `low` 768×960 ≈ 0.023 USD.
 
-| Pieza | Texto | Imágenes | Visión (texto + identidad) | Total típico | Peor caso (2 regeneraciones por imagen) |
-|---|---|---|---|---|---|
-| Carrusel (5 slides) | ~0.10–0.20 USD | 5 × ~0.20–0.25 USD | ~0.10–0.30 USD | **~1.2–1.8 USD** | ~4–5 USD |
-| Imagen individual | ~0.03–0.06 USD | ~0.20–0.25 USD | ~0.02–0.06 USD | **~0.25–0.40 USD** | ~0.8–1 USD |
+| Pieza | Típico | Máximo normal (planificador) | Tope duro por ejecución |
+|---|---|---|---|
+| Carrusel | ~0.45 USD (+0.08 por refinamiento) | 0.90 USD | 1.35 USD (`MAX_CAROUSEL_USD`) |
+| Imagen individual | ~0.17 USD (+0.07 por refinamiento) | 0.25 USD | 0.40 USD (`MAX_INDIVIDUAL_USD`) |
 
-Con la operación diaria (2 individuales y 1 carrusel), la estimación es de ~55–80 USD al mes, sin contar las regeneraciones.
+Con 2 individuales y 1 carrusel al día: ~20–25 USD al mes. El sistema anterior medía ~0.13 por individual y ~0.65 por carrusel (~28–30 USD al mes).

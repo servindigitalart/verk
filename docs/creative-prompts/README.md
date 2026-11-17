@@ -1,5 +1,7 @@
 # VERK · Biblioteca de prompts creativos
 
+> **Producción automática (desde 2026-11-17):** el publicador de Instagram usa el director de arte autónomo de `08-DIRECCION-DE-ARTE.md` (`scripts/social/creative.mjs`), y de esta biblioteca lee solo `00` (contexto) y `05` (copy). Los prompts `01`–`04`, el bloque visual de `06` y los ejemplos de `07` quedan como referencia para uso manual: ya no los ejecuta el pipeline. Las reglas de `08` prevalecen en las redes (licencia editorial, sin microencabezados, wordmark compuesto desde el SVG oficial).
+
 Prompts listos para copiar y pegar en un modelo de lenguaje o en un generador de imágenes. No hay software, APIs ni automatizaciones.
 
 ```

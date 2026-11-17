@@ -4,114 +4,36 @@
 //   node scripts/social/run.mjs --slot 0800|1300|1900 --publish-ready --date AAAA-MM-DD
 //   node scripts/social/run.mjs --slot … --only-if-missing   (backup trigger: acts only if the slot has no manifest yet)
 //   node scripts/social/run.mjs --check   (free preflights only: Instagram account, OpenAI models, Drive)
+// Creative work (autonomous art director): creative.mjs. This file: slot state, Drive, cost and publication.
+// A piece below the quality rule is stored in Drive as «failed» and never published (no fallback).
 // --dry-run: generates, validates and stores in Drive; never shares files or publishes.
 // --publish-ready: publishes a piece already «ready» in Drive, now; never generates. It is the manual,
 //   human-confirmed path (workflow social-publish-ready) and works with SOCIAL_ENABLED=false.
 // Otherwise (scheduled path), nothing at all happens unless SOCIAL_ENABLED=true.
-// Logs are public (public repo): only ids, states and counts. Details go to the Drive manifest.
+// Logs are public (public repo): only ids, states, counts and scores. Details go to the Drive manifest.
 import { parseArgs } from 'node:util';
 import { pathToFileURL } from 'node:url';
 import sharp from 'sharp';
-import { sleep, HttpError } from './http.mjs';
+import { sleep } from './http.mjs';
 import { createInstagram } from './instagram.mjs';
 import { createDrive, publicUrl } from './drive.mjs';
 import { createOpenAI, PRICES_DATE } from './openai.mjs';
-import * as lib from './library.mjs';
-import { parseLogoUse, referencePngs, checkLogo, attachedKinds } from './logo.mjs';
-import { checkCopy, checkCaption, checkImage, checkSurface, compareText, prepareForInstagram, verifyPublicUrl } from './validate.mjs';
+import { produce, PieceError, OBJETIVOS, BUDGET } from './creative.mjs';
+import { verifyPublicUrl } from './validate.mjs';
 
-export const OBJETIVOS = ['conversión', 'reconocimiento del problema', 'posicionamiento', 'educativa'];
 export const SLOTS = { '0800': 'individual', '1300': 'individual', '1900': 'carrusel' };
 const TZ = 'America/Mexico_City';
 const OFFSET = '-06:00'; // ponytail: Mexico has no DST since 2022; derive from tzdata if that changes.
-const IMAGE_ATTEMPTS = 3; // 1 generation + 2 regenerations
-const TEXT_ATTEMPTS = 1;
-const MAX_PIECE_USD = Number(process.env.MAX_PIECE_USD || 5); // per run: stop before more spending once exceeded // one editorial execution per piece: a malformed 01/02/03 answer stops the run
+// Hard stop per run, above the planner's normal maximum (creative.mjs BUDGET): reached only if something runs away.
+export const HARD_CAP = {
+  carrusel: Number(process.env.MAX_CAROUSEL_USD || BUDGET.carrusel.capUsd * 1.5),
+  individual: Number(process.env.MAX_INDIVIDUAL_USD || BUDGET.individual.capUsd * 1.6),
+};
 
 export const localDate = (now) => new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' }).format(now);
 export const slotTime = (date, slot) => new Date(`${date}T${slot.slice(0, 2)}:${slot.slice(2)}:00${OFFSET}`);
 
-class PieceError extends Error {
-  constructor(message, detail) { super(message); this.detail = detail; }
-}
-
-// ── Generation ────────────────────────────────────────────────────────────
-async function direct({ ai, models, type, history, objetivo }) {
-  const [ctx, copyRules] = await Promise.all([lib.readDoc('00-VERK-MASTER-CONTEXT.md'), lib.readDoc('05-ADVERTISING-COPY-GUIDELINES.md')]);
-  const recent = history.map((h) => h.director?.tema).filter(Boolean).slice(0, 12);
-  return ai.respond({
-    step: 'director', model: models.text, effort: 'low',
-    schema: {
-      type: 'object', additionalProperties: false, required: ['tema', 'objetivo', 'segmento'],
-      properties: {
-        tema: { type: 'string' },
-        objetivo: { type: 'string', enum: objetivo ? [objetivo] : OBJETIVOS },
-        segmento: { type: 'string' },
-      },
-    },
-    text: `Eres el director de contenido de VERK. Elige el TEMA de la próxima pieza (${type === 'carrusel' ? 'carrusel' : 'imagen individual'}) para Instagram.
-Reglas: un tema concreto tomado de los problemas reales y del banco de situaciones de las guías; distinto de los temas recientes; sin cifras, clientes ni resultados inventados. OBJETIVO: ${objetivo ? `«${objetivo}» (fijado)` : 'uno de los cuatro'}. SEGMENTO: vacío salvo que el tema pida un sector concreto.
-Temas recientes (no repetir): ${recent.length ? recent.join(' | ') : 'ninguno'}
-
-=== CONTEXTO (00) ===
-${ctx}
-
-=== GUÍA DE COPY (05) ===
-${copyRules}`,
-  });
-}
-
-function historial(history) {
-  const items = history.flatMap((h) => h.library?.visual ?? []).slice(0, 6);
-  return items.length ? `Últimas piezas: ${items.join(', ')}` : '';
-}
-
-/** Runs one library prompt literally and parses it; a malformed answer is re-run once. */
-async function textStep(ai, model, step, prompt, parse) {
-  let last;
-  for (let i = 0; i < TEXT_ATTEMPTS; i++) {
-    const raw = await ai.respond({ step, model, text: prompt });
-    try { return { raw, parsed: parse(raw) }; } catch (e) { last = { message: e.message, raw }; }
-  }
-  // The model's original answer goes to the manifest (Drive), never to the public log.
-  throw new PieceError(`${step}: salida fuera de formato`, last);
-}
-
-function copyGate(copies, caption) {
-  const problems = [...checkCopy(copies.flatMap(lib.expectedTexts)), ...checkCaption(caption)];
-  if (problems.length) throw new PieceError('copy o caption no válidos', problems);
-}
-
-/**
- * DIAGNOSTIC ONLY (never blocks, never triggers a regeneration): a vision model notes, with the library's own
- * checklists verbatim (06 §8; 04 §3 for carousel slides), what it observes. The prompts are the creative authority;
- * these notes are stored in the manifest for analysis. Returns the criteria it marked as not met.
- */
-async function reviewIdentity({ ai, models, image, references, piece, carousel, step, logoMeasure }) {
-  const lists = [await lib.docSection('06-VISUAL-IDENTITY-GUIDELINES.md', '8. Control de calidad')];
-  if (carousel) lists.push(await lib.docSection('04-CAROUSEL-ASSEMBLY-INSTRUCTIONS.md', '3. Revisión de cada slide'));
-  const r = await ai.respond({
-    step, model: models.vision, image, references,
-    schema: {
-      type: 'object', additionalProperties: false, required: ['criterios'],
-      properties: { criterios: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['criterio', 'cumple', 'motivo'], properties: { criterio: { type: 'string' }, cumple: { type: 'boolean' }, motivo: { type: 'string' } } } } },
-    },
-    text: `Eres el control de calidad visual de VERK. Evalúa esta imagen con las listas de abajo, copiadas de la biblioteca de VERK, frente a lo declarado para esta pieza. Devuelve un criterio por cada punto de las listas.
-La primera imagen es la pieza. ${references.length ? `Las ${references.length === 1 ? 'siguiente es la referencia oficial' : `${references.length} siguientes son las referencias oficiales`} del logo que recibió el generador (su fondo no forma parte del logo; el color puede cambiar al token indicado en LOGO · USO).` : 'Esta pieza no lleva logo: no debe aparecer ningún logo ni símbolo inventado.'}
-No evalúes el copy ni la ortografía: se verifican aparte. No exijas precisión de píxeles: la posición y la escala del logo se midieron en código${logoMeasure ? ` (${logoMeasure})` : ''} y pequeñas diferencias respecto de las coordenadas declaradas son normales. Las «3 barras a 45°» describen solo el isotipo: no las busques en el wordmark.
-Marca un criterio como no cumplido solo si la infracción es clara y visible; ante la duda, márcalo como cumplido y explica la duda en el motivo.
-
-DECLARADO PARA ESTA PIEZA
-Superficie: ${piece.superficie ?? 'no especificada'}
-Territorio: ${piece.territorio ?? 'no especificado'}
-LOGO · USO: ${piece.logoUse}
-
-${lists.join('\n\n')}`,
-  });
-  return r.criterios.filter((c) => !c.cumple).map((c) => `${c.criterio}: ${c.motivo}`);
-}
-
-/** 04 §5 «Hoja de contacto»: the slides in a row, unmodified, for the final review. */
+/** Contact sheet: the slides in a row, unmodified (Drive review of a carousel). */
 export async function contactSheet(finals) {
   const w = 432, h = 540, gap = 24, pad = 48;
   const tiles = await Promise.all(finals.map((f) => sharp(f).resize(w, h).toBuffer()));
@@ -120,138 +42,8 @@ export async function contactSheet(finals) {
     .jpeg({ quality: 90 }).toBuffer();
 }
 
-/** Non-blocking observations stored in the manifest: logo measurement, surface, vision notes. Never rejects. */
-async function diagnose({ ai, models, buffer, refs, pc, carousel, i }) {
-  const soft = (e) => { if (e instanceof PieceError || e instanceof HttpError) throw e; return { error: e.message }; }; // API errors stop the run
-  const logo = pc.placements ? await checkLogo(buffer, pc.placements).catch(soft) : { note: pc.logoUseNote };
-  const surface = await checkSurface(buffer, pc).catch(soft);
-  const m = logo.found?.map((f) => `${f.kind}: coincidencia ${f.iou}${f.x != null ? `, caja x ${f.x} y ${f.y} ${f.w}×${f.h}` : ''}`).join('; ');
-  const vision = await reviewIdentity({ ai, models, image: buffer, references: refs, piece: pc, carousel, step: `identidad ${i + 1}`, logoMeasure: m }).catch(soft);
-  return { logo, logoUseNote: pc.logoUseNote ?? null, surface, vision };
-}
-
-export async function generate({ ai, models, type, history, log, objetivo, reuse, onLibrary = async () => {}, onReject = async () => {} }) {
-  let pieces, caption, raw, visual, dir;
-
-  if (reuse) {
-    // Same editorial piece as a previous attempt of this slot: its stored 01 / 02+03 outputs are re-parsed with the
-    // same checks, without calling the director or the library again (no new piece, no editorial cost).
-    raw = reuse.raw;
-    dir = { reused: true, from: reuse.createdAt ?? null };
-    if (type === 'individual') {
-      const p = lib.parseIndividual(raw['01']);
-      copyGate([p.copy], lib.captionIndividual(p.copy));
-      pieces = [{ prompt: p.prompt, attach: p.attach, logoUse: p.logoUse, copy: p.copy, territorio: p.territorio, superficie: p.superficie }];
-      caption = lib.captionIndividual(p.copy);
-      visual = [`${p.territorio ?? '?'} ${p.superficie ?? '?'}`];
-    } else {
-      const master = lib.parseMaster(raw['02']);
-      copyGate(master.slides.map((s) => s.copy), lib.captionCarousel(master));
-      const prompts = lib.parseSegmented(raw['03'], master);
-      pieces = master.slides.map((sl, i) => ({ prompt: prompts[i], attach: sl.attach, logoUse: sl.logoUse, copy: sl.copy, territorio: sl.territorio, superficie: sl.superficie }));
-      caption = lib.captionCarousel(master);
-      visual = master.slides.map((sl) => `${sl.territorio ?? '?'} ${sl.superficie ?? '?'}`);
-    }
-    log('biblioteca: se reutiliza la pieza editorial guardada del horario');
-  } else {
-  dir = await direct({ ai, models, type, history, objetivo });
-  log(`director: objetivo=${dir.objetivo}`);
-  const vars = { TEMA: dir.tema, OBJETIVO: dir.objetivo, SEGMENTO: dir.segmento };
-
-  if (type === 'individual') {
-    const prompt = lib.fill(await lib.loadPrompt('01-INDIVIDUAL-IMAGE-MASTER-PROMPT.md'), { ...vars, HISTORIAL: historial(history) });
-    const r = await textStep(ai, models.text, '01', prompt, (t) => {
-      const p = lib.parseIndividual(t);
-      copyGate([p.copy], lib.captionIndividual(p.copy));
-      return p;
-    });
-    const p = r.parsed;
-    pieces = [{ prompt: p.prompt, attach: p.attach, logoUse: p.logoUse, copy: p.copy, territorio: p.territorio, superficie: p.superficie }];
-    caption = lib.captionIndividual(p.copy);
-    raw = { '01': r.raw };
-    visual = [`${p.territorio ?? '?'} ${p.superficie ?? '?'}`];
-  } else {
-    const prompt02 = lib.fill(await lib.loadPrompt('02-CAROUSEL-MASTER-PROMPT.md'), { ...vars, 'NÚMERO DE SLIDES': '5' });
-    const m = await textStep(ai, models.text, '02', prompt02, (t) => {
-      const master = lib.parseMaster(t);
-      copyGate(master.slides.map((s) => s.copy), lib.captionCarousel(master));
-      return master;
-    });
-    const prompt03 = lib.fillMaster(await lib.loadPrompt('03-CAROUSEL-PROMPT-SEGMENTER.md'), m.raw);
-    const s = await textStep(ai, models.text, '03', prompt03, (t) => lib.parseSegmented(t, m.parsed));
-    pieces = m.parsed.slides.map((sl, i) => ({ prompt: s.parsed[i], attach: sl.attach, logoUse: sl.logoUse, copy: sl.copy, territorio: sl.territorio, superficie: sl.superficie }));
-    caption = lib.captionCarousel(m.parsed);
-    raw = { '02': m.raw, '03': s.raw };
-    visual = m.parsed.slides.map((sl) => `${sl.territorio ?? '?'} ${sl.superficie ?? '?'}`);
-  }
-  }
-
-  // Diagnostics: the library outputs and the final prompts are stored before any image is paid for.
-  await onLibrary({ raw, visual, prompts: pieces.map((p) => p.prompt), logoUse: pieces.map((p) => p.logoUse), attach: pieces.map((p) => p.attach) });
-
-  // The official files named by ▶ ADJUNTAR must exist (objective: the generator cannot get a missing reference).
-  // LOGO · USO is only measured afterwards, for diagnostics.
-  for (const pc of pieces) {
-    try { pc.references = await referencePngs(pc.attach); } catch (e) { throw new PieceError('referencias de logo no válidas', e.message); }
-    try {
-      pc.placements = await parseLogoUse(pc.logoUse);
-      const kinds = attachedKinds(pc.attach);
-      pc.logoUseNote = pc.placements.some((pl) => !kinds.has(pl.kind)) ? 'LOGO · USO nombra un logo que no se adjunta' : null;
-    } catch (e) { pc.placements = null; pc.logoUseNote = e.message; }
-  }
-
-  const images = [], rejections = [];
-  for (const [i, pc] of pieces.entries()) {
-    const refs = pc.references.map((r) => r.png);
-    let last;
-    for (let a = 0; a < IMAGE_ATTEMPTS; a++) {
-      const step = `imagen ${i + 1}/${pieces.length} intento ${a + 1}`;
-      // Any API/infrastructure error (HTTP, 429 credit_balance_exhausted…) propagates and stops the run at once:
-      // only the objective validations below count as rejections and lead to a regeneration.
-      const original = await ai.generateImage({ step, model: models.image, prompt: pc.prompt, references: refs });
-      let buffer, problem = null, extra = [];
-      try {
-        ({ buffer } = await prepareForInstagram(original)); // the generator's design, unaltered (no crop, no composite)
-        const tech = await checkImage(buffer);
-        if (tech.length) problem = tech.join('; ');
-      } catch (e) { problem = e.message; } // local, deterministic: unreadable file or non-4:5 proportion
-      if (!problem) {
-        const { blocks } = await ai.respond({
-          step: `texto ${i + 1}`, model: models.vision, image: buffer,
-          schema: { type: 'object', additionalProperties: false, required: ['blocks'], properties: { blocks: { type: 'array', items: { type: 'string' } } } },
-          text: 'Transcribe exactly every text visible in this image, one entry per text block (headline, paragraph, label, button), in reading order. Keep accents, capitalization and punctuation exactly as rendered; do not correct anything. Do not transcribe logos or the brand wordmark.',
-        });
-        const cmp = compareText(lib.expectedTexts(pc.copy), blocks);
-        extra = cmp.extra;
-        if (cmp.missing.length) problem = `texto distinto del copy: ${cmp.missing.join(' | ')}`;
-      }
-      if (problem) {
-        last = new Error(problem);
-        rejections.push({ image: i + 1, attempt: a + 1, reason: problem });
-        await onReject(`${String(i + 1).padStart(2, '0')}-intento-${a + 1}`, original, buffer);
-        log(`imagen ${i + 1}/${pieces.length} inválida (intento ${a + 1})`);
-        continue;
-      }
-      images.push({ original, final: buffer, extraWords: extra, diagnostics: await diagnose({ ai, models, buffer, refs, pc, carousel: type === 'carrusel', i }) });
-      log(`imagen ${i + 1}/${pieces.length} válida (intento ${a + 1})`);
-      last = null;
-      break;
-    }
-    if (last) throw new PieceError(`imagen ${i + 1} sin versión válida tras ${IMAGE_ATTEMPTS} intentos`, rejections);
-  }
-
-  return {
-    director: dir,
-    library: { raw, visual, prompts: pieces.map((p) => p.prompt), logoUse: pieces.map((p) => p.logoUse), attach: pieces.map((p) => p.attach), references: pieces.map((p) => p.references.map((r) => r.file)) },
-    copy: pieces.map((p) => p.copy),
-    caption,
-    images,
-    rejections,
-  };
-}
-
 // ── Slot run ─────────────────────────────────────────────────────────────
-export async function runSlot({ slot, dryRun = false, publishOnly = false, onlyIfMissing = false, reuseLibrary = false, objetivo, date: forcedDate, now = () => new Date(), waitForSlot = true }, { drive, ai, ig, models, log = console.log, wait = sleep, fetch = globalThis.fetch }) {
+export async function runSlot({ slot, dryRun = false, publishOnly = false, onlyIfMissing = false, objetivo, date: forcedDate, now = () => new Date(), waitForSlot = true }, { drive, ai, ig, models, log = console.log, wait = sleep, fetch = globalThis.fetch }) {
   const type = SLOTS[slot];
   if (!type) throw new Error(`slot inválido: ${slot}`);
   if (forcedDate && !/^\d{4}-\d{2}-\d{2}$/.test(forcedDate)) throw new Error(`fecha inválida: ${forcedDate}`);
@@ -293,52 +85,43 @@ export async function runSlot({ slot, dryRun = false, publishOnly = false, onlyI
     throw new Error(`no hay una pieza «ready» para ${date} ${slot} (estado: ${manifest?.status ?? 'ninguno'}); publish-ready nunca genera`);
   }
 
-  const reuse = reuseLibrary ? manifest?.library : null;
-  if (reuseLibrary && !(reuse?.raw?.['01'] || (reuse?.raw?.['02'] && reuse?.raw?.['03']))) {
-    throw new Error(`no hay una pieza editorial guardada para ${date} ${slot}; --reuse-library no genera una nueva`);
-  }
-  if (reuse) reuse.createdAt = manifest.createdAt;
-
   if (manifest?.status !== 'ready') {
     // A new attempt on the same slot (e.g. after a failed one) keeps the history of the previous attempts.
     const attempts = manifest ? [...(manifest.attempts ?? []), {
-      createdAt: manifest.createdAt ?? null, status: manifest.status ?? null, director: manifest.director ?? null,
+      createdAt: manifest.createdAt ?? null, status: manifest.status ?? null, tema: manifest.editorial?.tema ?? manifest.director?.tema ?? null,
       usage: manifest.usage ?? [], cost: manifest.cost ?? null,
     }] : [];
     manifest = {
-      version: 1, key: `${date}-${slot}`, date, slot, type, status: 'generating', dryRun,
+      version: 2, key: `${date}-${slot}`, date, slot, type, status: 'generating', dryRun,
       createdAt: now().toISOString(), models, errors: manifest?.errors ?? [], usage: [], attempts,
     };
     await save();
     const usage = manifest.usage;
+    const spent = () => usage.reduce((a, x) => a + (x.costUsd ?? 0), 0);
     ai.onUsage = (u) => {
       usage.push(u);
-      const spent = usage.reduce((a, x) => a + (x.costUsd ?? 0), 0);
-      if (spent > MAX_PIECE_USD) throw new PieceError(`límite de gasto por pieza superado (${spent.toFixed(2)} > ${MAX_PIECE_USD} USD)`);
+      if (spent() > HARD_CAP[type]) throw new PieceError(`límite de gasto por pieza superado (${spent().toFixed(2)} > ${HARD_CAP[type]} USD)`);
     };
-    let rejectDir;
-    const onReject = async (name, original, final) => {
-      rejectDir ??= await drive.folder('rechazos', folderId);
-      await drive.upload(`${name}-original.jpg`, rejectDir, original, 'image/jpeg');
-      if (final) await drive.upload(`${name}.jpg`, rejectDir, final, 'image/jpeg');
-    };
-    const onLibrary = async (library) => { manifest.library = library; await save(); };
+    const dirs = {};
+    const sub = async (name) => (dirs[name] ??= await drive.folder(name, folderId));
+    const store = async (kind, name, buf) => drive.upload(name, await sub(kind), buf, 'image/jpeg');
     try {
       const history = (await drive.recentManifests(12)).filter((m) => m.key !== manifest.key);
-      const g = await generate({ ai, models, type, history, log, objetivo, reuse, onLibrary, onReject });
-      const sub = async (name) => drive.folder(name, folderId);
-      const [origDir, finalDir] = [await sub('original'), await sub('final')];
+      const p = await produce({ ai, models, type, history, objetivo, log, spent, store });
       const files = { original: [], final: [] };
-      for (const [i, im] of g.images.entries()) {
+      for (const [i, im] of p.images.entries()) {
         const n = String(i + 1).padStart(2, '0');
-        files.original.push(await drive.upload(`${n}-original.jpg`, origDir, im.original, 'image/jpeg'));
-        files.final.push(await drive.upload(`${n}.jpg`, finalDir, im.final, 'image/jpeg'));
+        files.original.push(await drive.upload(`${n}-original.jpg`, await sub('original'), im.original, 'image/jpeg'));
+        files.final.push(await drive.upload(`${n}.jpg`, await sub('final'), im.final, 'image/jpeg'));
       }
-      if (type === 'carrusel') files.contactSheet = await drive.upload('hoja-de-contacto.jpg', folderId, await contactSheet(g.images.map((im) => im.final)), 'image/jpeg');
+      if (type === 'carrusel') files.contactSheet = await drive.upload('hoja-de-contacto.jpg', folderId, await contactSheet(p.images.map((im) => im.final)), 'image/jpeg');
       Object.assign(manifest, {
-        status: 'ready', director: g.director, library: g.library, copy: g.copy, caption: g.caption, files,
-        validation: { extraWords: g.images.map((im) => im.extraWords), diagnostics: g.images.map((im) => im.diagnostics), rejections: g.rejections },
+        editorial: p.editorial, copy: p.editorial.copy, caption: p.caption, files, artDirection: p.artDirection, huella: p.huella,
+        validation: { gates: p.gates, logos: p.images.map((im) => im.logo), critique: p.critique, refinements: p.refinements, decision: p.decision },
       });
+      // Quality rule (creative.mjs decide): below it, the piece stays in Drive as «failed» and is never published.
+      if (!p.decision.publishable) throw new PieceError('calidad insuficiente: la pieza no se publica', p.decision.reasons);
+      manifest.status = 'ready';
     } catch (e) {
       manifest.status = 'failed';
       manifest.errors.push({ at: now().toISOString(), step: 'generate', message: e.message, detail: e.detail ?? null });
@@ -405,7 +188,7 @@ export async function runSlot({ slot, dryRun = false, publishOnly = false, onlyI
 
 // ── CLI ──────────────────────────────────────────────────────────────────
 async function main() {
-  const { values } = parseArgs({ options: { slot: { type: 'string' }, 'dry-run': { type: 'boolean' }, now: { type: 'boolean' }, 'publish-ready': { type: 'boolean' }, date: { type: 'string' }, check: { type: 'boolean' }, 'only-if-missing': { type: 'boolean' }, 'reuse-library': { type: 'boolean' }, objetivo: { type: 'string' } } });
+  const { values } = parseArgs({ options: { slot: { type: 'string' }, 'dry-run': { type: 'boolean' }, now: { type: 'boolean' }, 'publish-ready': { type: 'boolean' }, date: { type: 'string' }, check: { type: 'boolean' }, 'only-if-missing': { type: 'boolean' }, objetivo: { type: 'string' } } });
   const env = process.env;
   const check = Boolean(values.check);
   const dryRun = Boolean(values['dry-run']);
@@ -439,7 +222,7 @@ async function main() {
     console.log(`openai: modelos disponibles (${[...new Set(Object.values(models))].join(', ')})\ndrive: conexión y carpeta raíz correctas\ncheck: todo correcto (SOCIAL_ENABLED=${env.SOCIAL_ENABLED === 'true' ? 'true' : 'false'})`);
     return;
   }
-  const r = await runSlot({ slot: values.slot, dryRun, publishOnly, onlyIfMissing: Boolean(values['only-if-missing']), reuseLibrary: Boolean(values['reuse-library']), objetivo: values.objetivo || undefined, date: values.date || undefined, waitForSlot: !values.now }, { drive, ai, ig, models });
+  const r = await runSlot({ slot: values.slot, dryRun, publishOnly, onlyIfMissing: Boolean(values['only-if-missing']), objetivo: values.objetivo || undefined, date: values.date || undefined, waitForSlot: !values.now }, { drive, ai, ig, models });
   if (r.status === 'published' && r.verified === false) {
     console.error('aviso: publicado, pero la verificación posterior no se superó; revisa el manifest. No se republica.');
     process.exitCode = 1;

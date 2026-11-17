@@ -1,16 +1,15 @@
-// node --test scripts/social/   — all network is mocked; no real API is called.
+// node --test scripts/social/*.test.mjs — no network: every external service is simulated.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import sharp from 'sharp';
 import { createInstagram } from './instagram.mjs';
 import { createOpenAI, costUsd } from './openai.mjs';
 import { HttpError } from './http.mjs';
-import * as lib from './library.mjs';
-import { parseLogoUse, checkLogo, markImage, referencePngs, REFERENCE_FILES, LOGO_CHECK, TOKENS } from './logo.mjs';
-import { readFile } from 'node:fs/promises';
-import { checkCaption, checkCopy, compareText, verifyPublicUrl, checkImage } from './validate.mjs';
-import { runSlot, localDate, slotTime } from './run.mjs';
+import { compareText, verifyPublicUrl, prepareForInstagram, IG_SIZE } from './validate.mjs';
+import { runSlot, localDate, slotTime, contactSheet } from './run.mjs';
+import { produce, decide, unrequestedText, dehyphen, placeWordmark, measureCorner, visualMemory, imageTexts, caption, PieceError, CTA, MICRO, LENGUAJES, BUDGET } from './creative.mjs';
 
+const TOKENS = { ink: '#0F0F0F', cream: '#F0EEE9', violet: '#6B6AF4', lime: '#BFEA00', 'cream-warm': '#E6E1D5' };
 const noWait = async () => {};
 const json = (status, body) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
 
@@ -49,7 +48,28 @@ function graph({ statuses = {}, publish = () => json(200, { id: 'MEDIA1' }), med
 }
 const ig = (fetch, extra) => createInstagram({ token: 'SECRET', userId: 'IGU', fetch, wait: noWait, ...extra });
 
-// ── Instagram ─────────────────────────────────────────────────────────────
+const flat = (hex, draw = []) => sharp({ create: { width: 1080, height: 1350, channels: 3, background: hex } })
+  .composite(draw).jpeg({ quality: 95 }).toBuffer();
+const rect = (x, y, w, h, color) => ({ input: { create: { width: w, height: h, channels: 3, background: color } }, left: x, top: y });
+
+// ── Slot run fixtures ──
+function fakeDrive(manifest, history = []) {
+  const files = new Map(manifest ? [['M', structuredClone(manifest)]] : []);
+  const uploads = [];
+  return {
+    files, uploads,
+    ensurePath: async () => 'F', folder: async (n) => `F/${n}`,
+    findFile: async () => (files.has('M') ? 'M' : null),
+    readJson: async (id) => structuredClone(files.get(id)),
+    writeJson: async (id, d) => files.set(id, structuredClone(d)),
+    upload: async (name, p, buf) => { if (name !== 'manifest.json') { uploads.push(`${p}/${name}`); return `${p}/${name}`; } files.set('M', JSON.parse(buf)); return 'M'; },
+    recentManifests: async () => structuredClone(history),
+    share: async () => 'P', unshare: async () => {},
+  };
+}
+const boom = new Proxy({}, { get: () => () => { throw new Error('must not be called'); } });
+const at = (iso) => () => new Date(iso);
+
 test('single: container → polling until FINISHED → media_publish; token only in headers', async () => {
   const f = graph({ statuses: { C1: ['IN_PROGRESS', 'IN_PROGRESS', 'FINISHED'] } });
   const r = await ig(f).publishSingle({ imageUrl: 'https://x/a.jpg', caption: 'Hola.' });
@@ -134,11 +154,10 @@ test('media_publish: rejection is final, ambiguous failure is reconciled, never 
   assert.equal(lost.calls.filter((c) => c.url.endsWith('/media_publish')).length, 1);
 });
 
-// ── OpenAI ────────────────────────────────────────────────────────────────
 test('openai: spend-limit 429 fails fast; usage is priced per call', async () => {
   const f = mockFetch(() => json(429, { error: { message: 'limit', code: 'project_spend_limit_exceeded' } }));
   const ai = createOpenAI({ apiKey: 'K', fetch: f, wait: noWait });
-  await assert.rejects(ai.respond({ step: 's', model: 'gpt-6.1-sol', text: 'x' }), /project_spend_limit_exceeded/);
+  await assert.rejects(ai.respond({ step: 's', model: 'gpt-6.1-sol', parts: ['x'] }), /project_spend_limit_exceeded/);
   assert.equal(f.calls.length, 1);
 
   assert.equal(costUsd('gpt-6.1-sol', { input_tokens: 1e6, output_tokens: 1e6, input_tokens_details: { cached_tokens: 0 } }), 12);
@@ -161,162 +180,6 @@ test('openai: image edit sends the literal prompt + references; usage reaches on
   assert.ok(seen[0].costUsd > 0);
 });
 
-// ── Library (07 examples are the fixtures) ────────────────────────────────
-const ex = await lib.readDoc('07-VALIDATION-EXAMPLES.md');
-const between = (a, b) => ex.slice(ex.indexOf(a), ex.indexOf(b));
-const outA = between('## Salida esperada (una sola ejecución)', '## Evaluación de la Prueba A');
-const outMaster = between('# CARRUSEL VERK —', '## Paso 2 ·');
-const outSeg = between('## Paso 2 ·', '### A) Tabla de verificación');
-
-test('fill: only ENTRADA lines change; output-format placeholders stay literal', async () => {
-  const t = await lib.loadPrompt('01-INDIVIDUAL-IMAGE-MASTER-PROMPT.md');
-  const f = lib.fill(t, { TEMA: 'Cotizaciones que salen tarde', OBJETIVO: 'conversión', SEGMENTO: '', HISTORIAL: 'Últimas piezas: T2 violeta' });
-  const a = t.split('\n'), b = f.split('\n');
-  assert.equal(a.length, b.length);
-  assert.deepEqual(a.map((l, i) => (l === b[i] ? null : i)).filter((i) => i != null).length, 4);
-  assert.ok(f.includes('TEMA: Cotizaciones que salen tarde\n'));
-  assert.ok(f.includes('ATTACHED FOR THIS IMAGE: {{wordmark | isotipo | wordmark and isotipo}}'));
-  assert.throws(() => lib.fill(t, { NOPE: 'x' }), /NOPE/);
-  const t2 = await lib.loadPrompt('02-CAROUSEL-MASTER-PROMPT.md');
-  assert.ok(lib.fill(t2, { 'NÚMERO DE SLIDES': '5' }).includes('máximo 8): 5\n'));
-  assert.ok(lib.fill(t2, { TEMA: 'X' }).includes('# CARRUSEL VERK — {{TEMA}}'));
-});
-
-test('01 parser: copy, visual prompt and LOGO · USO from Prueba A', () => {
-  const p = lib.parseIndividual(outA);
-  assert.deepEqual(p.copy, {
-    etiqueta: '23:14 · MENSAJE SIN RESPUESTA',
-    titular: 'Te escribieron. Nadie contestó.',
-    secundario: 'Conectamos tu WhatsApp, tus formularios y tu CRM para que cada mensaje quede registrado y tenga un siguiente paso.',
-    cta: 'Solicitar auditoría',
-    microcopy: 'AUDITORÍA GRATUITA Y PERSONALIZADA · POR WHATSAPP',
-  });
-  assert.equal(p.attach, 'lab/brand/wordmark-ink.png');
-  assert.ok(p.prompt.startsWith('▶ ADJUNTAR AL GENERADOR: lab/brand/wordmark-ink.png\n'));
-  assert.ok(p.prompt.endsWith('never draw a logo that is not attached.'));
-  assert.equal(p.logoUse, 'wordmark, bottom-left, left edge at x 48, vertically centered at y 1257, 220 px wide, ink #0F0F0F');
-  assert.match(p.territorio, /^T2/);
-  assert.throws(() => lib.parseIndividual(outA.replace('Titular: «', 'Titular: ')), /titular/);
-});
-
-test('02/03 parsers: Prueba B master and segmented prompts match literally', () => {
-  const m = lib.parseMaster(outMaster);
-  assert.equal(m.total, 5);
-  assert.equal(m.hook, 'Tienes las herramientas. No se hablan.');
-  assert.equal(m.cta, 'Solicitar auditoría');
-  assert.equal(m.slides[0].copy.cta, null);
-  assert.equal(m.slides[0].copy.microcopy, 'SITIO · WHATSAPP · CRM · AGENDA');
-  assert.equal(m.slides[4].attach, 'lab/brand/wordmark-ink.png + lab/brand/isotipo-ink.png');
-  const prompts = lib.parseSegmented(outSeg, m);
-  assert.equal(prompts.length, 5);
-  assert.ok(prompts[1].includes('USE IN THIS IMAGE: wordmark, bottom-left, left edge at x 48, vertically centered at y 1257, 220 px wide, cream #F0EEE9'));
-  // segmenter drift is caught
-  assert.throws(() => lib.parseSegmented(outSeg.replace('El problema vive entre una y otra.', 'El problema vive entre ellas.'), m), /slide 2: copy «titular»/);
-  assert.throws(() => lib.parseMaster(outMaster.replace('- COPY · CTA: «—»', '- COPY · CTA: «Solicitar auditoría»')), /CTA fuera del último slide/);
-});
-
-test('captions: library copy only, no hashtags, structure of 01 and 04', () => {
-  const a = lib.captionIndividual(lib.parseIndividual(outA).copy);
-  assert.equal(a, 'Te escribieron. Nadie contestó.\n\nConectamos tu WhatsApp, tus formularios y tu CRM para que cada mensaje quede registrado y tenga un siguiente paso.\n\nSolicitar auditoría · AUDITORÍA GRATUITA Y PERSONALIZADA · POR WHATSAPP');
-  assert.deepEqual(checkCaption(a), []);
-  const b = lib.captionCarousel(lib.parseMaster(outMaster));
-  assert.equal(b, 'Tienes las herramientas. No se hablan.\n\nSolicitar auditoría · POR WHATSAPP');
-  assert.deepEqual(checkCaption(b), []);
-  const noCta = lib.captionIndividual({ titular: 'A.', secundario: 'B.', cta: null, microcopy: null });
-  assert.equal(noCta, 'A.\n\nB.');
-  assert.deepEqual(checkCaption('Hola #verk'), ['caption con hashtags']);
-  assert.ok(checkCaption('Responde en 5 segundos').includes('caption con cifras'));
-  assert.deepEqual(checkCopy(['Llevamos tu negocio al siguiente nivel']), ['palabra prohibida «siguiente nivel»']);
-});
-
-// ── Logo ──────────────────────────────────────────────────────────────────
-test('LOGO · USO: placements follow each prompt, never a fixed position', async () => {
-  const [wm] = await parseLogoUse('wordmark, bottom-left, left edge at x 48, vertically centered at y 1257, 220 px wide, ink #0F0F0F');
-  assert.deepEqual(wm, { kind: 'wordmark', color: '#0F0F0F', x: 48, y: 1230, w: 220, h: 54 }); // ratio of public/images/logo-simple.png
-  const both = await parseLogoUse('wordmark, bottom-left, left edge at x 48, vertically centered at y 1257, 220 px wide, ink #0F0F0F; isotipo, inside the area x 760-1032, y 640-990, about 350 px tall, ink #0F0F0F; wordmark and isotipo stay separate elements');
-  assert.equal(both.length, 2);
-  const iso = both[1];
-  assert.equal(iso.kind, 'isotipo');
-  assert.equal(iso.h, 350);
-  assert.equal(iso.w, 267); // 350 × 558/731 (public/images/isotipo.png): uniform scale
-  assert.ok(iso.x >= 760 && iso.x + iso.w <= 1032 && iso.y >= 640 && iso.y + iso.h <= 990);
-  const [top] = await parseLogoUse('wordmark, top-right, right edge at x 1032, top edge at y 48, 180 px wide, cream #F0EEE9');
-  assert.deepEqual([top.x, top.y, top.w], [852, 48, 180]);
-  assert.deepEqual(await parseLogoUse('no logo'), []);
-  await assert.rejects(parseLogoUse('wordmark, bottom-left, 220 px wide, ink #0F0F0F'), /sin posición/);
-  await assert.rejects(parseLogoUse('wordmark, left edge at x 48, top edge at y 100, 220 px wide, #FF0000'), /fuera de la paleta/);
-  await assert.rejects(parseLogoUse('wordmark, left edge at x 1000, top edge at y 100, 220 px wide, ink #0F0F0F'), /fuera del lienzo/);
-  await assert.rejects(parseLogoUse('somewhere nice'), /no interpretable/);
-});
-
-const flat = (hex, draw = []) => sharp({ create: { width: 1080, height: 1350, channels: 3, background: hex } })
-  .composite(draw).jpeg({ quality: 95 }).toBuffer();
-const rect = (x, y, w, h, color) => ({ input: { create: { width: w, height: h, channels: 3, background: color } }, left: x, top: y });
-
-// The generator integrates the logo; tests draw the official mark where LOGO · USO says, as a correct image would.
-const mark = async (kind, color, w, x, y) => ({ input: await markImage(kind, color, w), left: x, top: y });
-const WM_USE = 'wordmark, bottom-left, left edge at x 48, vertically centered at y 1257, 220 px wide, ink #0F0F0F';
-/** What a correct generator returns (1088×1360): the surface plus every logo of LOGO · USO drawn where declared. */
-async function generated(bg, logoUse, extra = []) {
-  const layers = [];
-  for (const p of await parseLogoUse(logoUse)) layers.push(await mark(p.kind, p.color, p.w, p.x, p.y));
-  const base = await sharp({ create: { width: 1080, height: 1350, channels: 3, background: bg } }).composite([...layers, ...extra]).png().toBuffer();
-  return sharp(base).resize(1088, 1360, { fit: 'fill' }).jpeg({ quality: 95 }).toBuffer();
-}
-
-test('checkLogo accepts the official mark integrated as declared (incl. generator size/position drift)', async () => {
-  const wm = await parseLogoUse(WM_USE);
-  for (const [bg, w, x, y] of [[TOKENS.violet, 220, 48, 1230], [TOKENS.violet, 247, 48, 1227], [TOKENS.cream, 190, 48, 1234], [TOKENS.lime, 220, 78, 1250]]) {
-    const r = await checkLogo(await flat(bg, [await mark('wordmark', TOKENS.ink, w, x, y)]), wm);
-    assert.deepEqual(r.problems, [], `${w}px at ${x},${y}`);
-    assert.ok(r.found[0].iou >= LOGO_CHECK.minIoU);
-  }
-  const creamOnInk = await parseLogoUse(WM_USE.replace('ink #0F0F0F', 'cream #F0EEE9'));
-  assert.deepEqual((await checkLogo(await flat(TOKENS.ink, [await mark('wordmark', TOKENS.cream, 220, 48, 1230)]), creamOnInk)).problems, []);
-  const iso = await parseLogoUse('isotipo, inside the area x 760-1032, y 640-990, about 350 px tall, ink #0F0F0F');
-  const line = { input: Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><line x1="0" y1="400" x2="340" y2="60" stroke="#0F0F0F" stroke-width="1.5"/></svg>'), left: 420, top: 720 };
-  assert.deepEqual((await checkLogo(await flat(TOKENS.lime, [await mark('isotipo', TOKENS.ink, 267, 763, 640), line]), iso)).problems, []);
-});
-
-test('checkLogo rejects (never repairs): missing, typed text, distorted, wrong logo/color/zone, forbidden contrast', async () => {
-  const wm = await parseLogoUse(WM_USE);
-  const text = (t) => ({ input: Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="220" height="54"><text x="0" y="51" font-family="Arial" font-weight="700" font-size="67" textLength="220" lengthAdjust="spacingAndGlyphs" fill="#0F0F0F">${t}</text></svg>`), left: 48, top: 1230 });
-  const stretched = { input: await sharp(await markImage('wordmark', TOKENS.ink, 220)).resize(308, 54, { fit: 'fill' }).toBuffer(), left: 48, top: 1230 };
-  const cases = [
-    ['sin logo', TOKENS.violet, []],
-    ['texto «verk» tipográfico', TOKENS.violet, [text('verk')]],
-    ['texto «VERK»', TOKENS.cream, [text('VERK')]],
-    ['wordmark deformado 1.4× ancho', TOKENS.cream, [stretched]],
-    ['isotipo en lugar del wordmark', TOKENS.cream, [await mark('isotipo', TOKENS.ink, 42, 48, 1230)]],
-    ['color no declarado (violeta)', TOKENS.cream, [await mark('wordmark', TOKENS.violet, 220, 48, 1230)]],
-    ['fuera de la zona (+150 px)', TOKENS.cream, [await mark('wordmark', TOKENS.ink, 220, 198, 1230)]],
-  ];
-  for (const [name, bg, layers] of cases) {
-    const img = await flat(bg, layers);
-    const before = await sharp(img).raw().toBuffer();
-    const r = await checkLogo(img, wm);
-    assert.match(r.problems[0] ?? '', /no se encontró el wordmark oficial/, name);
-    assert.ok(before.equals(await sharp(img).raw().toBuffer()), 'image untouched');
-  }
-  const creamOnLime = await parseLogoUse(WM_USE.replace('ink #0F0F0F', 'cream #F0EEE9'));
-  assert.match((await checkLogo(await flat(TOKENS.lime, [await mark('wordmark', TOKENS.cream, 220, 48, 1230)]), creamOnLime)).problems[0], /no está permitido sobre lime \(06 §10\)/);
-  const iso = await parseLogoUse('isotipo, inside the area x 760-1032, y 640-990, about 350 px tall, ink #0F0F0F');
-  const mirrored = { input: await sharp(await markImage('isotipo', TOKENS.ink, 267)).flop().toBuffer(), left: 763, top: 640 };
-  assert.match((await checkLogo(await flat(TOKENS.lime, [mirrored]), iso)).problems[0], /no se encontró el isotipo oficial/);
-  const twoBars = [await mark('isotipo', TOKENS.ink, 267, 763, 640), rect(763, 860, 267, 130, TOKENS.lime)];
-  assert.match((await checkLogo(await flat(TOKENS.lime, twoBars), iso)).problems[0], /no se encontró el isotipo oficial/);
-});
-
-test('references: the original public/ files, byte for byte, as named by ▶ ADJUNTAR', async () => {
-  const refs = await referencePngs('lab/brand/wordmark-ink.png + lab/brand/isotipo-ink.png');
-  assert.deepEqual(refs.map((r) => [r.kind, r.file]), [['wordmark', 'public/images/logo-simple.png'], ['isotipo', 'public/images/isotipo.png']]);
-  for (const r of refs) assert.ok(r.png.equals(await readFile(new URL(`../../${REFERENCE_FILES[r.kind]}`, import.meta.url))));
-  assert.deepEqual((await referencePngs('lab/brand/wordmark-ink-on-cream.png')).map((r) => r.file), ['public/images/logo-simple.png']);
-  assert.deepEqual(await referencePngs('ninguno'), []);
-  await assert.rejects(referencePngs('lab/brand/otro-logo.png'), /referencia de logo desconocida/);
-});
-
-// ── Validation ────────────────────────────────────────────────────────────
 test('text check: exact accents and punctuation; line breaks and labels tolerated', () => {
   const copy = ['Te escribieron. Nadie contestó.', 'SITIO · WHATSAPP · CRM'];
   assert.deepEqual(compareText(copy, ['Te escribieron.\nNadie contestó.', 'CRM', 'SITIO', 'WHATSAPP', 'verk']).missing, []);
@@ -331,23 +194,6 @@ test('public URL check: HTML (login/viewer page with 200) is rejected, JPEG byte
   const ok = mockFetch(() => new Response(jpg, { status: 200, headers: { 'Content-Type': 'application/octet-stream' } }));
   assert.deepEqual(await verifyPublicUrl('https://u', { fetch: ok, wait: noWait }), []);
 });
-
-// ── Slot run: idempotency and recovery ────────────────────────────────────
-function fakeDrive(manifest) {
-  const files = new Map(manifest ? [['M', structuredClone(manifest)]] : []);
-  return {
-    files,
-    ensurePath: async () => 'F', folder: async (n) => `F/${n}`,
-    findFile: async () => (files.has('M') ? 'M' : null),
-    readJson: async (id) => structuredClone(files.get(id)),
-    writeJson: async (id, d) => files.set(id, structuredClone(d)),
-    upload: async (name, p, buf) => { if (name !== 'manifest.json') return `${p}/${name}`; files.set('M', JSON.parse(buf)); return 'M'; },
-    recentManifests: async () => [],
-    share: async () => 'P', unshare: async () => {},
-  };
-}
-const boom = new Proxy({}, { get: () => () => { throw new Error('must not be called'); } });
-const at = (iso) => () => new Date(iso);
 
 test('duplicate prevention: a published slot does nothing (no generation, no Instagram)', async () => {
   const drive = fakeDrive({ status: 'published', key: '2026-11-10-0800' });
@@ -408,42 +254,6 @@ test('local date and slot time use León time (UTC−6)', () => {
   assert.equal(slotTime('2026-07-01', '0800').toISOString(), '2026-07-01T14:00:00.000Z');
 });
 
-test('generation (dry run): library literal → image → copy check; an objective copy error regenerates once', async () => {
-  const copyA = lib.parseIndividual(outA).copy;
-  const prompts = [];
-  let images = 0, textCalls = 0;
-  const ai = {
-    async respond({ step, text }) {
-      prompts.push([step, text]);
-      if (step === 'director') return { tema: 'Mensajes sin respuesta', objetivo: 'conversión', segmento: '' };
-      if (step === '01') return outA;
-      if (step.startsWith('texto')) return { blocks: textCalls++ === 0 ? ['Te escribieron. Nadie contesto.'] : [...lib.expectedTexts(copyA), 'verk'] }; // 1st: missing accent
-      if (step.startsWith('identidad')) { assert.match(text, /## 8\. Control de calidad/); return { criterios: [{ criterio: 'Solo colores de la paleta', cumple: true, motivo: '' }] }; }
-      throw new Error(step);
-    },
-    async generateImage({ prompt, references }) {
-      assert.ok(prompt.startsWith('▶ ADJUNTAR AL GENERADOR: lab/brand/wordmark-ink.png'));
-      assert.equal(references.length, 1);
-      images++;
-      return generated(TOKENS.violet, lib.parseIndividual(outA).logoUse);
-    },
-  };
-  const drive = fakeDrive(null);
-  const r = await runSlot({ slot: '0800', dryRun: true, now: at('2026-11-10T13:20:00Z') }, { drive, ai, ig: boom, models: { image: 'i', text: 't', vision: 'v' }, log: () => {} });
-  assert.deepEqual(r, { status: 'ready' });
-  assert.equal(images, 2);
-  const m = drive.files.get('M');
-  assert.equal(m.status, 'ready');
-  assert.equal(m.caption, lib.captionIndividual(copyA));
-  assert.equal(m.files.final.length, 1);
-  assert.match(m.validation.rejections[0].reason, /texto distinto del copy: .*Te escribieron\. Nadie contestó\./);
-  assert.ok(prompts.find(([s]) => s === '01')[1].includes('TEMA: Mensajes sin respuesta\n'));
-});
-
-// ── E3+: identity validation, verification, publish-ready, contact sheet ──
-import { checkSurface, declaredSurface, dominantSurface } from './validate.mjs';
-import { contactSheet } from './run.mjs';
-
 test('instagram: account preflight; a failed post-publish verification never throws (no re-publish)', async () => {
   assert.deepEqual(await ig(graph()).account(), { id: 'IGU', username: 'verk.digital' });
   const wrongType = graph({ info: { id: 'MEDIA1', media_type: 'CAROUSEL_ALBUM', children: { data: [{ id: 'a' }, { id: 'b' }] } } });
@@ -457,23 +267,6 @@ test('instagram: account preflight; a failed post-publish verification never thr
   assert.equal(down.calls.filter((c) => c.url.endsWith('/media_publish')).length, 1);
 });
 
-test('02: contiguous slides with the same surface are rejected before any image is paid for', () => {
-  const same = outMaster.replace('- SUPERFICIE: Ink #0F0F0F', '- SUPERFICIE: Cream #F0EEE9');
-  assert.throws(() => lib.parseMaster(same), /slides 1 y 2 comparten superficie #F0EEE9/);
-});
-
-test('surface check: declared vs dominant token (cream ≠ cream-warm; near-blacks are one family; T8 skipped)', async () => {
-  assert.equal(declaredSurface('violeta `#6B6AF4`.'), 'violet');
-  assert.equal(declaredSurface('Cream-warm #E6E1D5'), 'cream-warm');
-  assert.equal(declaredSurface('sin color'), null);
-  const warm = await flat(TOKENS['cream-warm']);
-  assert.equal((await dominantSurface(warm)).token, 'cream-warm');
-  assert.deepEqual(await checkSurface(warm, { superficie: 'Cream-warm #E6E1D5' }), []);
-  assert.match((await checkSurface(warm, { superficie: 'Cream #F0EEE9' }))[0], /cream-warm .* en vez de cream/);
-  assert.deepEqual(await checkSurface(await flat('#0B0B0B'), { superficie: '#0B0B0B campo residual' }), []);
-  assert.deepEqual(await checkSurface(await flat(TOKENS.ink), { superficie: 'Lime #BFEA00', territorio: 'T8 Antes intervenido' }), []);
-});
-
 test('contact sheet (04 §5): five slides in a row, unmodified order', async () => {
   const colors = ['cream', 'ink', 'violet', 'cream-warm', 'lime'].map((t) => TOKENS[t]);
   const sheet = await contactSheet(await Promise.all(colors.map((c) => flat(c))));
@@ -482,60 +275,6 @@ test('contact sheet (04 §5): five slides in a row, unmodified order', async () 
   const { data } = await sharp(sheet).raw().toBuffer({ resolveWithObject: true });
   const mid = (i) => { const x = 48 + i * 456 + 216, y = 318, k = (y * m.width + x) * 3; return [data[k], data[k + 1], data[k + 2]]; };
   assert.ok(mid(1).every((v) => v < 40) && mid(4)[1] > 200 && mid(4)[2] < 60); // slide 2 ink, slide 5 lime
-});
-
-test('carousel generation: 02 → 03 literal, 5 slides, a negative vision review does not regenerate, contact sheet', async () => {
-  const master = lib.parseMaster(outMaster);
-  const surf = master.slides.map((s) => declaredSurface(s.superficie));
-  let images = 0, identityCalls = 0;
-  const steps = [];
-  const ai = {
-    async respond({ step, text }) {
-      steps.push(step);
-      if (step === 'director') return { tema: 'Herramientas desconectadas', objetivo: 'conversión', segmento: '' };
-      if (step === '02') { assert.ok(text.includes('TEMA: Herramientas desconectadas\n') && text.includes('máximo 8): 5\n')); return outMaster; }
-      if (step === '03') { assert.ok(text.includes('## A · ESTRATEGIA') && text.includes('REGLAS INVIOLABLES')); return outSeg; }
-      const n = Number(step.split(' ')[1]);
-      if (step.startsWith('texto')) return { blocks: lib.expectedTexts(master.slides[n - 1].copy) };
-      if (step.startsWith('identidad')) {
-        assert.match(text, /## 3\. Revisión de cada slide/);
-        assert.ok(text.includes(`LOGO · USO: ${master.slides[n - 1].logoUse}`));
-        const fail = n === 3 && identityCalls++ === 0; // slide 3: negative review → stored, never blocks
-        return { criterios: [{ criterio: 'Sin elementos prohibidos', cumple: !fail, motivo: fail ? 'aparece una persona' : '' }] };
-      }
-      throw new Error(step);
-    },
-    async generateImage({ prompt, references }) {
-      images++;
-      const n = Number(prompt.match(/· SLIDE (\d) \/ 5/)[1]);
-      assert.equal(references.length, n === 5 ? 2 : 1); // slide 5 attaches wordmark + isotipo
-      return generated(TOKENS[surf[n - 1]], master.slides[n - 1].logoUse);
-    },
-  };
-  const drive = fakeDrive(null);
-  const uploads = [];
-  const up = drive.upload;
-  drive.upload = async (name, p, buf, mime) => { uploads.push(name); return up(name, p, buf, mime); };
-  const r = await runSlot({ slot: '1900', dryRun: true, now: at('2026-11-12T00:10:00Z') }, { drive, ai, ig: boom, models: { image: 'i', text: 't', vision: 'v' }, log: () => {} });
-  assert.deepEqual(r, { status: 'ready' });
-  assert.equal(images, 5);
-  assert.deepEqual(steps.filter((s) => ['02', '03'].includes(s)), ['02', '03']); // one editorial execution
-  const m = drive.files.get('M');
-  assert.equal(m.files.final.length, 5);
-  assert.ok(uploads.includes('hoja-de-contacto.jpg') && m.files.contactSheet);
-  assert.equal(m.caption, 'Tienes las herramientas. No se hablan.\n\nSolicitar auditoría · POR WHATSAPP');
-  assert.deepEqual(m.validation.rejections, []);
-  assert.deepEqual(m.validation.diagnostics[2].vision, ['Sin elementos prohibidos: aparece una persona']);
-  assert.ok(m.validation.diagnostics.every((d) => d.logo.problems.length === 0)); // official marks found where declared
-});
-
-test('a malformed 02 answer stops the run: no retry, no images (one editorial execution)', async () => {
-  let calls = 0;
-  const ai = { async respond({ step }) { calls++; return step === 'director' ? { tema: 'x', objetivo: 'conversión', segmento: '' } : 'sin formato'; }, generateImage: () => { throw new Error('no'); } };
-  const drive = fakeDrive(null);
-  await assert.rejects(runSlot({ slot: '1900', dryRun: true, now: at('2026-11-12T00:10:00Z') }, { drive, ai, ig: boom, models: {}, log: () => {} }), /02: salida fuera de formato/);
-  assert.equal(calls, 2);
-  assert.equal(drive.files.get('M').status, 'failed');
 });
 
 test('publish-ready: only a «ready» piece of the given date, published now, never generated', async () => {
@@ -557,37 +296,6 @@ test('publish-ready: only a «ready» piece of the given date, published now, ne
   assert.deepEqual(paths[0], ['2026', '11', '2026-11-11', '1900-carrusel']);
   assert.deepEqual(waits.filter((ms) => ms > 60_000), []); // no waiting for the slot
   assert.equal(drive.files.get('M').publication.permalink, 'https://www.instagram.com/p/TEST/');
-});
-
-test('scheduled path: one run generates, waits for the exact slot, publishes and verifies', async () => {
-  const copyA = lib.parseIndividual(outA).copy;
-  const order = [];
-  const ai = {
-    async respond({ step }) {
-      order.push(step);
-      if (step === 'director') return { tema: 'Mensajes sin respuesta', objetivo: 'conversión', segmento: '' };
-      if (step === '01') return outA;
-      if (step.startsWith('texto')) return { blocks: lib.expectedTexts(copyA) };
-      if (step.startsWith('identidad')) return { criterios: [{ criterio: 'ok', cumple: true, motivo: '' }] };
-      throw new Error(step);
-    },
-    async generateImage() { order.push('imagen'); return generated(TOKENS.violet, lib.parseIndividual(outA).logoUse); },
-  };
-  const drive = fakeDrive(null);
-  const jpg = await flat(TOKENS.violet);
-  const waits = [];
-  const r = await runSlot({ slot: '0800', now: at('2026-11-12T12:35:00Z') }, { // cron 30 12 UTC, started 5 min late
-    drive, ai, models: { image: 'i', text: 't', vision: 'v' }, log: () => {}, wait: async (ms) => { order.push('espera'); waits.push(ms); },
-    fetch: mockFetch(() => new Response(jpg)),
-    ig: { publishSingle: async ({ caption }) => { order.push('publica'); assert.equal(caption, lib.captionIndividual(copyA)); return { mediaId: 'M8', containerIds: ['C1'], verification: { ok: true, permalink: 'https://www.instagram.com/p/A/' } }; } },
-  });
-  assert.deepEqual(r, { status: 'published', mediaId: 'M8', verified: true, permalink: 'https://www.instagram.com/p/A/' });
-  assert.deepEqual(order.slice(-2), ['espera', 'publica']);
-  assert.ok(order.indexOf('imagen') < order.indexOf('publica'));
-  assert.deepEqual(waits, [85 * 60 * 1000]); // 06:35 León → 08:00
-  const m = drive.files.get('M');
-  assert.equal(m.status, 'published');
-  assert.ok(m.cost && Array.isArray(m.usage));
 });
 
 test('cron (UTC) → León slot on the same local date, 90 min ahead', () => {
@@ -618,108 +326,281 @@ test('backup crons map to the same León date and slot, before the publication t
   }
 });
 
-test('01 parser tolerates quote styles, Markdown and a two-line headline; content still required', () => {
-  const canon = lib.parseIndividual(outA);
-  const variant = outA
-    .replace('- Titular: «Te escribieron. Nadie contestó.»', '- **Titular:** “Te escribieron.\nNadie contestó.”')
-    .replace('- Etiqueta: «23:14 · MENSAJE SIN RESPUESTA»', '- `Etiqueta`: "23:14 · MENSAJE SIN RESPUESTA"');
-  assert.notEqual(variant, outA);
-  assert.deepEqual(lib.parseIndividual(variant).copy, canon.copy);
-  assert.equal(lib.parseIndividual(variant).prompt, canon.prompt);
-  assert.throws(() => lib.parseIndividual(outA.replace('- Titular: «Te escribieron. Nadie contestó.»', '- Titular: Te escribieron. Nadie contestó.')), /titular/);
+test('sequence integrity: a carousel missing an image is never shared or published', async () => {
+  const drive = fakeDrive({ status: 'ready', type: 'carrusel', caption: 'C', errors: [], copy: [{}, {}, {}, {}, {}], files: { final: ['F1', 'F2', 'F3', 'F4'] } });
+  drive.share = () => { throw new Error('must not share'); };
+  await assert.rejects(runSlot({ slot: '1900', publishOnly: true, date: '2026-11-11', now: at('2026-11-12T03:00:00Z') }, { drive, ai: boom, ig: boom, models: {}, log: () => {} }), /secuencia incompleta: 4 imágenes para 5 esperadas/);
 });
 
-test('02 parser tolerates separators, quotes, bullets, headings and a two-line headline; content still required', () => {
-  const canon = lib.parseMaster(outMaster);
-  const variant = outMaster
-    .replace('### SLIDE 1 / 5', '## SLIDE 1/5')
-    .replace('- COPY · TITULAR: «Tienes las herramientas. No se hablan.»', '* **COPY — TITULAR:** «Tienes las herramientas.\nNo se hablan.»')
-    .replace('- COPY · ETIQUETA: «02 / 05 · LO QUE SE PIERDE»', '- COPY - ETIQUETA: “02 / 05 · LO QUE SE PIERDE”')
-    .replace('- COPY · CTA: «Solicitar auditoría»', '- `COPY: CTA`: "Solicitar auditoría"');
-  assert.notEqual(variant, outMaster);
-  const v = lib.parseMaster(variant);
-  assert.deepEqual(v.slides.map((s) => s.copy), canon.slides.map((s) => s.copy));
-  assert.deepEqual([v.hook, v.cta, v.total], [canon.hook, canon.cta, canon.total]);
-  assert.equal(lib.parseSegmented(outSeg, v).length, 5); // 03 literal check still passes (whitespace-insensitive)
-  assert.throws(() => lib.parseMaster(outMaster.replace('- COPY · TITULAR: «Tienes las herramientas. No se hablan.»', '- COPY · TITULAR: Tienes las herramientas. No se hablan.')), /SLIDE 1 sin COPY · titular válido/);
-  assert.throws(() => lib.parseMaster(outMaster.replace('- COPY · TITULAR: «Tienes las herramientas. No se hablan.»', '')), /SLIDE 1/);
+// ── Autonomous art director (creative.mjs) ────────────────────────────────
+const SLIDES = ['Problema', 'Tensión', 'Sistema', 'Capacidad', 'Acción'].map((tiempo, i) => ({
+  tiempo, titular: ['Tu equipo vuelve a pedir los datos.', '¿Qué pasó en WhatsApp?', 'Tienes chats. Falta un historial compartido.', 'Lo acordado queda registrado en el CRM.', 'Ubicaste la desconexión. Revisemos tu operación.'][i],
+  secundario: 'El cliente ya los mandó por WhatsApp, pero quien lo atiende ahora no los encuentra en el CRM.',
+  microcopy: i === 4 ? MICRO : '', cta: i === 4 ? CTA : '',
+}));
+const EDITOR = {
+  carrusel: { tema: 'Datos repetidos', objetivo: 'conversión', segmento: '', insight: 'x', hook: 'Tu equipo vuelve a pedir los datos.', slides: SLIDES },
+  individual: { tema: 'Mensajes sin respuesta', objetivo: 'conversión', segmento: '', insight: 'x', titular: 'Te escribieron. Nadie contestó.', secundario: 'Conectamos tu WhatsApp y tu CRM para que cada mensaje tenga un siguiente paso.', microcopy: MICRO, cta: CTA },
+};
+const PAPEL = ['plano-general', 'detalle-macro', 'sistema', 'ruptura', 'resolucion'];
+const treatment = (type, lenguaje, firmas) => ({
+  nombre: 'n', tesis_visual: 't', metafora: 'm', lenguaje, modificador: 'ninguno', materia_y_tratamiento: 'm', paleta: 'p', luz_y_camara: 'l', logica_composicion: 'c', arco_visual: 'a', firmas, prueba_del_silencio: 's', riesgo: 'r',
+  ...(type === 'carrusel'
+    ? { slides: PAPEL.map((papel, i) => ({ papel, escena: `scene ${i + 1}`, zona_texto: 'top', zona_logo: i === 4 ? 'none' : i % 2 ? 'none' : 'bottom-left' })) }
+    : { imagen: { papel: 'primer-plano', escena: 'scene', zona_texto: 'left', zona_logo: 'bottom-right' } }),
 });
+const DIR = (type) => ({ encaje: treatment(type, 'objeto-3d', ['diagonal', 'tinta-unica']), comodin: treatment(type, 'risografia', ['paralelogramo-lima', 'diagonal']) });
+const notas = (type, n = 4) => Object.fromEntries((type === 'carrusel' ? ['idea', 'sofisticacion', 'originalidad', 'composicion', 'jerarquia', 'integracion', 'identidad', 'coherencia'] : ['idea', 'sofisticacion', 'originalidad', 'composicion', 'jerarquia', 'integracion', 'identidad']).map((d) => [d, { nota: n, evidencia: 'e' }]));
+const copies = (type) => (type === 'carrusel' ? SLIDES : [EDITOR.individual]);
+const cleanGate = (type, n) => ({ imagenes: Array.from({ length: n }, (_, i) => ({ n: i + 1, bloques: imageTexts(copies(type)[i]), texto_no_solicitado: [], marcas_tipo_logo: [], marcas_de_terceros: [] })) });
 
-test('a failed editorial step keeps the model answer in the manifest; a fixed objective constrains the director', async () => {
-  const schemas = [];
-  const ai = {
-    async respond({ step, schema }) {
-      if (step === 'director') { schemas.push(schema); this.onUsage({ step, costUsd: 0.01 }); return { tema: 'x', objetivo: 'reconocimiento del problema', segmento: '' }; }
-      this.onUsage({ step, costUsd: 0.07 });
-      return '# CARRUSEL VERK — x\n(respuesta incompleta)';
-    },
-  };
-  const drive = fakeDrive({ status: 'failed', key: '2026-11-11-1900', createdAt: '2026-11-12T01:42:30Z', errors: [{ step: 'generate', message: '02: salida fuera de formato' }], usage: [{ costUsd: 0.0828 }], cost: { usd: 0.0828 } });
-  await assert.rejects(runSlot({ slot: '1900', date: '2026-11-11', objetivo: 'reconocimiento del problema', now: at('2026-11-12T02:30:00Z'), waitForSlot: false }, { drive, ai, ig: boom, models: { image: 'i', text: 't', vision: 'v' }, log: () => {} }), /02: salida fuera de formato/);
-  assert.deepEqual(schemas[0].properties.objetivo.enum, ['reconocimiento del problema']);
-  const m = drive.files.get('M');
-  assert.equal(m.key, '2026-11-11-1900');
-  assert.equal(m.errors.at(-1).detail.raw, '# CARRUSEL VERK — x\n(respuesta incompleta)');
-  assert.match(m.errors.at(-1).detail.message, /^02:/);
-  assert.equal(m.attempts.length, 1);
-  assert.equal(m.attempts[0].cost.usd, 0.0828);
-  assert.deepEqual([m.cost.usd, m.cost.slotUsd], [0.08, 0.1628]);
-});
+/** A clean gate answer: each image transcribed exactly as the gate prompt expects it. */
+const gateFromPrompt = (parts) => ({ imagenes: parts.filter((x) => typeof x === 'string' && /^Imagen \d+\. Texto esperado:/.test(x)).map((x, i) => ({ n: i + 1, bloques: [...x.matchAll(/«([^»]*)»/g)].map((m) => m[1]), texto_no_solicitado: [], marcas_tipo_logo: [], marcas_de_terceros: [] })) });
 
-test('diagnostics: library saved before images, rejected attempts uploaded, review gets the official references', async () => {
-  const copyA = lib.parseIndividual(outA).copy;
-  const officialWordmark = await readFile(new URL('../../public/images/logo-simple.png', import.meta.url));
-  let n = 0, reviewRefs;
-  const drive = fakeDrive(null);
-  const events = [];
-  const up = drive.upload, wj = drive.writeJson;
-  drive.upload = async (name, p, buf, mime) => { events.push(`upload ${p}/${name}`); return up(name, p, buf, mime); };
-  drive.writeJson = async (id, d) => { events.push(`manifest library=${Boolean(d.library)} status=${d.status}`); return wj(id, d); };
-  const ai = {
-    async respond({ step, references }) {
-      if (step === 'director') return { tema: 'x', objetivo: 'conversión', segmento: '' };
-      if (step === '01') return outA;
-      if (step.startsWith('texto')) return { blocks: lib.expectedTexts(copyA) };
-      if (step.startsWith('identidad')) { reviewRefs = references; return { criterios: [{ criterio: 'ok', cumple: true, motivo: '' }] }; }
+/** Simulated OpenAI client for produce()/runSlot(): answers by step, images are flat violet; records every call and its cost. */
+function fakeAI(type, over = {}) {
+  const calls = [];
+  const img = (size) => { const [w, h] = size.split('x').map(Number); return sharp({ create: { width: w, height: h, channels: 3, background: TOKENS.violet } }).jpeg({ quality: 95 }).toBuffer(); };
+  return {
+    calls,
+    async respond({ step, parts, schema, model }) {
+      calls.push({ kind: 'respond', step, parts, schema, model });
+      this.onUsage?.({ step, costUsd: 0.01 });
+      if (over[step]) return over[step](calls);
+      if (step === 'editor') return structuredClone(EDITOR[type]);
+      if (step === 'director de arte') return structuredClone(DIR(type));
+      if (step === 'selección') return { puntos: [], ganador: 'A', confianza: 'alta', motivo: 'm' };
+      if (step.startsWith('puerta')) return gateFromPrompt(parts);
+      if (step === 'crítico') return { dimensiones: notas(type), imagenes: [], huella: { lenguaje: 'risografía textil', motivos: ['cintas'], firmas: [] }, veredicto: 'v' };
       throw new Error(step);
     },
-    async generateImage({ references }) {
-      events.push('imagen');
-      assert.ok(references[0].equals(officialWordmark)); // the generator gets the original file's bytes
-      if (n++ === 0) return sharp({ create: { width: 1024, height: 1536, channels: 3, background: TOKENS.violet } }).png().toBuffer(); // 2:3: objective failure
-      return generated(TOKENS.violet, lib.parseIndividual(outA).logoUse);
+    async generateImage({ step, size = '1088x1360', quality = 'high', references = [], prompt }) {
+      calls.push({ kind: 'image', step, size, quality, refs: references.length, prompt });
+      this.onUsage?.({ step, costUsd: quality === 'low' ? 0.023 : 0.06 });
+      return img(size);
     },
   };
-  await runSlot({ slot: '0800', dryRun: true, now: at('2026-11-12T12:35:00Z') }, { drive, ai, ig: boom, models: { image: 'i', text: 't', vision: 'v' }, log: () => {} });
-  assert.ok(events.indexOf('manifest library=true status=generating') < events.indexOf('imagen'));
-  assert.ok(events.includes('upload F/rechazos/01-intento-1-original.jpg'));
-  assert.ok(reviewRefs.length === 1 && reviewRefs[0].equals(officialWordmark));
-  const m = drive.files.get('M');
-  assert.match(m.validation.rejections[0].reason, /proporción 1024×1536 distinta de 4:5/);
-  assert.ok(m.validation.diagnostics[0].logo.found[0].iou >= LOGO_CHECK.minIoU);
-  assert.equal(m.library.attach[0], 'lab/brand/wordmark-ink.png');
+}
+const MODELS = { image: 'gpt-image-2.6-sunburst', text: 'gpt-6.1-sol', vision: 'gpt-6.1-terra' };
+
+test('carousel: editor → art director → 2 sketches → selection → cover from sketch → 4 slides styled by the cover → gate → critic', async () => {
+  const ai = fakeAI('carrusel');
+  const stored = [];
+  const p = await produce({ ai, models: MODELS, type: 'carrusel', random: () => 0, store: async (k, n) => stored.push(`${k}/${n}`) });
+  assert.deepEqual(ai.calls.map((c) => c.step), ['editor', 'director de arte', 'boceto encaje', 'boceto comodin', 'selección', 'final 1', 'final 2', 'final 3', 'final 4', 'final 5', 'puerta', 'crítico']);
+  const imgs = ai.calls.filter((c) => c.kind === 'image');
+  assert.deepEqual(imgs.slice(0, 2).map((c) => [c.size, c.quality, c.refs]), [['768x960', 'low', 0], ['768x960', 'low', 0]]);
+  assert.deepEqual(imgs.slice(2).map((c) => [c.size, c.quality, c.refs]), Array(5).fill(['1088x1360', 'high', 1]));
+  assert.match(imgs[2].prompt, /^Image 1 is the approved composition sketch/);
+  for (const c of imgs.slice(3)) assert.match(c.prompt, /^Image 1 is the STYLE reference of this carousel[\s\S]*Do NOT copy its composition/);
+  assert.equal(p.artDirection.chosen, 'encaje'); // random 0 → encaje is A; the critic picked A
+  assert.deepEqual(stored, ['exploracion/boceto-encaje.jpg', 'exploracion/boceto-comodin.jpg']);
+  assert.equal(p.images.length, 5);
+  for (const im of p.images) assert.deepEqual(await sharp(im.final).metadata().then((m) => [m.format, m.width, m.height]), ['jpeg', 1080, 1350]);
+  assert.deepEqual(p.images.map((im) => im.logo && im.logo.color), [TOKENS.ink, null, TOKENS.ink, null, TOKENS.ink]); // slides 1 and 5 always carry it
+  assert.equal(p.artDirection.overrides[0], 'encaje slide 5: zona_logo none → bottom-left');
+  assert.equal(p.decision.publishable, true);
+  assert.equal(p.caption, `Tu equipo vuelve a pedir los datos.\n\n${CTA} · ${MICRO}`);
+  assert.deepEqual(p.refinements, []);
 });
 
-test('spending limit per run stops generation (not counted as a rejection)', async () => {
-  const ai = {
-    async respond({ step }) {
-      if (step === 'director') { this.onUsage({ step, costUsd: 0.01 }); return { tema: 'x', objetivo: 'conversión', segmento: '' }; }
-      this.onUsage({ step, costUsd: 0.05 }); return outA;
-    },
-    async generateImage() { this.onUsage({ step: 'img', costUsd: 9 }); return generated(TOKENS.violet, WM_USE); },
-  };
+test('no micro-headers: editor schema has no label field; every image prompt forbids headers and keeps the image rich', async () => {
+  for (const type of ['carrusel', 'individual']) {
+    const ai = fakeAI(type);
+    await produce({ ai, models: MODELS, type, random: () => 0 });
+    const editor = ai.calls.find((c) => c.step === 'editor');
+    assert.doesNotMatch(JSON.stringify(editor.schema), /etiqueta/);
+    assert.match(editor.parts[0], /Sin microencabezados/);
+    assert.match(ai.calls.find((c) => c.step === 'director de arte').parts[0], /Sin microencabezados[\s\S]*sin simplificar la imagen/);
+    for (const c of ai.calls.filter((x) => x.kind === 'image')) {
+      assert.match(c.prompt, /No eyebrow or header text of any kind[\s\S]*keep the full richness of the image/);
+      assert.doesNotMatch(c.prompt, /\b0\d \/ 0\d\b|Spine label|label, top-left/);
+    }
+  }
+});
+
+test('individual: its own single-image concept (not a carousel slide), 3 images, no «coherencia», within the $0.25 budget', async () => {
+  const ai = fakeAI('individual');
+  let spent = 0;
+  ai.onUsage = (u) => { spent += u.costUsd; };
+  const p = await produce({ ai, models: MODELS, type: 'individual', random: () => 0.9, spent: () => spent });
+  assert.deepEqual(ai.calls.map((c) => c.step), ['editor', 'director de arte', 'boceto encaje', 'boceto comodin', 'selección', 'final 1', 'puerta', 'crítico']);
+  const ad = ai.calls.find((c) => c.step === 'director de arte');
+  assert.ok(ad.schema.properties.encaje.properties.imagen && !ad.schema.properties.encaje.properties.slides);
+  assert.match(ad.parts[0], /UNA sola imagen que se sostiene sola \(no es una slide de carrusel\)/);
+  const finalPrompt = ai.calls.find((c) => c.step === 'final 1').prompt;
+  assert.match(finalPrompt, /a single Instagram post \(one standalone image, not part of a series\)/);
+  assert.doesNotMatch(finalPrompt, /slide \d of 5|carousel/);
+  assert.equal(p.artDirection.chosen, 'comodin'); // random 0.9 → comodín is A
+  assert.equal(p.images.length, 1);
+  assert.equal(p.images[0].logo.zone, 'bottom-right');
+  assert.equal('coherencia' in p.decision.notas, false);
+  assert.equal(p.decision.publishable, true);
+  assert.equal(p.caption, `Te escribieron. Nadie contestó.\n\nConectamos tu WhatsApp y tu CRM para que cada mensaje tenga un siguiente paso.\n\n${CTA} · ${MICRO}`);
+  assert.ok(spent <= BUDGET.individual.capUsd, `${spent}`);
+});
+
+test('unrequested text: headers and counters are caught; hyphen cuts, line breaks and imperfect transcriptions are not', () => {
+  const expected = imageTexts(SLIDES[3]);
+  assert.deepEqual(unrequestedText(expected, ['04 / 05 · REGISTRO CONECTADO', ...expected], []), ['04 / 05 · REGISTRO CONECTADO']);
+  assert.deepEqual(unrequestedText(expected, [...expected, 'REGISTRO CONECTADO'], ['REGISTRO CONECTADO']), ['REGISTRO CONECTADO']); // reported label
+  assert.deepEqual(unrequestedText(expected, ['Lo acordado queda regis-', 'trado en el CRM.'], ['regis-', 'trado en el CRM.']), []); // hyphen cut
+  assert.deepEqual(unrequestedText(expected, ['Lo acordado queda', 'registrado en el CRM.', 'El cliente ya los mandó por'], []), []); // line breaks
+  assert.deepEqual(unrequestedText(expected, ['Lo acordado queda registrado en el CRN.'], ['CRN']), []); // near-miss of a copy word
+  assert.deepEqual(unrequestedText(expected, ['Nuevo'], []), []); // one stray word not reported: tolerated
+  assert.deepEqual(unrequestedText(expected, ['SECCIÓN SISTEMAS'], []), ['SECCIÓN SISTEMAS']); // two unknown words
+  assert.equal(dehyphen('regis- trado'), 'registrado');
+});
+
+test('wordmark from the official SVG: logo threshold 3:1 (not WCAG text 4.5), measured on the corner itself, other corner if busy', async () => {
+  const violet = await flat('#5F5EE0'); // a slightly darker generated violet: ink ≈ 3.9:1
+  const v = await placeWordmark(violet, 'bottom-left');
+  assert.equal(v.problem, null);
+  assert.deepEqual([v.logo.color, v.logo.zone], [TOKENS.ink, 'bottom-left']);
+  assert.ok(v.logo.contrast >= 3 && v.logo.contrast < 4.5, `${v.logo.contrast}`);
+  assert.equal((await placeWordmark(await flat(TOKENS.ink), 'bottom-right')).logo.color, TOKENS.cream);
+  // the measurement reads the corner, not the whole image (a dark block elsewhere does not change it)
+  const cornerOnly = await measureCorner(await flat(TOKENS.cream, [rect(0, 0, 1080, 900, TOKENS.ink)]), 'bottom-left');
+  assert.deepEqual([cornerOnly.color, cornerOnly.busy < 5], [TOKENS.ink, true]);
+  // a busy planned corner → the other bottom corner; both busy → objective problem, nothing placed
+  const stripes = (x0) => Array.from({ length: 8 }, (_, i) => rect(x0 + i * 40, 1180, 20, 160, TOKENS.ink));
+  const moved = await placeWordmark(await flat(TOKENS.cream, stripes(20)), 'bottom-left');
+  assert.deepEqual([moved.logo.zone, moved.logo.moved, moved.problem], ['bottom-right', true, null]);
+  const blocked = await placeWordmark(await flat(TOKENS.cream, [...stripes(20), ...stripes(780)]), 'bottom-left');
+  assert.match(blocked.problem, /zona del wordmark no apta/);
+  assert.equal((await placeWordmark(await flat(TOKENS.cream), 'none')).logo, null);
+});
+
+test('publication rule: explicit thresholds per format', () => {
+  const ok = { imagenes: [] };
+  const gates = (n) => Array.from({ length: n }, () => ({ missing: [], unrequested: [], logoLike: [], thirdParty: [] }));
+  assert.equal(decide('carrusel', { gates: gates(5), logos: [], critique: { ...ok, dimensiones: notas('carrusel') } }).publishable, true);
+  const low = notas('carrusel'); low.coherencia.nota = 3;
+  assert.deepEqual(decide('carrusel', { gates: gates(5), logos: [], critique: { ...ok, dimensiones: low } }).reasons, ['coherencia = 3 (< 4)']);
+  const two = notas('individual'); two.originalidad.nota = 2;
+  assert.match(decide('individual', { gates: gates(1), logos: [], critique: { ...ok, dimensiones: two } }).reasons[0], /originalidad = 2/);
+  const g = gates(1); g[0].logoLike = ['tres barras paralelas'];
+  assert.deepEqual(decide('individual', { gates: g, logos: [], critique: { ...ok, dimensiones: notas('individual') } }).reasons, ['imagen 1: marca tipo logo: tres barras paralelas']);
+  assert.equal(decide('individual', { gates: gates(1), logos: [{ problem: 'zona del wordmark no apta' }], critique: { ...ok, dimensiones: notas('individual') } }).publishable, false);
+});
+
+test('bounded refinement: an unrequested header is fixed once, re-checked, and the old version is kept in rechazos/', async () => {
+  let gates = 0;
+  const ai = fakeAI('individual', {
+    puerta: () => { gates++; const g = cleanGate('individual', 1); g.imagenes[0].bloques.unshift('MENSAJES SIN RESPUESTA'); g.imagenes[0].texto_no_solicitado = ['MENSAJES SIN RESPUESTA']; return g; },
+  });
+  const stored = [];
+  const p = await produce({ ai, models: MODELS, type: 'individual', random: () => 0, store: async (k, n) => stored.push(`${k}/${n}`) });
+  const steps = ai.calls.map((c) => c.step);
+  assert.deepEqual(steps.slice(-3), ['crítico', 'refinamiento 1', 'puerta (refinadas)']); // no second critic: objective-only fix
+  assert.match(ai.calls.find((c) => c.step === 'refinamiento 1').prompt, /texto no solicitado: «MENSAJES SIN RESPUESTA»[\s\S]*Keep everything else exactly as it is/);
+  assert.ok(stored.includes('rechazos/01-antes-del-refinamiento.jpg'));
+  assert.equal(p.refinements[0].image, 1);
+  assert.equal(p.decision.publishable, true);
+  assert.equal(gates, 1);
+});
+
+test('refinement respects the budget and the per-format limit; a «mayor» critic problem triggers one edit and a second critic', async () => {
+  const header = () => { const g = cleanGate('individual', 1); g.imagenes[0].texto_no_solicitado = ['01 / 01']; g.imagenes[0].bloques.push('01 / 01'); return g; };
+  const poor = fakeAI('individual', { puerta: header });
+  const p = await produce({ ai: poor, models: MODELS, type: 'individual', random: () => 0, spent: () => 0.2 });
+  assert.deepEqual(p.refinements, [{ image: 1, skipped: 'presupuesto' }]);
+  assert.equal(p.decision.publishable, false);
+  assert.ok(!poor.calls.some((c) => c.step.startsWith('refinamiento')));
+
+  let critics = 0;
+  const major = fakeAI('carrusel', {
+    'crítico': () => ({ dimensiones: notas('carrusel', critics++ ? 4 : 3), imagenes: [2, 3, 4].map((n) => ({ n, problemas: [{ gravedad: 'mayor', descripcion: 'd', correccion: 'c' }] })), huella: { lenguaje: 'l', motivos: [], firmas: [] }, veredicto: 'v' }),
+  });
+  const q = await produce({ ai: major, models: MODELS, type: 'carrusel', random: () => 0 });
+  assert.deepEqual(major.calls.filter((c) => c.step.startsWith('refinamiento')).map((c) => c.step), ['refinamiento 2', 'refinamiento 3']); // 2 per carousel
+  assert.deepEqual(q.refinements.find((r) => r.skipped), { image: 4, skipped: 'límite de refinamientos' });
+  assert.equal(critics, 2);
+  assert.equal(q.decision.publishable, true); // scores of the second critic
+});
+
+test('visual memory: recent languages are out (2 for both, 5 for the bold treatment); topics reach the editor', async () => {
+  const h = (lenguaje, tema) => ({ status: 'published', type: 'carrusel', date: '2026-11-1x', editorial: { tema }, artDirection: { lenguaje, modificador: 'ninguno', metafora: 'm' }, huella: { motivos: ['cintas'] } });
+  const history = [h('risografia', 'A'), h('objeto-3d', 'B'), h('collage', 'C'), h('interfaz', 'D'), h('generativo', 'E'), h('pixel-sorting', 'F'), { status: 'failed', artDirection: { lenguaje: 'foto-intervenida' } }];
+  const m = visualMemory(history);
+  assert.deepEqual(LENGUAJES.filter((l) => !m.allowed.includes(l)), ['risografia', 'objeto-3d']);
+  assert.ok(['collage', 'interfaz', 'generativo'].every((l) => !m.allowedBold.includes(l)) && m.allowedBold.includes('pixel-sorting') && m.allowedBold.includes('foto-intervenida'));
+  const ai = fakeAI('carrusel', { 'director de arte': () => { const d = DIR('carrusel'); d.encaje.lenguaje = 'interfaz'; d.comodin.lenguaje = 'pixel-sorting'; return d; } });
+  await produce({ ai, models: MODELS, type: 'carrusel', history, random: () => 0 });
+  const ad = ai.calls.find((c) => c.step === 'director de arte');
+  assert.ok(!ad.schema.properties.encaje.properties.lenguaje.enum.includes('risografia'));
+  assert.ok(!ad.schema.properties.comodin.properties.lenguaje.enum.includes('collage'));
+  assert.match(ad.parts[0], /risografia · m · motivos: cintas/);
+  assert.match(ai.calls[0].parts[0], /temas recientes: A \| B \| C/);
+});
+
+test('invalid editorial or art direction stops before any image is paid for', async () => {
+  const digits = fakeAI('carrusel', { editor: () => { const e = structuredClone(EDITOR.carrusel); e.slides[1].secundario = 'Responde en 5 minutos.'; return e; } });
+  await assert.rejects(produce({ ai: digits, models: MODELS, type: 'carrusel' }), (e) => e instanceof PieceError && e.detail.includes('pieza 2: cifras'));
+  const sameLang = fakeAI('carrusel', { 'director de arte': () => { const d = DIR('carrusel'); d.comodin.lenguaje = d.encaje.lenguaje; return d; } });
+  await assert.rejects(produce({ ai: sameLang, models: MODELS, type: 'carrusel' }), /dirección de arte no válida/);
+  for (const ai of [digits, sameLang]) assert.ok(!ai.calls.some((c) => c.kind === 'image'));
+});
+
+// ── The new system inside the slot run ────────────────────────────────────
+test('scheduled path (individual): Lean piece generated, stored, waits for the slot, publishes once and verifies', async () => {
+  const ai = fakeAI('individual');
   const drive = fakeDrive(null);
-  await assert.rejects(runSlot({ slot: '0800', dryRun: true, now: at('2026-11-12T12:35:00Z') }, { drive, ai, ig: boom, models: { image: 'i', text: 't', vision: 'v' }, log: () => {} }), /límite de gasto por pieza superado/);
+  const order = [];
+  const jpg = await flat(TOKENS.violet);
+  const r = await runSlot({ slot: '0800', now: at('2026-11-12T12:35:00Z') }, {
+    drive, ai, models: MODELS, log: () => {}, wait: async () => order.push('espera'), fetch: mockFetch(() => new Response(jpg)),
+    ig: { publishSingle: async ({ caption: c }) => { order.push('publica'); assert.equal(c, caption('individual', { copy: [EDITOR.individual] })); return { mediaId: 'M8', containerIds: ['C1'], verification: { ok: true, permalink: 'https://www.instagram.com/p/A/' } }; } },
+  });
+  assert.deepEqual(r, { status: 'published', mediaId: 'M8', verified: true, permalink: 'https://www.instagram.com/p/A/' });
+  assert.deepEqual(order, ['espera', 'publica']);
+  const m = drive.files.get('M');
+  assert.equal(m.status, 'published');
+  assert.equal(m.version, 2);
+  assert.ok(m.artDirection.lenguaje && m.huella.lenguaje && m.validation.decision.publishable);
+  assert.equal(m.usage.length, 8);
+  assert.ok(m.cost.usd > 0 && m.cost.usd <= BUDGET.individual.capUsd);
+  assert.deepEqual(drive.uploads.sort(), ['F/exploracion/boceto-comodin.jpg', 'F/exploracion/boceto-encaje.jpg', 'F/final/01.jpg', 'F/original/01-original.jpg']);
+});
+
+test('below the quality rule: stored as «failed» with every image, never published, no fallback, no retry by the backup', async () => {
+  const ai = fakeAI('carrusel', { 'crítico': () => ({ dimensiones: notas('carrusel', 3), imagenes: [], huella: { lenguaje: 'l', motivos: [], firmas: [] }, veredicto: 'v' }) });
+  const drive = fakeDrive(null);
+  await assert.rejects(runSlot({ slot: '1900', now: at('2026-11-12T23:35:00Z') }, { drive, ai, ig: boom, models: MODELS, log: () => {}, wait: noWait }), /calidad insuficiente/);
+  const m = drive.files.get('M');
+  assert.equal(m.status, 'failed');
+  assert.ok(m.errors.at(-1).detail.includes('idea = 3 (< 4)'));
+  assert.equal(m.files.final.length, 5); // kept in Drive for review
+  assert.ok(drive.uploads.includes('F/hoja-de-contacto.jpg'));
+  assert.deepEqual(await runSlot({ slot: '1900', onlyIfMissing: true, now: at('2026-11-13T00:05:00Z') }, { drive, ai: boom, ig: boom, models: MODELS, log: () => {} }), { status: 'skipped' });
+});
+
+test('API and billing errors stop the run at once: no refinement, no retry, not a quality failure', async () => {
+  const ai = fakeAI('individual', { puerta: () => { throw new HttpError('openai /responses: HTTP 429 credit_balance_exhausted', { status: 429, code: 'credit_balance_exhausted' }); } });
+  const drive = fakeDrive(null);
+  await assert.rejects(runSlot({ slot: '1300', dryRun: true, now: at('2026-11-12T17:35:00Z') }, { drive, ai, ig: boom, models: MODELS, log: () => {} }), /credit_balance_exhausted/);
+  assert.ok(!ai.calls.some((c) => c.step.startsWith('refinamiento') || c.step === 'crítico'));
   const m = drive.files.get('M');
   assert.equal(m.status, 'failed');
   assert.equal(m.validation, undefined);
+
+  const f = mockFetch(() => json(429, { error: { message: 'You have no credits remaining.', code: 'credit_balance_exhausted' } }));
+  const real = createOpenAI({ apiKey: 'K', fetch: f, wait: noWait });
+  await assert.rejects(real.respond({ step: 'editor', model: 'gpt-6.1-sol', parts: ['x'] }), /credit_balance_exhausted/);
+  assert.equal(f.calls.length, 1);
 });
 
-// ── Prompts as creative authority: deterministic processing, diagnostics never veto ──
-import { prepareForInstagram, IG_SIZE } from './validate.mjs';
+test('hard spending stop per run (safety net above the planner)', async () => {
+  const ai = fakeAI('individual');
+  const gen = ai.generateImage.bind(ai);
+  ai.generateImage = async function (o) { this.onUsage?.({ step: o.step, costUsd: 5 }); return gen(o); };
+  const drive = fakeDrive(null);
+  await assert.rejects(runSlot({ slot: '0800', dryRun: true, now: at('2026-11-12T12:35:00Z') }, { drive, ai, ig: boom, models: MODELS, log: () => {} }), /límite de gasto por pieza superado/);
+  assert.equal(drive.files.get('M').status, 'failed');
+});
 
 test('prepareForInstagram: uniform resize keeping 4:5, no crop or deformation; a compliant image is left untouched', async () => {
-  const src = await generated(TOKENS.cream, WM_USE); // 1088×1360 from the generator
+  const src = await sharp({ create: { width: 1088, height: 1360, channels: 3, background: TOKENS.cream } }).composite([rect(48, 1200, 220, 53, TOKENS.ink)]).jpeg().toBuffer();
   const { buffer, changed } = await prepareForInstagram(src);
   const m = await sharp(buffer).metadata();
   assert.deepEqual([m.format, m.width, m.height, changed], ['jpeg', 1080, 1350, true]);
@@ -729,105 +610,4 @@ test('prepareForInstagram: uniform resize keeping 4:5, no crop or deformation; a
   assert.ok(again.changed === false && again.buffer === buffer); // byte for byte
   await assert.rejects(prepareForInstagram(await sharp({ create: { width: 1024, height: 1536, channels: 3, background: '#000' } }).png().toBuffer()), /no se recorta ni se deforma/);
   await assert.rejects(prepareForInstagram(Buffer.from('<!doctype html>')), /ilegible/);
-  // content preserved: the mark found in the source is found at the same (scaled) place in the output
-  const before = await checkLogo(await sharp(src).resize(1080, 1350).jpeg().toBuffer(), await parseLogoUse(WM_USE));
-  const after = await checkLogo(buffer, await parseLogoUse(WM_USE));
-  assert.deepEqual([after.found[0].x, after.found[0].y, after.found[0].w], [before.found[0].x, before.found[0].y, before.found[0].w]);
-});
-
-test('logo is never altered or replaced, and negative diagnostics (no logo, vision veto) do not block publishing', async () => {
-  const copyA = lib.parseIndividual(outA).copy;
-  // the generator returns a slide WITHOUT any logo: published as generated, the gap is only recorded
-  const original = await sharp({ create: { width: 1088, height: 1360, channels: 3, background: TOKENS.violet } }).jpeg({ quality: 95 }).toBuffer();
-  const ai = {
-    async respond({ step }) {
-      if (step === 'director') return { tema: 'x', objetivo: 'conversión', segmento: '' };
-      if (step === '01') return outA;
-      if (step.startsWith('texto')) return { blocks: lib.expectedTexts(copyA) };
-      if (step.startsWith('identidad')) return { criterios: [{ criterio: 'Logo integrado desde la referencia adjunta', cumple: false, motivo: 'no hay logo' }, { criterio: 'Una superficie protagonista', cumple: false, motivo: 'opinión' }] };
-      throw new Error(step);
-    },
-    async generateImage() { return original; },
-  };
-  const drive = fakeDrive(null);
-  const stored = {};
-  const up = drive.upload; drive.upload = async (name, p, buf, mime) => { stored[`${p}/${name}`] = buf; return up(name, p, buf, mime); };
-  const jpg = await flat(TOKENS.violet);
-  const r = await runSlot({ slot: '0800', now: at('2026-11-12T14:05:00Z') }, {
-    drive, ai, models: { image: 'i', text: 't', vision: 'v' }, log: () => {}, wait: noWait, fetch: mockFetch(() => new Response(jpg)),
-    ig: { publishSingle: async () => ({ mediaId: 'M9', containerIds: ['C'], verification: { ok: true, permalink: 'https://www.instagram.com/p/Z/' } }) },
-  });
-  assert.equal(r.status, 'published');
-  assert.ok(stored['F/final/01.jpg'].equals((await prepareForInstagram(original)).buffer)); // exactly the generator's image
-  const d = drive.files.get('M').validation.diagnostics[0];
-  assert.match(d.logo.problems[0], /no se encontró el wordmark oficial/);
-  assert.equal(d.vision.length, 2);
-  assert.deepEqual(drive.files.get('M').validation.rejections, []);
-});
-
-test('sequence integrity: a carousel missing an image is never shared or published', async () => {
-  const drive = fakeDrive({ status: 'ready', type: 'carrusel', caption: 'C', errors: [], copy: [{}, {}, {}, {}, {}], files: { final: ['F1', 'F2', 'F3', 'F4'] } });
-  drive.share = () => { throw new Error('must not share'); };
-  await assert.rejects(runSlot({ slot: '1900', publishOnly: true, date: '2026-11-11', now: at('2026-11-12T03:00:00Z') }, { drive, ai: boom, ig: boom, models: {}, log: () => {} }), /secuencia incompleta: 4 imágenes para 5 esperadas/);
-});
-
-// ── Infrastructure errors stop the run; reuse of the stored editorial piece ──
-test('429 credit_balance_exhausted during the copy check stops the run at once: no regeneration, not a rejection', async () => {
-  const img = (await generated(TOKENS.violet, lib.parseIndividual(outA).logoUse)).toString('base64');
-  const f = mockFetch((c) => {
-    if (c.url.endsWith('/images/edits')) return json(200, { data: [{ b64_json: img }], usage: { input_tokens: 10, output_tokens: 10 } });
-    if (c.url.endsWith('/responses')) return json(429, { error: { message: 'You have no credits remaining.', code: 'credit_balance_exhausted' } });
-  });
-  const ai = createOpenAI({ apiKey: 'K', fetch: f, wait: noWait, onUsage: (u) => ai.onUsage?.(u) });
-  const drive = fakeDrive({ status: 'failed', key: '2026-11-12-0800', createdAt: '2026-11-12T12:31:00Z', errors: [], library: { raw: { '01': outA } } });
-  await assert.rejects(runSlot({ slot: '0800', dryRun: true, reuseLibrary: true, now: at('2026-11-12T12:35:00Z') }, { drive, ai, ig: boom, models: { image: 'gpt-image-2.6-sunburst', text: 't', vision: 'gpt-6.1-terra' }, log: () => {} }), /HTTP 429 credit_balance_exhausted/);
-  assert.equal(f.calls.filter((c) => c.url.endsWith('/images/edits')).length, 1); // never regenerated
-  assert.equal(f.calls.filter((c) => c.url.endsWith('/responses')).length, 1); // and not retried
-  const m = drive.files.get('M');
-  assert.equal(m.status, 'failed');
-  assert.equal(m.validation, undefined);
-  assert.match(m.errors.at(-1).message, /credit_balance_exhausted/);
-});
-
-test('an API error in the vision diagnostic also stops the run (diagnostics swallow only local errors)', async () => {
-  const copyA = lib.parseIndividual(outA).copy;
-  let images = 0;
-  const ai = {
-    async respond({ step }) {
-      if (step.startsWith('texto')) return { blocks: lib.expectedTexts(copyA) };
-      throw new HttpError('openai /responses: HTTP 503', { status: 503 });
-    },
-    async generateImage() { images++; return generated(TOKENS.violet, lib.parseIndividual(outA).logoUse); },
-  };
-  const drive = fakeDrive({ status: 'failed', errors: [], library: { raw: { '01': outA } } });
-  await assert.rejects(runSlot({ slot: '0800', dryRun: true, reuseLibrary: true, now: at('2026-11-12T12:35:00Z') }, { drive, ai, ig: boom, models: {}, log: () => {} }), /HTTP 503/);
-  assert.equal(images, 1);
-});
-
-test('--reuse-library: same carousel from the stored 02/03 outputs, no director/02/03 call, no new piece', async () => {
-  const master = lib.parseMaster(outMaster);
-  const surf = master.slides.map((s) => declaredSurface(s.superficie));
-  const steps = [];
-  const ai = {
-    async respond({ step }) {
-      steps.push(step);
-      const n = Number(step.split(' ')[1]);
-      if (step.startsWith('texto')) return { blocks: lib.expectedTexts(master.slides[n - 1].copy) };
-      if (step.startsWith('identidad')) return { criterios: [] };
-      throw new Error(`unexpected ${step}`);
-    },
-    async generateImage({ prompt }) { const n = Number(prompt.match(/· SLIDE (\d) \/ 5/)[1]); return generated(TOKENS[surf[n - 1]], master.slides[n - 1].logoUse); },
-  };
-  const prev = { status: 'failed', key: '2026-11-11-1900', createdAt: '2026-11-12T16:43:50Z', errors: [{ message: 'credit' }], usage: [], cost: { usd: 0.34 }, library: { raw: { '02': outMaster, '03': outSeg } } };
-  const drive = fakeDrive(prev);
-  const r = await runSlot({ slot: '1900', date: '2026-11-11', dryRun: true, reuseLibrary: true, now: at('2026-11-12T17:00:00Z') }, { drive, ai, ig: boom, models: { image: 'i', text: 't', vision: 'v' }, log: () => {} });
-  assert.deepEqual(r, { status: 'ready' });
-  assert.ok(!steps.some((s) => ['director', '01', '02', '03'].includes(s)));
-  const m = drive.files.get('M');
-  assert.deepEqual(m.director, { reused: true, from: '2026-11-12T16:43:50Z' });
-  assert.equal(m.caption, lib.captionCarousel(master));
-  assert.equal(m.files.final.length, 5);
-  assert.equal(m.attempts.length, 1);
-
-  await assert.rejects(runSlot({ slot: '1900', date: '2026-11-11', dryRun: true, reuseLibrary: true }, { drive: fakeDrive({ status: 'failed', errors: [] }), ai: boom, ig: boom, models: {}, log: () => {} }), /no hay una pieza editorial guardada/);
 });
