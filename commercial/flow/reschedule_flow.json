@@ -1,0 +1,173 @@
+{
+  "version": "7.3",
+  "data_api_version": "3.0",
+  "routing_model": {
+    "FECHA": [
+      "HORA"
+    ],
+    "HORA": [
+      "RESUMEN"
+    ],
+    "RESUMEN": []
+  },
+  "screens": [
+    {
+      "id": "FECHA",
+      "title": "Nueva fecha",
+      "data": {
+        "lead": {
+          "type": "string",
+          "__example__": "{}"
+        },
+        "dates": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              }
+            }
+          },
+          "__example__": [
+            {
+              "id": "2027-01-04",
+              "title": "Lunes 4 de enero"
+            }
+          ]
+        },
+        "intro": {
+          "type": "string",
+          "__example__": "Necesitamos mover tu reunión del lunes 4 de enero, 07:00 h."
+        }
+      },
+      "layout": {
+        "type": "SingleColumnLayout",
+        "children": [
+          {
+            "type": "TextBody",
+            "text": "${data.intro}"
+          },
+          {
+            "type": "Dropdown",
+            "name": "date",
+            "label": "Día",
+            "required": true,
+            "data-source": "${data.dates}"
+          },
+          {
+            "type": "Footer",
+            "label": "Ver horarios",
+            "on-click-action": {
+              "name": "data_exchange",
+              "payload": {
+                "lead": "${data.lead}",
+                "date": "${form.date}"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "HORA",
+      "title": "Elige la hora",
+      "data": {
+        "lead": {
+          "type": "string",
+          "__example__": "{}"
+        },
+        "times": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              }
+            }
+          },
+          "__example__": [
+            {
+              "id": "2027-01-04T10:00:00-06:00",
+              "title": "10:00"
+            }
+          ]
+        }
+      },
+      "layout": {
+        "type": "SingleColumnLayout",
+        "children": [
+          {
+            "type": "TextBody",
+            "text": "Hora del centro de México. La reunión dura 20 minutos por Google Meet."
+          },
+          {
+            "type": "Dropdown",
+            "name": "slot",
+            "label": "Hora",
+            "required": true,
+            "data-source": "${data.times}"
+          },
+          {
+            "type": "Footer",
+            "label": "Revisar",
+            "on-click-action": {
+              "name": "data_exchange",
+              "payload": {
+                "lead": "${data.lead}",
+                "slot": "${form.slot}"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "RESUMEN",
+      "title": "Confirma el cambio",
+      "terminal": true,
+      "success": true,
+      "data": {
+        "lead": {
+          "type": "string",
+          "__example__": "{}"
+        },
+        "slot": {
+          "type": "string",
+          "__example__": "2027-01-04T10:00:00-06:00"
+        },
+        "summary": {
+          "type": "string",
+          "__example__": "Lunes 4 de enero, 10:00 h"
+        }
+      },
+      "layout": {
+        "type": "SingleColumnLayout",
+        "children": [
+          {
+            "type": "TextBody",
+            "text": "${data.summary}"
+          },
+          {
+            "type": "Footer",
+            "label": "Confirmar nueva fecha",
+            "on-click-action": {
+              "name": "data_exchange",
+              "payload": {
+                "lead": "${data.lead}",
+                "slot": "${data.slot}"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

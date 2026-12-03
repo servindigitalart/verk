@@ -1,0 +1,8 @@
+.venv
+.env
+*.pem
+tests
+docs
+flow
+__pycache__
+.pytest_cache

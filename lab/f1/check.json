@@ -1,0 +1,47 @@
+{
+  "axe": {
+    "/hero/": [],
+    "/sculpture/?r=three&force=1": [],
+    "/motion/": [],
+    "/sequence/?sweep=cut": [],
+    "/systems/": []
+  },
+  "scrollX": {
+    "/hero/ @390": 0,
+    "/hero/ @1024": 0,
+    "/sculpture/?r=three&force=1 @390": 0,
+    "/sculpture/?r=three&force=1 @1024": 0,
+    "/motion/ @390": 0,
+    "/motion/ @1024": 0,
+    "/sequence/?sweep=cut @390": 0,
+    "/sequence/?sweep=cut @1024": 0,
+    "/systems/ @390": 0,
+    "/systems/ @1024": 0
+  },
+  "lcp": {
+    "hero (póster AVIF)": {
+      "entradas": [
+        {
+          "t": 108,
+          "el": "IMG.poster",
+          "size": 128164
+        }
+      ],
+      "h1": {
+        "opacity": "1",
+        "animacion": "none",
+        "clip": "none",
+        "visibility": "visible"
+      }
+    },
+    "hero sin JS": {
+      "entradas": "(sin JS no hay observador)",
+      "h1": {
+        "opacity": "1",
+        "animacion": "none",
+        "clip": "none",
+        "visibility": "visible"
+      }
+    }
+  }
+}

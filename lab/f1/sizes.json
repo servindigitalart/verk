@@ -1,0 +1,38 @@
+{
+  "tool": "esbuild 0.27.7 · bundle · minify · esm · gzip -9",
+  "unit": "KiB",
+  "chunks": {
+    "sculpture/dist/three.js": {
+      "min": 543.71,
+      "gzip": 137.15,
+      "minByPackage": {
+        "three": 535.56,
+        "propio (lab/f1)": 8.1
+      }
+    },
+    "sculpture/dist/webgl2.js": {
+      "min": 9.97,
+      "gzip": 4.99,
+      "minByPackage": {
+        "propio (lab/f1)": 9.93
+      }
+    },
+    "motion/dist/pointer-motion.js": {
+      "min": 13.71,
+      "gzip": 5.66,
+      "minByPackage": {
+        "motion-utils": 0.18,
+        "motion-dom": 10.72,
+        "framer-motion": 0.89,
+        "propio (lab/f1)": 1.89
+      }
+    },
+    "motion/dist/pointer-vanilla.js": {
+      "min": 2.37,
+      "gzip": 1.2,
+      "minByPackage": {
+        "propio (lab/f1)": 2.34
+      }
+    }
+  }
+}

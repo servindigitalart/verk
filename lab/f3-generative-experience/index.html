@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VERK · F3 · Generative Experience</title>
+<link rel="stylesheet" href="../f2-exploration/shared/base.css">
+<style>
+  body { background: var(--cream); }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: clamp(32px, 6vw, 80px) clamp(16px, 4vw, 48px) 96px; }
+  header.top { display: grid; gap: 14px; margin-bottom: clamp(36px, 6vw, 64px); }
+  header.top h1 { font: 700 clamp(44px, 7vw, 96px)/.92 var(--text); letter-spacing: -.045em; }
+  .status { display: inline-flex; align-items: center; gap: 10px; justify-self: start; padding: 10px 16px; border-radius: 999px; background: var(--ink); color: var(--cream); font: 500 15px var(--text); }
+  .status i { width: 18px; height: 6px; border-radius: 3px; background: var(--lime); transform: skewX(-45deg); }
+  h2 { font: 700 clamp(28px, 3.4vw, 44px)/1 var(--text); letter-spacing: -.035em; margin-bottom: 18px; }
+  section { padding-block: clamp(30px, 5vw, 52px); border-top: 1px solid rgb(15 15 15 / .16); }
+  .grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .card { display: grid; gap: 10px; align-content: start; }
+  .card img { width: 100%; height: auto; border-radius: 8px; border: 1px solid rgb(15 15 15 / .12); }
+  .card h3 { font: 700 21px/1.1 var(--text); letter-spacing: -.02em; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--ink); text-decoration: none; font: 500 14px var(--text); }
+  .links a.p { background: var(--ink); color: var(--cream); }
+  .sheet { width: 100%; height: auto; border-radius: 8px; margin-top: 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; } .tw { overflow-x: auto; } .tw:focus-visible { outline: 2px solid var(--violet); outline-offset: 4px; }
+  th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid rgb(15 15 15 / .12); vertical-align: top; white-space: nowrap; }
+  th { font: 12px var(--mono); text-transform: uppercase; letter-spacing: .04em; color: var(--fg-2-light); }
+  ul.plain, ol.plain { display: grid; gap: 8px; padding-left: 1.2em; max-width: 84ch; } ul.plain { list-style: disc; } ol.plain { list-style: decimal; }
+  .muted { color: var(--fg-2-light); } code { font: 13px var(--mono); }
+  video { width: 100%; border-radius: 8px; background: #000; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <p class="label muted">VERK · rediseño · F3 · laboratorio local · sin integración en producción</p>
+    <h1>Generative Experience &amp; Digital Systems</h1>
+    <p class="status"><i aria-hidden="true"></i>Pendiente de tus decisiones: variante del hero, propuesta de Sistemas e indicador del header</p>
+    <p class="muted" style="max-width: 80ch">Investigación previa: <code>RESEARCH.md</code>. Informe completo con mediciones, problemas y lista de archivos: <code>REPORT.md</code>. NHG se ve solo en un equipo con las fuentes instaladas (<code>local()</code>).</p>
+  </header>
+
+  <section aria-labelledby="s-int">
+    <h2 id="s-int">F3.4 · Experiencia completa</h2>
+    <p style="max-width: 70ch; margin-bottom: 14px">Hero Liquid Halftone + header adaptativo + Servicios + Método + Sistemas + Contacto + footer, con corte limpio. Cada combinación se prueba por parámetro.</p>
+    <div class="links">
+      <a class="p" href="page/?v=liquid&amp;ind=route-mark&amp;p=index">Recorrer · A + ruta con isotipo + índice</a>
+      <a href="page/?v=fluid&amp;ind=mark&amp;p=collection">B + isotipo + colección</a>
+      <a href="page/?v=reaction&amp;ind=coords&amp;p=index">C + coordenadas + índice</a>
+      <a href="page/?v=liquid&amp;ind=route&amp;p=collection">A + ruta + colección</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="s-ht">
+    <h2 id="s-ht">F3.1 · Liquid Halftone · tres variantes</h2>
+    <div class="grid">
+      <article class="card"><img src="shots/hero/liquid-cursor-1440.png" alt="Variante A: textura líquida violeta plegada por domain warping alrededor del isotipo" loading="lazy"><h3>A · Liquid</h3><p>Domain warping + curl noise. Sin estado: una pasada de campo. Cada barra moldea el flujo: vórtice, lámina, ondas.</p><div class="links"><a class="p" href="hero/?v=liquid">En vivo</a><a href="media/liquid-1440.mp4">Vídeo</a></div></article>
+      <article class="card"><img src="shots/hero/fluid-cursor-1440.png" alt="Variante B: halftone transportado por una simulación de fluido, con remolinos junto a las barras" loading="lazy"><h3>B · Fluid</h3><p>Stable fluids en GPU (128 px de velocidad, 320 px de tinte). La marca es un obstáculo sólido; el cursor inyecta impulso.</p><div class="links"><a class="p" href="hero/?v=fluid">En vivo</a><a href="media/fluid-1440.mp4">Vídeo</a></div></article>
+      <article class="card"><img src="shots/hero/reaction-cursor-1440.png" alt="Variante C: patrones de reacción-difusión que crecen desde el contorno del isotipo" loading="lazy"><h3>C · Reaction</h3><p>Gray-Scott en RG32F. Cada barra siembra una «especie» de patrón (mitosis, coral, gusanos); el campo lejano deriva entre regímenes.</p><div class="links"><a class="p" href="hero/?v=reaction">En vivo</a><a href="media/reaction-1440.mp4">Vídeo</a></div></article>
+    </div>
+    <div class="links" style="margin-top: 18px"><a class="p" href="compare/">Comparación con controles (intensidad, velocidad, cursor, autónomo / interactivo, fallback) →</a></div>
+    <img class="sheet" src="shots/_sheets/halftone-tres-variantes.png" alt="Hoja comparativa: las tres variantes en reposo, con el cursor y en la salida por scroll" loading="lazy">
+    <div class="tw" id="t-perf" tabindex="0" role="region" aria-label="Tabla de rendimiento del halftone" style="margin-top: 18px"></div>
+  </section>
+
+  <section aria-labelledby="s-pf">
+    <h2 id="s-pf">F3.2 · Sistemas · dos propuestas</h2>
+    <div class="grid">
+      <article class="card"><img src="shots/portfolio/index-visor-hover-1440.png" alt="Propuesta 1: índice tipográfico de los diez sistemas con visor fijo del sistema activo" loading="lazy"><h3>1 · Índice editorial</h3><p>Lista tipográfica grande SIS-01→10 y un visor fijo que sigue al hover y al foco: logo real, problema, arquitectura. Solo carga el logo que se ve.</p><div class="links"><a class="p" href="portfolio/?p=index">Abrir</a><a href="media/portfolio-index-1440.mp4">Vídeo</a></div></article>
+      <article class="card"><img src="shots/portfolio/collection-1440.png" alt="Propuesta 2: mosaico editorial de los diez sistemas con piezas de distintos tamaños" loading="lazy" style="aspect-ratio: 16/10; object-fit: cover; object-position: top"><h3>2 · Colección</h3><p>Mosaico con cambios de escala en el orden SIS-01→10; las piezas grandes son las que tienen recursos reales que mostrar.</p><div class="links"><a class="p" href="portfolio/?p=collection">Abrir</a><a href="media/portfolio-collection-1440.mp4">Vídeo</a></div></article>
+      <article class="card"><img src="shots/portfolio/collection-panel-1440.png" alt="Panel de exploración de CleanSolarAus con su tarjeta Open Graph" loading="lazy"><h3>Sistema de previews</h3><p>Panel nativo (<code>&lt;dialog&gt;</code>) con Vista · Arquitectura · En vivo. Iframe solo bajo demanda y solo si el sitio lo permite (Sonoro). PRISMA, CleanSolarAus y WATERLÜ lo bloquean; Los Fibos queda en espera.</p></article>
+    </div>
+    <div class="tw" id="t-pf" tabindex="0" role="region" aria-label="Tabla de resultados del portfolio" style="margin-top: 18px"></div>
+  </section>
+
+  <section aria-labelledby="s-hd">
+    <h2 id="s-hd">F3.3 · Header · cuatro indicadores</h2>
+    <p style="max-width: 72ch">Mecanismo geo + wipe (F2 Presentation) con paleta F3: una variante distinta por superficie, así que cada cambio de bloque cambia la píldora. La línea pequeña desaparece.</p>
+    <img class="sheet" src="shots/_sheets/header-indicadores.png" alt="Hoja: filas A ruta, B isotipo, C coordenadas, A+B; columnas violet, cream-warm, ink, lime" loading="lazy">
+    <div class="links" style="margin-top: 14px"><a class="p" href="header/">Comparación y pruebas en vivo →</a><a href="media/header-route-mark-1440.mp4">Vídeo escritorio</a><a href="media/header-coords-390.mp4">Vídeo móvil</a></div>
+    <div class="tw" id="t-hd" tabindex="0" role="region" aria-label="Tabla de pruebas del header" style="margin-top: 18px"></div>
+  </section>
+
+  <section aria-labelledby="s-dec">
+    <h2 id="s-dec">Decisiones que necesito</h2>
+    <ol class="plain">
+      <li>Variante del hero: A Liquid, B Fluid o C Reaction (o una combinación, p. ej. A como fallback de B).</li>
+      <li>Propuesta de Sistemas: 1 índice o 2 colección.</li>
+      <li>Indicador del header: A ruta, B isotipo, C coordenadas o A+B.</li>
+      <li>Paleta del header por superficie (F3: cinco variantes) frente a la de doc 22 §13.1 (cuatro, con cruces invisibles entre cream, cream-warm y violet).</li>
+      <li>Autorización para capturar las URL públicas de los productos (Sonoro, PRISMA, CleanSolarAus, WATERLÜ) y qué hacer con Los Fibos y los cinco sistemas sin URL.</li>
+      <li>Probar en Safari, Firefox y dispositivos reales (requiere instalar navegadores de Playwright o tus equipos).</li>
+    </ol>
+  </section>
+</div>
+<script type="module">
+  const get = (u) => fetch(u).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  const R = await get('results.json');
+  if (R) {
+    const keys = Object.keys(R.perf).filter((k) => !k.includes('reduced'));
+    document.getElementById('t-perf').innerHTML = `<table><caption class="label muted" style="text-align:left;padding-bottom:8px">Medido · ${R.gpu}</caption><thead><tr><th>Variante · perfil</th><th>gzip</th><th>FPS</th><th>GPU ms (media)</th><th>CPU ms</th><th>Buffers MB</th><th>Fuera / pausa</th><th>Recuperación</th></tr></thead><tbody>${keys.map((k) => { const m = R.perf[k]; return `<tr><td>${k}</td><td>${m.gzipKiB} KiB</td><td>${m.fps}</td><td>${m.gpu_ms?.media}</td><td>${m.cpu_ms?.media}</td><td>${m.memMB}</td><td>${m.fuera} / ${m.pausa}</td><td>${m.recuperacion_ms} ms</td></tr>`; }).join('')}</tbody></table>`;
+  }
+  const PF = await get('portfolio/results.json');
+  if (PF) document.getElementById('t-pf').innerHTML = `<table><thead><tr><th>Perfil · propuesta</th><th>Iframes al cargar</th><th>Imágenes</th><th>LCP</th><th>CLS</th><th>Abrir panel (teclado)</th><th>Sonoro en vivo</th></tr></thead><tbody>${Object.entries(PF.resultados).map(([k, v]) => `<tr><td>${k}</td><td>${v.iframesAlCargar}</td><td>${v.red.imagenes} · ${v.red.imagenesKB} KB</td><td>${v.lcp?.t} ms · ${v.lcp?.el}</td><td>${v.cls}</td><td>${v.teclado.abrirPanel_ms} ms</td><td>${v.sonoroEnVivo.carga_ms} ms</td></tr>`).join('')}</tbody></table>`;
+  const H = await get('header/header-results.json');
+  if (H) { const sc = Object.keys(Object.values(H.resultados)[0]); document.getElementById('t-hd').innerHTML = `<table><thead><tr><th>Perfil · indicador</th>${sc.map((s) => `<th>${s}</th>`).join('')}</tr></thead><tbody>${Object.entries(H.resultados).map(([k, v]) => `<tr><td>${k}</td>${sc.map((s) => `<td>${v[s].mal_color + v[s].mal_indicador ? `${v[s].mal_color}/${v[s].frames} · ${v[s].peor_racha_ms} ms` : `0/${v[s].frames}`} · ${v[s].cambios}=${v[s].reales}</td>`).join('')}</tr>`).join('')}</tbody></table><p class="muted" style="margin-top:8px">Frames con color mal / frames · peor racha · cambios de variante = cambios reales (iguales = sin parpadeo).</p>`; }
+</script>
+</body>
+</html>

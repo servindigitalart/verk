@@ -1,0 +1,14 @@
+{
+  "tool": "esbuild 0.27.7 · bundle · minify · esm · gzip -9",
+  "unit": "KiB",
+  "chunks": {
+    "field/dist/field.js": {
+      "min": 14.02,
+      "gzip": 6.47
+    },
+    "shared/dist/header.js": {
+      "min": 4.01,
+      "gzip": 1.78
+    }
+  }
+}

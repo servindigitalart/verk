@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es" data-v="a" data-d="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>F2 · Hero en Neue Haas</title>
+<!-- Variante antes del primer pintado. Sin JS: jerarquía A sobre cream, sin campo; el H1 se ve siempre. -->
+<script>{const q=new URLSearchParams(location.search),r=document.documentElement,v=q.get('v'),d=q.get('d');if(/^[a-d]$/.test(v))r.dataset.v=v;r.dataset.d=/^[0-3]$/.test(d)?d:'1';r.classList.add('js')}</script>
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="../shared/header.css">
+<style>
+  /* ── Jerarquías dentro de NHG con los cortes instalados. k = ancho de línea / font-size (hero/type-k.json) ──
+     A: Text 75 Bold · B: Text 65 Medium · C: Display 55 Roman · D: contraste Text 75 Bold + Display 25 Thin */
+  :root, [data-v="a"] { --f1: var(--text); --w1: 700; --t1: -.045em; --f2: var(--text); --w2: 700; --t2: -.045em; --k: 10.12; --km: 5.732; --nav-w: 500; }
+  [data-v="b"] { --f1: var(--text); --w1: 500; --t1: -.04em; --f2: var(--text); --w2: 500; --t2: -.04em; --k: 9.961; --km: 5.64; }
+  [data-v="c"] { --f1: var(--display); --w1: 450; --t1: -.035em; --f2: var(--display); --w2: 450; --t2: -.035em; --k: 8.803; --km: 5.055; }
+  [data-v="d"] { --f1: var(--text); --w1: 700; --t1: -.045em; --f2: var(--display); --w2: 300; --t2: -.03em; --k: 10.12; --km: 5.732; }
+
+  .hero { position: relative; min-height: 100svh; overflow: hidden; isolation: isolate;
+    grid-template-rows: auto auto 1fr auto auto; row-gap: clamp(16px, 2.6vh, 32px);
+    padding-top: clamp(100px, 14vh, 148px); padding-bottom: clamp(28px, 6vh, 64px); }
+  /* grid-area auto: un absoluto con líneas automáticas toma la caja de padding del grid (no el área de las filas) */
+  .hero > .field-canvas { grid-area: auto; position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
+  .hero > :not(.field-canvas) { position: relative; z-index: 2; }
+  .hero-meta { grid-row: 1; }
+  .hero-copy { grid-row: 2; container-type: inline-size; }
+  .h1 { font-size: calc(100cqi / (var(--km) * 1.04)); line-height: .9; text-wrap: balance; }
+  .h1 > span { display: block; }
+  .h1 .l1 { font-family: var(--f1); font-weight: var(--w1); letter-spacing: var(--t1); }
+  .h1 .l2 { font-family: var(--f2); font-weight: var(--w2); letter-spacing: var(--t2); }
+  /* Capa 1 · marca oficial (SVG intacto) */
+  .mark { grid-row: 3; z-index: 1 !important; justify-self: end; align-self: center; height: min(30svh, 260px); width: auto; aspect-ratio: 567 / 739; }
+  .sub { grid-row: 4; max-width: 34ch; font-size: clamp(17px, .5vw + 15px, 21px); line-height: 1.45; text-wrap: pretty; }
+  .ctas { grid-row: 5; display: flex; flex-wrap: wrap; gap: 12px; }
+  .field-pause { grid-row: 3; align-self: end; justify-self: start;
+    min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid currentColor; background: transparent; color: inherit; cursor: pointer; }
+  [data-d="0"] .field-pause, .hero:not([data-field-on]) .field-pause { display: none; }
+  @media (min-width: 768px) {
+    .h1 { font-size: calc(100cqi / (var(--k) * 1.02)); }
+    .hero { grid-template-rows: auto auto 1fr auto auto; }
+    .mark { grid-column: 6 / content-end; grid-row: 2 / 4; height: min(46svh, 440px); align-self: end; }
+    .sub { grid-column: content-start / span 6; grid-row: 4; }
+    .ctas { grid-column: content-start / span 6; grid-row: 5; }
+    .field-pause { grid-column: -3 / -2; grid-row: 5; justify-self: end; }
+  }
+  @media (min-width: 1024px) {
+    .hero { grid-template-rows: auto auto 1fr auto; }
+    .hero-meta { grid-column: content-start / span 6; }
+    .mark { grid-column: 8 / content-end; height: min(50svh, 460px); }
+    .sub { grid-column: content-start / span 5; }
+    .ctas { grid-column: 7 / span 4; grid-row: 4; align-self: end; flex-wrap: nowrap; }
+    .field-pause { grid-row: 4; }
+  }
+
+  /* Superficie del hero según el campo (D1 cream · D2 ink · D3 violet) y color de la marca */
+  .hero { color: var(--ink); } .mark { color: var(--violet); }
+  [data-d="2"] .hero { background: var(--ink); color: var(--cream); }
+  [data-d="3"] .hero { background: var(--violet); } [data-d="3"] .mark { color: var(--ink); }
+  [data-d="2"] .hero .muted { color: var(--fg-2-dark); } [data-d="3"] .hero .muted { color: var(--ink); }
+  [data-d="2"] .hero :focus-visible { outline-color: var(--lime); }
+
+  .next { min-height: 70svh; padding-block: 96px; align-content: start; row-gap: 16px; }
+  .next h2 { font: 700 clamp(40px, 6vw, 96px)/.95 var(--text); letter-spacing: -.04em; }
+  .variants a { margin-right: 10px; }
+</style>
+</head>
+<body>
+{{HEADER}}
+<main class="page-grid">
+  <section class="hero" id="top" data-surface="cream" data-calm=".hero-meta, .hero-copy, .sub, .ctas" aria-labelledby="h1">
+    <p class="hero-meta label muted">Estudio de infraestructura digital · León, Gto. ⏳</p>
+    <div class="hero-copy">
+      <h1 class="h1" id="h1"><span class="l1">Construimos sistemas.</span> <span class="l2">No sitios.</span></h1>
+    </div>
+    <svg class="mark" viewBox="0 0 567 739" fill="currentColor" aria-hidden="true">{{ISOTIPO}}</svg>
+    <p class="sub">De la primera visita al cliente que paga — sin seguimiento manual, sin leads perdidos, sin plantillas.</p>
+    <div class="ctas">
+      <a class="btn btn-lime" href="#servicios">Ver cómo funciona</a>
+      <a class="btn btn-ghost" href="#servicios">Ver sistemas</a>
+    </div>
+    <button class="field-pause label" type="button" aria-pressed="false">Pausar</button>
+  </section>
+  <section class="next" id="servicios" data-surface="violet" aria-labelledby="t-next">
+    <p class="label">02 · Servicios</p>
+    <h2 id="t-next">Cuatro disciplinas.<br> Un sistema.</h2>
+    <p>Sección siguiente, solo para ver el cambio del header y la respuesta del campo al scroll.</p>
+  </section>
+</main>
+<footer class="lab-notes">
+  <p><b>F2 · hero NHG</b> · jerarquía: <span class="variants"><a href="?v=a">A · Text 75 Bold</a><a href="?v=b">B · Text 65 Medium</a><a href="?v=c">C · Display 55 Roman</a><a href="?v=d">D · Bold + Display 25 Thin</a></span></p>
+  <p>Campo: <a href="?d=0">0 sin campo</a> · <a href="?d=1">1 Isolíneas (cream)</a> · <a href="?d=2">2 Corriente (ink)</a> · <a href="?d=3">3 Trama (violet)</a> · aislado: <a href="../field/">campo</a></p>
+  <p><b>NHG local:</b> se ve solo en un equipo con las fuentes instaladas (licencia de escritorio, no web). Display 65 / 75 / 95 no están instaladas: los pesos fuertes usan el corte Text. <b>Placeholders ⏳:</b> etiqueta del hero · «Ver sistemas» · «Auditoría».</p>
+</footer>
+<script type="module">
+  const q = new URLSearchParams(location.search), r = document.documentElement;
+  document.querySelectorAll('.lab-notes a[href^="?"]').forEach((a) => { const u = new URL(a.href, location.href); for (const [k, v] of q) if (!u.searchParams.has(k)) u.searchParams.set(k, v); a.href = u.search; });
+  const d = r.dataset.d, hero = document.querySelector('.hero');
+  hero.dataset.surface = { 0: 'cream', 1: 'cream', 2: 'ink', 3: 'violet' }[d];
+  if (d === '3') document.querySelector('.next').dataset.surface = 'cream'; // dos superficies adyacentes nunca iguales
+  import('../shared/fonts.js');
+  const { initHeader } = await import('../shared/header.js');
+  initHeader({ debug: q.has('debug') });
+  if (d !== '0') { hero.dataset.field = d; import('../field/dist/field.js'); }
+</script>
+</body>
+</html>

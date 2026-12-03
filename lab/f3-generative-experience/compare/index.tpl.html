@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>F3.1 · Liquid Halftone · comparación</title>
+<link rel="stylesheet" href="../../f2-exploration/shared/base.css">
+<style>
+  body { background: #161616; color: var(--cream); }
+  .bar { position: sticky; top: 0; z-index: 5; display: grid; gap: 12px; padding: 14px clamp(16px, 3vw, 40px); background: var(--ink); border-bottom: 1px solid #333; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+  .bar h1 { font: 700 20px/1 var(--text); letter-spacing: -.02em; margin-right: auto; }
+  .bar a { color: var(--cream); }
+  button, .seg label { min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--cream); background: transparent; color: var(--cream); font: 500 14px var(--text); cursor: pointer; display: inline-flex; align-items: center; }
+  button.primary { background: var(--lime); color: var(--ink); border-color: var(--lime); }
+  .seg { display: inline-flex; gap: 6px; } .seg input { position: absolute; opacity: 0; }
+  .seg input:checked + label { background: var(--cream); color: var(--ink); }
+  .seg input:focus-visible + label, input[type=range]:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
+  .sl { display: inline-flex; align-items: center; gap: 8px; font: 12px var(--mono); text-transform: uppercase; letter-spacing: .04em; min-height: 44px; }
+  .sl output { min-width: 3.5ch; color: var(--lime); }
+  input[type=range] { accent-color: var(--lime); width: 120px; }
+  .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding: 16px clamp(16px, 3vw, 40px); }
+  [data-dev="390"] .trio { grid-template-columns: repeat(3, minmax(0, 300px)); justify-content: center; }
+  .panel h2 { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font: 700 17px/1.2 var(--text); margin-bottom: 8px; }
+  .panel h2 a { font: 12px var(--mono); color: var(--fg-2-dark); }
+  .panel p.k { font: 12px/1.5 var(--mono); color: var(--fg-2-dark); margin-top: 8px; }
+  .frame { position: relative; overflow: hidden; aspect-ratio: var(--w) / var(--h); border-radius: 8px; background: var(--cream); }
+  .frame iframe { position: absolute; left: 0; top: 0; width: calc(var(--w) * 1px); height: calc(var(--h) * 1px); border: 0; transform-origin: 0 0; transform: scale(var(--s, .3)); }
+  .frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: none; }
+  [data-poster] .frame img { display: block; } [data-poster] .frame iframe { visibility: hidden; }
+  section.block { padding: 24px clamp(16px, 3vw, 40px) 48px; border-top: 1px solid #333; }
+  section.block h2 { font: 700 28px/1.1 var(--text); letter-spacing: -.02em; margin-bottom: 12px; }
+  .videos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  video { width: 100%; border-radius: 8px; background: #000; }
+  figcaption { font: 12px var(--mono); color: var(--fg-2-dark); margin-top: 6px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; } @media (max-width: 760px) { table { display: block; overflow-x: auto; } }
+  th, td { text-align: left; vertical-align: top; padding: 10px; border-bottom: 1px solid #333; }
+  th { font: 12px var(--mono); text-transform: uppercase; letter-spacing: .04em; color: var(--fg-2-dark); }
+  .note { color: var(--fg-2-dark); max-width: 84ch; margin-top: 12px; }
+  @media (max-width: 1000px) { .trio, .videos { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body data-dev="1440">
+<div class="bar">
+  <div class="row">
+    <h1>F3.1 · Liquid Halftone · tres variantes</h1>
+    <span class="seg" role="radiogroup" aria-label="Modo"><input type="radio" name="mode" id="m-i" value="interactive" checked><label for="m-i">Interactivo</label><input type="radio" name="mode" id="m-a" value="auto"><label for="m-a">Autónomo</label></span>
+    <span class="seg" role="radiogroup" aria-label="Dispositivo"><input type="radio" name="dev" id="d-d" value="1440" checked><label for="d-d">Escritorio 1440</label><input type="radio" name="dev" id="d-m" value="390"><label for="d-m">Móvil 390</label></span>
+    <a href="../">← F3</a>
+  </div>
+  <div class="row">
+    <label class="sl">Intensidad <input type="range" id="intensity" min="0.3" max="1.6" step="0.05" value="1"><output for="intensity">1.00</output></label>
+    <label class="sl">Velocidad <input type="range" id="speed" min="0" max="2" step="0.05" value="1"><output for="speed">1.00</output></label>
+    <label class="sl">Respuesta al cursor <input type="range" id="cursor" min="0" max="2" step="0.05" value="1"><output for="cursor">1.00</output></label>
+    <button id="burst" type="button">Intensificar</button>
+    <button id="pause" type="button" aria-pressed="false">Pausar</button>
+    <button id="replay" type="button">Reiniciar</button>
+    <button id="poster" type="button" aria-pressed="false">Fallback estático</button>
+  </div>
+</div>
+<main>
+  <div class="trio">
+    <div class="panel"><h2>A · Liquid <a href="../hero/?v=liquid" target="_blank">tamaño real ↗</a></h2><div class="frame"><iframe title="Variante A, Liquid Halftone" data-v="liquid"></iframe><img src="../posters/liquid.avif" alt="Póster estático de la variante A" loading="lazy"></div><p class="k">Domain warping + curl noise · sin estado · 1 pasada de campo</p></div>
+    <div class="panel"><h2>B · Fluid <a href="../hero/?v=fluid" target="_blank">tamaño real ↗</a></h2><div class="frame"><iframe title="Variante B, Fluid Halftone" data-v="fluid"></iframe><img src="../posters/fluid.avif" alt="Póster estático de la variante B" loading="lazy"></div><p class="k">Stable fluids en GPU · velocidad 128 px · tinte 320 px · Jacobi 24</p></div>
+    <div class="panel"><h2>C · Reaction <a href="../hero/?v=reaction" target="_blank">tamaño real ↗</a></h2><div class="frame"><iframe title="Variante C, Reaction Halftone" data-v="reaction"></iframe><img src="../posters/reaction.avif" alt="Póster estático de la variante C" loading="lazy"></div><p class="k">Gray-Scott · RG32F 256 px · 8 iteraciones por frame</p></div>
+  </div>
+  <p class="note" style="padding: 0 clamp(16px, 3vw, 40px)">Las tres corren en vivo a su tamaño real de layout, escaladas para caber. En modo interactivo, pasa el cursor sobre cada panel y haz clic para provocar una ráfaga; en móvil, toca. En modo autónomo, un visitante sintético recorre el hero y provoca ráfagas espaciadas, sin cursor. NHG solo se ve en un equipo con las fuentes instaladas. <b>No hay ganadora: la decisión es tuya.</b></p>
+
+  <section class="block">
+    <h2>Grabaciones (modo autónomo y modo interactivo)</h2>
+    <div class="videos" id="videos"></div>
+    <p class="note" id="vnote">Pendiente: <code>node lab/f3-generative-experience/tools/record.mjs</code>.</p>
+  </section>
+  <section class="block">
+    <h2>Rendimiento y calidad medidos</h2>
+    <div id="perf"><p class="note">Pendiente: <code>node lab/f3-generative-experience/tools/measure.mjs</code>.</p></div>
+  </section>
+</main>
+<script type="module">
+  const frames = [...document.querySelectorAll('iframe')];
+  const P = { intensity: 1, speed: 1, cursor: 1, mode: 'interactive' };
+  const each = (fn) => frames.forEach((f) => { const a = f.contentWindow?.__f3; if (a?.set) fn(a); });
+  const load = (w) => {
+    document.body.dataset.dev = w;
+    frames.forEach((f) => { f.parentElement.style.setProperty('--w', w); f.parentElement.style.setProperty('--h', w === 1440 ? 900 : 844); f.src = `../hero/?v=${f.dataset.v}&bare&mode=${P.mode}&intensity=${P.intensity}&speed=${P.speed}&cursor=${P.cursor}${P.mode === 'auto' ? '&tour' : ''}`; });
+    fit();
+  };
+  const fit = () => frames.forEach((f) => f.parentElement.style.setProperty('--s', f.parentElement.clientWidth / +f.parentElement.style.getPropertyValue('--w')));
+  new ResizeObserver(fit).observe(document.querySelector('.trio'));
+  document.querySelectorAll('[name=dev]').forEach((r) => r.addEventListener('change', () => load(+r.value)));
+  document.querySelectorAll('[name=mode]').forEach((r) => r.addEventListener('change', () => { P.mode = r.value; load(+document.body.dataset.dev); }));
+  for (const k of ['intensity', 'speed', 'cursor']) {
+    const i = document.getElementById(k), out = i.nextElementSibling;
+    i.addEventListener('input', () => { P[k] = +i.value; out.value = (+i.value).toFixed(2); each((a) => a.set({ [k]: P[k] })); });
+  }
+  document.getElementById('burst').addEventListener('click', () => each((a) => a.burst()));
+  document.getElementById('replay').addEventListener('click', () => each((a) => a.replay()));
+  document.getElementById('pause').addEventListener('click', (e) => { const on = e.currentTarget.getAttribute('aria-pressed') !== 'true'; e.currentTarget.setAttribute('aria-pressed', String(on)); e.currentTarget.textContent = on ? 'Reanudar' : 'Pausar'; each((a) => a.pause(on)); });
+  document.getElementById('poster').addEventListener('click', (e) => { const on = e.currentTarget.getAttribute('aria-pressed') !== 'true'; e.currentTarget.setAttribute('aria-pressed', String(on)); document.body.toggleAttribute('data-poster', on); });
+  load(1440);
+
+  // grabaciones y mediciones (si existen)
+  const rec = await fetch('../media/recordings.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  if (rec) {
+    document.getElementById('vnote').textContent = rec.metodo;
+    document.getElementById('videos').innerHTML = ['liquid', 'fluid', 'reaction'].map((v) => `<figure><video src="../media/${v}-1440.mp4" controls muted playsinline preload="metadata"></video><figcaption>${{ liquid: 'A · Liquid', fluid: 'B · Fluid', reaction: 'C · Reaction' }[v]} · 1440 · autónomo → cursor → ráfaga → scroll</figcaption></figure>`).join('')
+      + ['liquid', 'fluid', 'reaction'].map((v) => `<figure><video src="../media/${v}-390.mp4" controls muted playsinline preload="metadata"></video><figcaption>${v} · 390 · touch</figcaption></figure>`).join('');
+  }
+  const R = await fetch('../results.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  if (R) {
+    const rows = Object.entries(R.perf).map(([k, m]) => `<tr><td>${k}</td><td>${m.gzipKiB ?? '—'}</td><td>${m.init_ms ?? '—'}</td><td>${m.fps ?? '—'}</td><td>${m.gpu_ms ? `${m.gpu_ms.media} / ${m.gpu_ms.p95}` : '—'}</td><td>${m.cpu_ms ? m.cpu_ms.media : '—'}</td><td>${m.memMB ?? '—'}</td><td>${m.escala ?? '—'}</td><td>${m.fuera ?? '—'} / ${m.pausa ?? '—'}</td><td>${m.recuperacion_ms ?? '—'}</td></tr>`).join('');
+    document.getElementById('perf').innerHTML = `<table><thead><tr><th>Variante · perfil</th><th>gzip KiB</th><th>Inicio ms</th><th>FPS</th><th>GPU ms (media / p95)</th><th>CPU ms</th><th>Buffers MB</th><th>Escala final</th><th>Frames fuera / pausa</th><th>Recuperación contexto ms</th></tr></thead><tbody>${rows}</tbody></table><p class="note">${R.metodo}</p>`;
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="es" data-t="cut">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>F2 · Secciones y header</title>
+<script>{const q=new URLSearchParams(location.search),r=document.documentElement;if(q.get('t')==='reveal')r.dataset.t='reveal';if(q.has('short'))r.dataset.short='';r.classList.add('js')}</script>
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="../shared/header.css">
+<style>
+  /* ── Lenguaje único de secciones: borde horizontal limpio, sin degradados, sin efectos de frontera.
+     Mismo ritmo en todas: padding vertical común, etiqueta mono → título → contenido. ── */
+  section, footer.site { padding-block: clamp(88px, 11vw, 168px); row-gap: clamp(20px, 2.6vw, 36px); align-content: start; }
+  .h2 { font: 700 clamp(44px, 7vw, 112px)/.92 var(--text); letter-spacing: -.045em; text-wrap: balance; }
+  .lead { max-width: 46ch; font-size: clamp(17px, .5vw + 15px, 20px); }
+
+  .hero { min-height: 100svh; padding-top: clamp(120px, 16vh, 168px); align-content: end; }
+  .hero .h1 { font: 700 clamp(62px, 8.9vw, 128px)/.9 var(--text); letter-spacing: -.045em; }
+  .hero .mark { width: 22px; color: var(--violet); }
+
+  .svc-rows { display: grid; gap: 0; border-top: 1px solid currentColor; }
+  .svc { display: grid; gap: 8px; padding-block: 24px; border-bottom: 1px solid currentColor; }
+  .svc h3 { font: 700 clamp(24px, 2.4vw, 34px)/1.05 var(--text); letter-spacing: -.03em; }
+  @media (min-width: 1024px) { .svc { grid-template-columns: 1fr 4fr 6fr; align-items: baseline; } }
+
+  .steps { display: grid; gap: 28px; counter-reset: s; }
+  .step { display: grid; gap: 6px; border-top: 1px solid rgb(15 15 15 / .16); padding-top: 16px; }
+  .step b { font: 700 clamp(26px, 2.6vw, 40px)/1 var(--text); letter-spacing: -.03em; }
+  .cota { font: 12px/1.4 var(--mono); text-transform: uppercase; letter-spacing: .04em; color: var(--fg-2-light); }
+  @media (min-width: 1024px) { .steps { grid-template-columns: repeat(4, 1fr); } }
+
+  .sys-list { display: grid; border-top: 1px solid rgb(240 238 233 / .18); }
+  .sys { display: grid; gap: 6px 24px; padding-block: 28px; border-bottom: 1px solid rgb(240 238 233 / .18); }
+  .sys b { font: 700 clamp(28px, 3.4vw, 52px)/1 var(--text); letter-spacing: -.035em; }
+  .sys p { max-width: 60ch; }
+  .state { display: inline-flex; align-items: center; gap: 10px; color: var(--cream); }
+  .state i { width: 18px; height: 6px; border-radius: 3px; transform: skewX(-45deg); }
+  [data-state="op"] i { background: var(--lime); } [data-state="evo"] i { background: var(--violet); }
+  [data-state="inv"] i { border: 1px solid var(--cream); } [data-state="dev"] i { border: 1px dashed var(--cream); }
+  @media (min-width: 1024px) { .sys { grid-template-columns: 1fr 4fr 3fr; align-items: baseline; } .sys p { grid-column: 2 / -1; } }
+
+  .contact { min-height: 70svh; }
+  [data-short] .contact { min-height: 0; height: 40px; padding: 0; overflow: hidden; } /* caso límite: sección más baja que la píldora */
+  [data-short] .contact > * { display: none; }
+
+  footer.site { padding-bottom: 32px; }
+  .sig { display: flex; align-items: baseline; gap: .3em; font: 700 clamp(28px, 3vw, 44px)/1 var(--text); letter-spacing: -.03em; }
+  .sig svg { width: .5em; color: var(--violet); }
+  .wm svg { width: 100%; height: auto; color: var(--cream); margin-top: clamp(40px, 8vw, 120px); }
+
+  /* ── Transición discreta (?t=reveal): un único gesto para todas las secciones. El contenido de cada sección entra
+     una vez (opacidad + 20 px, 640 ms ease-out-expo, escalonado 50 ms). La superficie cambia con corte limpio igual
+     que en ?t=cut. Estado oculto solo con JS y solo sin reduced-motion. ── */
+  @media (prefers-reduced-motion: no-preference) {
+    .js[data-t="reveal"] .rv { opacity: 0; translate: 0 20px; transition: opacity 640ms var(--ease-expo), translate 640ms var(--ease-expo); transition-delay: calc(var(--i, 0) * 50ms); }
+    .js[data-t="reveal"] .rv.in { opacity: 1; translate: 0 0; }
+  }
+</style>
+</head>
+<body>
+<header class="nav" data-nav-root>
+  <div class="pill" data-pill data-v="cream">
+    <a class="nav-mark" href="#top" aria-label="verk — inicio"><svg viewBox="0 0 902 217" fill="currentColor" aria-hidden="true"><path class="l-v" d="M0 57.9C0 58.4 5.5 67 12.2 77.1C32 107.1 54.3 141.4 77.5 177.5C89.5 196.2 100 212.3 100.8 213.2C102.2 214.8 105.1 215 134.4 215C152.1 215 167 214.6 167.6 214.2C168.7 213.4 179.8 196.5 213.2 144.5C225.6 125.2 242.8 98.5 251.5 85C260.2 71.6 267.5 59.8 267.8 58.8C268.2 57.1 266.4 57 236.6 57L205 57L202.6 60.7C201.3 62.8 188.3 83.6 173.7 107C141.8 158.3 136.2 167 135.2 167C134.8 167 133.1 164.8 131.5 162.1C129.8 159.5 114.6 134.7 97.6 107.1L66.7 57L33.3 57C14.4 57 0 57.4 0 57.9Z"/>
+  <path class="l-e" d="M346.3 53C325.7 55 304.3 61.5 289.6 70.2C279 76.4 265.4 90.5 260.3 100.5C249.8 120.9 248.2 146.2 256.1 166.3C266.8 193.4 293.9 210.6 335.9 216.7C351.9 219 390.1 218.9 405.5 216.6C434.4 212.2 453.3 204.3 466.8 191C472 185.9 478 177.9 478 176.1C478 175.6 476.5 174.8 474.8 174.4C473 174.1 461.8 171.1 450 167.9L428.5 162L424.5 166.5C416 175.9 403.2 181.1 383.5 183C360.8 185.2 335.7 181.4 322.6 173.6C314.6 168.9 306 157.8 306 152.3L306 150L393.6 150L481.3 150L480.7 135.7C480.1 119.3 478.5 111.9 472.9 100.5C461.1 76.3 437.5 61 402.4 55C388.7 52.6 360.7 51.6 346.3 53ZM395.2 90.8C412.7 95.5 424.7 105.2 428.5 117.7L429.1 120L367.5 120L305.9 120L306.5 117.7C308 112.9 312.6 105.7 316.3 102.3C322.8 96.4 335.6 91.4 351 88.6C352.4 88.4 361.2 88.3 370.5 88.5C383.7 88.7 389.2 89.2 395.2 90.8Z"/>
+  <path class="l-r" d="M595.2 59.1C583.3 61.1 570.1 69.1 563.5 78.3C561.3 81.4 559.3 83.9 559 84C558.7 84 558.6 80.8 558.8 77C559 73.1 558.9 67.5 558.5 64.5L557.9 59L532.2 59.2L506.5 59.5L506.2 135.9C506.1 188.1 506.3 212.7 507 213.5C508.5 215.3 556.4 215.4 557.9 213.6C558.5 212.9 559 196.6 559.2 171.5C559.5 131.2 559.5 130.4 561.8 125.5C566.6 115.1 578.1 107.3 592 105.1C595.6 104.5 613.7 104 632.3 104L666 104L665.8 81.2L665.5 58.5L633 58.4C615.1 58.3 598.1 58.6 595.2 59.1Z"/>
+  <path class="l-k" d="M687.5 1.2C687.2 1.9 687.1 50 687.2 108L687.5 213.5L698.8 213.8L710.1 214.1L736.8 191.9C751.5 179.7 765.7 167.8 768.5 165.5L773.5 161.2L800.8 188.1L828.1 215L862.7 214.8C885 214.6 897.5 214.1 897.7 213.5C897.9 212.9 879.1 194 856 171.5L813.9 130.5L818.3 126.7C823.3 122.4 875.3 81.7 891.4 69.5C897.2 65.1 901.9 61.2 902 60.7C902 60.3 885.8 60 865.9 60L829.9 60L806.7 78.7C793.9 89 773.9 105.2 762.3 114.7C750.6 124.2 740.8 132 740.5 132C740.2 132 740 102.3 740 66L740 0L714 0C694.1 0 687.8 0.3 687.5 1.2Z"/></svg></a>
+    <nav class="nav-links" aria-label="Secciones"><a href="#servicios">Servicios</a><a href="#metodo">Método</a><a href="#sistemas">Sistemas</a><a href="#contacto">Contacto</a></nav>
+    <a class="btn nav-cta" href="#contacto">Auditoría</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+  </div>
+</header>
+<div class="menu" id="menu" hidden>
+  <a href="#servicios">Servicios</a><a href="#metodo">Método</a><a href="#sistemas">Sistemas</a><a href="#contacto">Contacto</a>
+  <a class="btn btn-lime" href="#contacto">Solicitar auditoría</a>
+</div>
+<main class="page-grid">
+  <section class="hero" id="top" data-surface="cream" aria-labelledby="h1">
+    <svg class="mark" viewBox="0 0 567 739" fill="currentColor" aria-hidden="true"><path class="bar-1" d="M298.9 6.1C291.9 7.1 284.4 10.1 277.7 14.4C274.8 16.2 256.3 34.1 236.5 54.1C216.7 74.2 158.8 132.6 107.9 184C21.7 271.1 15.1 278 12.1 284.3C6.2 296.7 6 298.7 6 361.5C6 424.2 6.1 425.1 12.1 435.7C24.5 457.4 51.9 465 75.6 453.4C82.2 450.1 87.2 445.4 159.1 373.2C271.6 260.4 339.6 191.9 341.9 188.9C346.1 183.5 351.1 172.1 352.5 164.6C353.7 158.3 354 146.3 354 102.5C354 66.6 353.6 46.3 352.9 42.8C349.1 24.4 334.8 10.5 315.8 6.6C307.4 4.9 307.1 4.9 298.9 6.1Z"/>
+  <path class="bar-2" d="M516.5 131.3C512.6 132.6 508.3 134.4 506.9 135.4C505.4 136.3 477.1 164.6 443.9 198.3C410.7 232 368 275.2 349 294.5C330 313.7 313.6 330.6 312.7 332C311.6 333.6 311 336.4 311 340.2C311 345.2 311.4 346.4 314.1 349.5C315.9 351.6 318.7 353.4 321.1 354C323.7 354.7 347.8 355 393.8 354.8C470.3 354.4 467.1 354.7 479.1 347.4C487 342.7 551.9 276.2 555.3 269.3C561.5 257.2 561.5 257 561.5 203.5C561.5 154.7 561.5 154.5 559.2 148.8C552.8 133 534.3 125.4 516.5 131.3Z"/>
+  <path class="bar-3" d="M268.9 475.4C257 478.7 254.1 481.2 214.3 521.8C95.4 643 60.7 678.8 58.5 682.6C52.6 692.7 51.5 707.4 56 717.8C59 724.7 66.4 731.5 73.3 733.5C80.9 735.7 203.4 735.7 213 733.4C221.1 731.5 233 724.8 237.8 719.5C239.7 717.3 262.8 693.7 289 667C315.2 640.3 346.3 608.7 358.1 596.7C386.8 567.4 392.5 558 393.7 537.9C395.4 510 377.9 484.5 351.5 476.5C343.5 474 342.9 474 308.4 474.1C283.6 474.2 272.2 474.5 268.9 475.4Z"/></svg>
+    <h1 class="h1" id="h1">Construimos sistemas.<br> No sitios.</h1>
+    <p class="lead">De la primera visita al cliente que paga — sin seguimiento manual, sin leads perdidos, sin plantillas.</p>
+  </section>
+
+  <section id="servicios" data-surface="violet" aria-labelledby="t-svc">
+    <p class="label">02 · Servicios</p>
+    <h2 class="h2" id="t-svc">Cuatro disciplinas.<br> Un sistema.</h2>
+    <div class="svc-rows">
+      <article class="svc"><span class="label">01</span><h3>Sitios Web</h3><p>Tu sitio web no es una vitrina. Es el primer paso de un sistema que convierte visitas en conversaciones reales.</p></article>
+      <article class="svc"><span class="label">02</span><h3>Automatizaciones</h3><p>Cada tarea que se repite puede automatizarse. Construimos los flujos que ejecutan seguimientos, confirmaciones y recordatorios sin intervención.</p></article>
+      <article class="svc"><span class="label">03</span><h3>Integraciones CRM</h3><p>Cuando tus herramientas no hablan entre sí, los clientes potenciales se pierden. Conectamos CRM, WhatsApp, formularios y calendario para que nada quede sin respuesta.</p></article>
+      <article class="svc"><span class="label">04</span><h3>Herramientas con IA</h3><p>Las herramientas de IA genéricas no conocen tu negocio. Construimos las tuyas: entrenadas en tu operación, útiles desde el primer día.</p></article>
+    </div>
+  </section>
+
+  <section id="metodo" data-surface="cream-warm" aria-labelledby="t-met">
+    <p class="label muted">03 · Método</p>
+    <h2 class="h2" id="t-met">Cómo funciona.</h2>
+    <ol class="steps">
+      <li class="step"><span class="cota">01 → alcance</span><b>Entendemos</b><span>Antes de diseñar, preguntamos. ¿Dónde se pierden los clientes? ¿Qué tarea se repite más?</span></li>
+      <li class="step"><span class="cota">02 → prototipo</span><b>Diseñamos</b><span>Diseñamos el sistema completo antes de escribir código.</span></li>
+      <li class="step"><span class="cota">03 → sistema en producción</span><b>Construimos</b><span>No entregamos piezas sueltas, entregamos el sistema completo.</span></li>
+      <li class="step"><span class="cota">04 → QA: Lighthouse · axe · Playwright</span><b>Verificamos</b><span>El sistema funciona antes de que lo llamemos terminado.</span></li>
+    </ol>
+  </section>
+
+  <section id="sistemas" data-surface="ink" aria-labelledby="t-sys">
+    <p class="label muted">04 · Sistemas</p>
+    <h2 class="h2" id="t-sys">Sistemas.</h2>
+    <ol class="sys-list">
+      <li class="sys" style="--i:0"><span class="label muted">SIS-01</span><b>Sonoro</b><span class="label state" data-state="op"><i aria-hidden="true"></i>Operativo</span><p class="muted">Convertir contenido extenso en audio no es narrar un texto. Es construir un pipeline que no falle.</p></li>
+      <li class="sys" style="--i:1"><span class="label muted">SIS-02</span><b>DocLink</b><span class="label state" data-state="evo"><i aria-hidden="true"></i>En Evolución</span><p class="muted">Las clínicas tienen potencial de crecimiento digital que nadie identifica ni convierte en clientes.</p></li>
+      <li class="sys" style="--i:2"><span class="label muted">SIS-03</span><b>PRISMA</b><span class="label state" data-state="evo"><i aria-hidden="true"></i>En Evolución</span><p class="muted">El cine siempre se organiza por género, director o país. Nunca por cómo se siente.</p></li>
+      <li class="sys" style="--i:3"><span class="label muted">SIS-04</span><b>UX Analyzer</b><span class="label state" data-state="inv"><i aria-hidden="true"></i>Investigación</span><p class="muted">Diseñar por inspiración es subjetivo. Antes de construir, hay que entender cómo funcionan los sitios premium.</p></li>
+      <li class="sys" style="--i:4"><span class="label muted">SIS-05</span><b>CleanSolarAus</b><span class="label state" data-state="op"><i aria-hidden="true"></i>Operativo</span><p class="muted">Publicar suficiente contenido para ganar autoridad en un tema no es sostenible a mano.</p></li>
+      <li class="sys" style="--i:5"><span class="label muted">SIS-06</span><b>Riot</b><span class="label state" data-state="evo"><i aria-hidden="true"></i>En Evolución</span><p class="muted">Las apps de eventos tratan cada evento como un anuncio, no como algo a lo que alguien te invita.</p></li>
+      <li class="sys" style="--i:6"><span class="label muted">SIS-07</span><b>Bufón</b><span class="label state" data-state="evo"><i aria-hidden="true"></i>En Evolución</span><p class="muted">Un juego de fiesta no sobrevive por sus funciones. Sobrevive por cómo se siente jugarlo.</p></li>
+      <li class="sys" style="--i:7"><span class="label muted">SIS-08</span><b>Los Fibos</b><span class="label state" data-state="op"><i aria-hidden="true"></i>Operativo ⏳</span><p class="muted">Una banda necesita vender su mercancía con un sistema propio, no con un enlace a una plataforma ajena.</p></li>
+      <li class="sys" style="--i:8"><span class="label muted">SIS-09</span><b>Bloom Undies</b><span class="label state" data-state="dev"><i aria-hidden="true"></i>Desarrollo Activo</span><p class="muted">Las apps de salud femenina suelen optimizar el engagement, en una categoría que necesita privacidad.</p></li>
+      <li class="sys" style="--i:9"><span class="label muted">SIS-10</span><b>WATERLÜ</b><span class="label state" data-state="op"><i aria-hidden="true"></i>Operativo</span><p class="muted">Convencer a restaurantes de adoptar un sistema de filtración exige marca y conversión, para un negocio real.</p></li>
+    </ol>
+  </section>
+
+  <section class="contact" id="contacto" data-surface="lime" aria-labelledby="t-con">
+    <p class="label">05 · Contacto</p>
+    <h2 class="h2" id="t-con">Ya viste cómo pensamos.<br> Ahora construyamos el tuyo.</h2>
+    <p class="lead">Analizamos tu presencia digital y te entregamos un plan concreto. Sin compromiso.</p>
+    <p><a class="btn btn-ink" href="#top">Solicitar auditoría</a></p>
+  </section>
+
+  <footer class="site" data-surface="ink">
+    <p class="sig">Seguimos construyendo<svg viewBox="0 0 567 739" fill="currentColor" aria-hidden="true"><path class="bar-1" d="M298.9 6.1C291.9 7.1 284.4 10.1 277.7 14.4C274.8 16.2 256.3 34.1 236.5 54.1C216.7 74.2 158.8 132.6 107.9 184C21.7 271.1 15.1 278 12.1 284.3C6.2 296.7 6 298.7 6 361.5C6 424.2 6.1 425.1 12.1 435.7C24.5 457.4 51.9 465 75.6 453.4C82.2 450.1 87.2 445.4 159.1 373.2C271.6 260.4 339.6 191.9 341.9 188.9C346.1 183.5 351.1 172.1 352.5 164.6C353.7 158.3 354 146.3 354 102.5C354 66.6 353.6 46.3 352.9 42.8C349.1 24.4 334.8 10.5 315.8 6.6C307.4 4.9 307.1 4.9 298.9 6.1Z"/>
+  <path class="bar-2" d="M516.5 131.3C512.6 132.6 508.3 134.4 506.9 135.4C505.4 136.3 477.1 164.6 443.9 198.3C410.7 232 368 275.2 349 294.5C330 313.7 313.6 330.6 312.7 332C311.6 333.6 311 336.4 311 340.2C311 345.2 311.4 346.4 314.1 349.5C315.9 351.6 318.7 353.4 321.1 354C323.7 354.7 347.8 355 393.8 354.8C470.3 354.4 467.1 354.7 479.1 347.4C487 342.7 551.9 276.2 555.3 269.3C561.5 257.2 561.5 257 561.5 203.5C561.5 154.7 561.5 154.5 559.2 148.8C552.8 133 534.3 125.4 516.5 131.3Z"/>
+  <path class="bar-3" d="M268.9 475.4C257 478.7 254.1 481.2 214.3 521.8C95.4 643 60.7 678.8 58.5 682.6C52.6 692.7 51.5 707.4 56 717.8C59 724.7 66.4 731.5 73.3 733.5C80.9 735.7 203.4 735.7 213 733.4C221.1 731.5 233 724.8 237.8 719.5C239.7 717.3 262.8 693.7 289 667C315.2 640.3 346.3 608.7 358.1 596.7C386.8 567.4 392.5 558 393.7 537.9C395.4 510 377.9 484.5 351.5 476.5C343.5 474 342.9 474 308.4 474.1C283.6 474.2 272.2 474.5 268.9 475.4Z"/></svg></p>
+    <p class="label muted">Conectamos. Automatizamos. Construimos.</p>
+    <a class="wm" href="#top" aria-label="verk — inicio"><svg viewBox="0 0 902 217" fill="currentColor" aria-hidden="true"><path class="l-v" d="M0 57.9C0 58.4 5.5 67 12.2 77.1C32 107.1 54.3 141.4 77.5 177.5C89.5 196.2 100 212.3 100.8 213.2C102.2 214.8 105.1 215 134.4 215C152.1 215 167 214.6 167.6 214.2C168.7 213.4 179.8 196.5 213.2 144.5C225.6 125.2 242.8 98.5 251.5 85C260.2 71.6 267.5 59.8 267.8 58.8C268.2 57.1 266.4 57 236.6 57L205 57L202.6 60.7C201.3 62.8 188.3 83.6 173.7 107C141.8 158.3 136.2 167 135.2 167C134.8 167 133.1 164.8 131.5 162.1C129.8 159.5 114.6 134.7 97.6 107.1L66.7 57L33.3 57C14.4 57 0 57.4 0 57.9Z"/>
+  <path class="l-e" d="M346.3 53C325.7 55 304.3 61.5 289.6 70.2C279 76.4 265.4 90.5 260.3 100.5C249.8 120.9 248.2 146.2 256.1 166.3C266.8 193.4 293.9 210.6 335.9 216.7C351.9 219 390.1 218.9 405.5 216.6C434.4 212.2 453.3 204.3 466.8 191C472 185.9 478 177.9 478 176.1C478 175.6 476.5 174.8 474.8 174.4C473 174.1 461.8 171.1 450 167.9L428.5 162L424.5 166.5C416 175.9 403.2 181.1 383.5 183C360.8 185.2 335.7 181.4 322.6 173.6C314.6 168.9 306 157.8 306 152.3L306 150L393.6 150L481.3 150L480.7 135.7C480.1 119.3 478.5 111.9 472.9 100.5C461.1 76.3 437.5 61 402.4 55C388.7 52.6 360.7 51.6 346.3 53ZM395.2 90.8C412.7 95.5 424.7 105.2 428.5 117.7L429.1 120L367.5 120L305.9 120L306.5 117.7C308 112.9 312.6 105.7 316.3 102.3C322.8 96.4 335.6 91.4 351 88.6C352.4 88.4 361.2 88.3 370.5 88.5C383.7 88.7 389.2 89.2 395.2 90.8Z"/>
+  <path class="l-r" d="M595.2 59.1C583.3 61.1 570.1 69.1 563.5 78.3C561.3 81.4 559.3 83.9 559 84C558.7 84 558.6 80.8 558.8 77C559 73.1 558.9 67.5 558.5 64.5L557.9 59L532.2 59.2L506.5 59.5L506.2 135.9C506.1 188.1 506.3 212.7 507 213.5C508.5 215.3 556.4 215.4 557.9 213.6C558.5 212.9 559 196.6 559.2 171.5C559.5 131.2 559.5 130.4 561.8 125.5C566.6 115.1 578.1 107.3 592 105.1C595.6 104.5 613.7 104 632.3 104L666 104L665.8 81.2L665.5 58.5L633 58.4C615.1 58.3 598.1 58.6 595.2 59.1Z"/>
+  <path class="l-k" d="M687.5 1.2C687.2 1.9 687.1 50 687.2 108L687.5 213.5L698.8 213.8L710.1 214.1L736.8 191.9C751.5 179.7 765.7 167.8 768.5 165.5L773.5 161.2L800.8 188.1L828.1 215L862.7 214.8C885 214.6 897.5 214.1 897.7 213.5C897.9 212.9 879.1 194 856 171.5L813.9 130.5L818.3 126.7C823.3 122.4 875.3 81.7 891.4 69.5C897.2 65.1 901.9 61.2 902 60.7C902 60.3 885.8 60 865.9 60L829.9 60L806.7 78.7C793.9 89 773.9 105.2 762.3 114.7C750.6 124.2 740.8 132 740.5 132C740.2 132 740 102.3 740 66L740 0L714 0C694.1 0 687.8 0.3 687.5 1.2Z"/></svg></a>
+  </footer>
+</main>
+<div class="lab-notes">
+  <p><b>F2 · secciones + header</b> · transición: <a href="?t=cut">corte limpio</a> · <a href="?t=reveal">discreta (entrada uniforme)</a></p>
+  <p>Header: <a href="?h=geo&fx=fade">geo · fade (propuesta)</a> · <a href="?h=geo&fx=wipe">geo · wipe</a> · <a href="?h=io-mid">io-mid (producción)</a> · <a href="?h=io-band">io-band (F1)</a> · <a href="?debug=1">depuración</a> · <a href="?short=1">sección de 40 px</a></p>
+  <p><b>Placeholders ⏳:</b> copy de Contacto y su CTA (doc 22 P5) · estado de Los Fibos · «Auditoría».</p>
+</div>
+<script type="module">
+  const q = new URLSearchParams(location.search), r = document.documentElement;
+  document.querySelectorAll('.lab-notes a[href^="?"]').forEach((a) => { const u = new URL(a.href, location.href); for (const [k, v] of q) if (!u.searchParams.has(k)) u.searchParams.set(k, v); a.href = u.search; });
+  import('../shared/fonts.js');
+  const { initHeader } = await import('../shared/header.js');
+  window.__header = initHeader({ mode: q.get('h') || 'geo', fx: q.get('fx') || 'fade', debug: q.has('debug'), hold: q.has('hold') ? +q.get('hold') : 5800 });
+  if (r.dataset.t === 'reveal' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const items = [];
+    for (const s of document.querySelectorAll('main > [data-surface]:not(.hero)')) [...s.children].forEach((c, i) => { if (c.matches('.sys-list')) return; c.classList.add('rv'); c.style.setProperty('--i', i); items.push(c); });
+    document.querySelectorAll('.sys').forEach((c) => { c.classList.add('rv'); c.style.setProperty('--i', 0); items.push(c); });
+    const io = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach((c) => io.observe(c));
+  }
+</script>
+</body>
+</html>

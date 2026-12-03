@@ -1,0 +1,67 @@
+/* F3 · header: píldora flotante aprobada + mecanismo geo + wipe (F2 Presentation) + indicador de sección nuevo.
+   Paleta F3: una variante distinta por superficie, para que CADA cambio de bloque cambie el estado de la píldora.
+   (En F2 cream, cream-warm y violet compartían píldora ink y el cruce no se notaba.) Contrastes en header/. */
+.nav { position: fixed; z-index: 50; top: max(12px, env(safe-area-inset-top)); left: 50%; translate: -50% 0; transition: transform 200ms var(--ease-ui); }
+.pill {
+  --pill-bg: var(--ink); --pill-fg: var(--cream); --cta-bg: var(--lime); --cta-fg: var(--ink);
+  position: relative; display: flex; align-items: center; gap: clamp(12px, 2vw, 26px);
+  padding: 6px 6px 6px 20px; border-radius: 999px; white-space: nowrap; background: var(--pill-bg); color: var(--pill-fg);
+}
+.pill[data-v="cream-warm"] { --pill-bg: var(--violet); --pill-fg: var(--ink); --cta-bg: var(--ink); --cta-fg: var(--lime); }
+.pill[data-v="violet"] { --pill-bg: var(--cream); --pill-fg: var(--ink); --cta-bg: var(--ink); --cta-fg: var(--lime); }
+.pill[data-v="ink"] { --pill-bg: var(--cream); --pill-fg: var(--ink); --cta-bg: var(--lime); --cta-fg: var(--ink); }
+.pill[data-v="lime"] { --pill-bg: var(--ink); --pill-fg: var(--lime); --cta-bg: var(--cream); --cta-fg: var(--ink); }
+.nav-mark { display: flex; align-items: center; min-height: 44px; }
+.nav-mark svg { width: 62px; height: auto; }
+.nav-links { position: relative; display: flex; gap: clamp(14px, 1.8vw, 26px); }
+.nav-links a { position: relative; font: 500 14px/1 var(--text); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+.nav-links a[aria-current="true"] { font-weight: 700; }   /* el estado activo no depende solo del indicador ni del color */
+.pill .nav-cta { min-height: 40px; padding: 0 18px; font-size: 14px; background: var(--cta-bg); color: var(--cta-fg);
+  transition: transform 120ms ease-out; }   /* sin transición de color: el wipe ya es la transición (la de .btn hacía llegar el CTA 200 ms tarde) */
+.pill :focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.nav-toggle { display: none; min-height: 44px; min-width: 44px; padding: 0 14px; align-items: center; justify-content: center; font: 500 13px var(--mono); color: inherit; background: none; border: 0; border-radius: 999px; cursor: pointer; }
+.pill-clone { position: absolute; inset: 0; pointer-events: none; visibility: hidden; }
+.pill-clone.on { visibility: visible; clip-path: inset(var(--cut, 0px) 0 0 0); }
+
+/* ── Indicadores (posiciones en variables del .pill: el clon del wipe las hereda) ── */
+.ind { position: absolute; inset: 0; pointer-events: none; color: currentColor; }
+.ind [hidden] { display: none; }
+/* A · ruta técnica: trayectoria con nodos y progreso continuo ligado al scroll */
+.route { position: absolute; left: var(--x0, 0px); width: calc(var(--x3, 0px) - var(--x0, 0px)); bottom: 7px; height: 5px; }
+.route::before { content: ''; position: absolute; left: 0; right: 0; top: 2px; height: 1px; background: currentColor; opacity: .35; }
+.route i { position: absolute; top: 2px; left: 0; width: 100%; height: 1px; background: currentColor; transform-origin: 0 50%; transform: scaleX(var(--fill, 0)); }
+.route b { position: absolute; top: 0; width: 5px; height: 5px; margin-left: -2.5px; border: 1px solid currentColor; border-radius: 50%; background: var(--pill-bg); }
+.route b.on { background: currentColor; }
+/* B · isotipo activo: la marca oficial se traslada hasta el link activo; sus barras dan un paso por su eje al llegar */
+.imark { position: absolute; top: 50%; left: 0; width: 9px; height: 12px; margin: -6px 0 0 -14px; transform: translateX(var(--mx, 0px)); transition: transform 260ms var(--ease-ui), opacity 160ms ease-out; opacity: var(--mo, 0); }
+.imark svg { width: 100%; height: 100%; overflow: visible; }
+.imark path { transition: transform 200ms var(--ease-ui); }
+.imark.step path:nth-child(1) { transform: translate(1.6px, -1.6px); }
+.imark.step path:nth-child(2) { transform: translate(1.6px, -1.6px); transition-delay: 40ms; }
+.imark.step path:nth-child(3) { transform: translate(1.6px, -1.6px); transition-delay: 80ms; }
+/* A+B: la marca recorre la ruta de forma continua (sin duración: va con el scroll) */
+.ind[data-kind="route-mark"] .imark { top: auto; bottom: 1px; width: 6px; height: 8px; margin: 0 0 0 -3px; transition: opacity 160ms ease-out; transform: translateX(var(--rx, 0px)); opacity: 1; }
+.ind[data-kind="route-mark"] .route { bottom: 4px; }
+/* C · coordenadas: número, nombre y posición de la sección */
+.coords { display: inline-flex; align-items: baseline; gap: 8px; min-width: 21ch; padding-left: 14px; border-left: 1px solid color-mix(in srgb, currentColor 30%, transparent); font: 400 11px/1 var(--mono); letter-spacing: .04em; text-transform: uppercase; font-variant-numeric: tabular-nums; }
+.coords b { font-weight: 500; font-size: 13px; }
+.coords em { font-style: normal; opacity: .75; margin-left: auto; }
+.ind-m { display: none; align-items: center; gap: 8px; font: 400 11px/1 var(--mono); letter-spacing: .04em; text-transform: uppercase; }
+.ind-m .route { position: relative; left: auto; width: 64px; bottom: auto; }
+.ind-m .imark { position: relative; margin: 0; top: auto; transform: none; opacity: 1; }
+.ind-m .route .imark { position: absolute; bottom: -3px; transform: translateX(var(--rmx, 0px)); margin-left: -4.5px; }
+
+@media (max-width: 767px) {
+  .nav { left: 16px; right: 16px; translate: none; }
+  .pill { justify-content: space-between; padding-left: 18px; }
+  .nav-links, .pill .nav-cta, .pill > .coords { display: none; }
+  .nav-toggle, .ind-m { display: inline-flex; }
+  .nav.is-hidden { transform: translateY(calc(-100% - 24px)); }
+}
+.menu { position: fixed; z-index: 40; inset: 0; display: grid; align-content: center; gap: 8px; padding: 96px 24px 40px; background: var(--ink); color: var(--cream); }
+.menu[hidden] { display: none; }
+.menu a:not(.btn) { font: 700 clamp(40px, 12vw, 64px)/1.05 var(--text); letter-spacing: -.03em; text-decoration: none; min-height: 44px; }
+.menu .btn { margin-top: 24px; justify-self: start; }
+.menu :focus-visible { outline-color: var(--lime); }
+.nav-debug-line { position: fixed; z-index: 49; left: 0; right: 0; height: 0; border-top: 1px dashed #ff2d55; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .imark, .imark path { transition: none !important; } }

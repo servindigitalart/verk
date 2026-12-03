@@ -1,0 +1,344 @@
+{
+  "version": "7.3",
+  "data_api_version": "3.0",
+  "routing_model": {
+    "DATOS": [
+      "NECESIDAD"
+    ],
+    "NECESIDAD": [
+      "FECHA"
+    ],
+    "FECHA": [
+      "HORA"
+    ],
+    "HORA": [
+      "RESUMEN"
+    ],
+    "RESUMEN": []
+  },
+  "screens": [
+    {
+      "id": "DATOS",
+      "title": "Tu negocio",
+      "layout": {
+        "type": "SingleColumnLayout",
+        "children": [
+          {
+            "type": "TextSubheading",
+            "text": "Solicita una auditoría con VERK"
+          },
+          {
+            "type": "TextBody",
+            "text": "Primero, unos datos tuyos y de tu negocio. Los campos opcionales puedes dejarlos vacíos."
+          },
+          {
+            "type": "TextInput",
+            "name": "full_name",
+            "label": "Nombre completo",
+            "input-type": "text",
+            "required": true,
+            "max-chars": 80
+          },
+          {
+            "type": "TextInput",
+            "name": "email",
+            "label": "Correo (opcional)",
+            "input-type": "email",
+            "required": false,
+            "max-chars": 120
+          },
+          {
+            "type": "TextInput",
+            "name": "role",
+            "label": "Puesto (opcional)",
+            "input-type": "text",
+            "required": false,
+            "max-chars": 80
+          },
+          {
+            "type": "TextInput",
+            "name": "business_name",
+            "label": "Nombre del negocio",
+            "input-type": "text",
+            "required": true,
+            "max-chars": 120
+          },
+          {
+            "type": "TextInput",
+            "name": "industry",
+            "label": "Giro del negocio",
+            "input-type": "text",
+            "required": true,
+            "max-chars": 80
+          },
+          {
+            "type": "TextInput",
+            "name": "website",
+            "label": "Sitio web (opcional)",
+            "input-type": "text",
+            "required": false,
+            "max-chars": 120
+          },
+          {
+            "type": "TextInput",
+            "name": "city",
+            "label": "Ciudad (opcional)",
+            "input-type": "text",
+            "required": false,
+            "max-chars": 80
+          },
+          {
+            "type": "Footer",
+            "label": "Continuar",
+            "on-click-action": {
+              "name": "navigate",
+              "next": {
+                "type": "screen",
+                "name": "NECESIDAD"
+              },
+              "payload": {
+                "full_name": "${form.full_name}",
+                "email": "${form.email}",
+                "role": "${form.role}",
+                "business_name": "${form.business_name}",
+                "industry": "${form.industry}",
+                "website": "${form.website}",
+                "city": "${form.city}"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "NECESIDAD",
+      "title": "Tu necesidad",
+      "data": {
+        "full_name": {
+          "type": "string",
+          "__example__": ""
+        },
+        "email": {
+          "type": "string",
+          "__example__": ""
+        },
+        "role": {
+          "type": "string",
+          "__example__": ""
+        },
+        "business_name": {
+          "type": "string",
+          "__example__": ""
+        },
+        "industry": {
+          "type": "string",
+          "__example__": ""
+        },
+        "website": {
+          "type": "string",
+          "__example__": ""
+        },
+        "city": {
+          "type": "string",
+          "__example__": ""
+        }
+      },
+      "layout": {
+        "type": "SingleColumnLayout",
+        "children": [
+          {
+            "type": "TextArea",
+            "name": "main_problem",
+            "label": "¿Qué problema quieres resolver?",
+            "required": true,
+            "max-length": 600
+          },
+          {
+            "type": "TextInput",
+            "name": "service_interest",
+            "label": "Servicio o área de interés (opcional)",
+            "input-type": "text",
+            "required": false,
+            "max-chars": 120
+          },
+          {
+            "type": "TextArea",
+            "name": "context",
+            "label": "Contexto adicional (opcional)",
+            "required": false,
+            "max-length": 600
+          },
+          {
+            "type": "Footer",
+            "label": "Ver fechas",
+            "on-click-action": {
+              "name": "data_exchange",
+              "payload": {
+                "full_name": "${data.full_name}",
+                "email": "${data.email}",
+                "role": "${data.role}",
+                "business_name": "${data.business_name}",
+                "industry": "${data.industry}",
+                "website": "${data.website}",
+                "city": "${data.city}",
+                "main_problem": "${form.main_problem}",
+                "service_interest": "${form.service_interest}",
+                "context": "${form.context}"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "FECHA",
+      "title": "Elige el día",
+      "data": {
+        "lead": {
+          "type": "string",
+          "__example__": "{}"
+        },
+        "dates": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              }
+            }
+          },
+          "__example__": [
+            {
+              "id": "2027-01-04",
+              "title": "Lunes 4 de enero"
+            }
+          ]
+        }
+      },
+      "layout": {
+        "type": "SingleColumnLayout",
+        "children": [
+          {
+            "type": "Dropdown",
+            "name": "date",
+            "label": "Día",
+            "required": true,
+            "data-source": "${data.dates}"
+          },
+          {
+            "type": "Footer",
+            "label": "Ver horarios",
+            "on-click-action": {
+              "name": "data_exchange",
+              "payload": {
+                "lead": "${data.lead}",
+                "date": "${form.date}"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "HORA",
+      "title": "Elige la hora",
+      "data": {
+        "lead": {
+          "type": "string",
+          "__example__": "{}"
+        },
+        "times": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              }
+            }
+          },
+          "__example__": [
+            {
+              "id": "2027-01-04T10:00:00-06:00",
+              "title": "10:00"
+            }
+          ]
+        }
+      },
+      "layout": {
+        "type": "SingleColumnLayout",
+        "children": [
+          {
+            "type": "TextBody",
+            "text": "Hora del centro de México. La reunión dura 20 minutos por Google Meet."
+          },
+          {
+            "type": "Dropdown",
+            "name": "slot",
+            "label": "Hora",
+            "required": true,
+            "data-source": "${data.times}"
+          },
+          {
+            "type": "Footer",
+            "label": "Revisar",
+            "on-click-action": {
+              "name": "data_exchange",
+              "payload": {
+                "lead": "${data.lead}",
+                "slot": "${form.slot}"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "RESUMEN",
+      "title": "Confirma tu reunión",
+      "terminal": true,
+      "success": true,
+      "data": {
+        "lead": {
+          "type": "string",
+          "__example__": "{}"
+        },
+        "slot": {
+          "type": "string",
+          "__example__": "2027-01-04T10:00:00-06:00"
+        },
+        "summary": {
+          "type": "string",
+          "__example__": "Lunes 4 de enero, 10:00 h"
+        }
+      },
+      "layout": {
+        "type": "SingleColumnLayout",
+        "children": [
+          {
+            "type": "TextBody",
+            "text": "${data.summary}"
+          },
+          {
+            "type": "Footer",
+            "label": "Confirmar reunión",
+            "on-click-action": {
+              "name": "data_exchange",
+              "payload": {
+                "lead": "${data.lead}",
+                "slot": "${data.slot}"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

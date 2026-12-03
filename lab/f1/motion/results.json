@@ -1,0 +1,34 @@
+{
+  "motion": {
+    "muestras": 258,
+    "retraso_px": {
+      "media": 175.2,
+      "p95": 275.2
+    },
+    "retrocesos": 0,
+    "finalConvergido_px": 0,
+    "script_ms": 92.2,
+    "tareas_ms": 280.5,
+    "rafEnReposo_1_5s": 0
+  },
+  "vanilla": {
+    "muestras": 247,
+    "retraso_px": {
+      "media": 42.3,
+      "p95": 77.4
+    },
+    "retrocesos": 0,
+    "finalConvergido_px": 0,
+    "script_ms": 44.2,
+    "tareas_ms": 275.9,
+    "rafEnReposo_1_5s": 0
+  },
+  "reduced-motion": {
+    "cursorEnDOM": false,
+    "estado": "prefers-reduced-motion"
+  },
+  "táctil-390": {
+    "cursorEnDOM": false,
+    "estado": "táctil / sin hover"
+  }
+}

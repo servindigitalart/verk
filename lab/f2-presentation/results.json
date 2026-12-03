@@ -1,0 +1,146 @@
+{
+  "fecha": "2026-11-04T23:27:37.832Z",
+  "gpu": "ANGLE (ATI Technologies Inc., AMD Radeon R9 M370X OpenGL Engine, OpenGL 4.1)",
+  "chunks": {
+    "hero/dist/field.js": {
+      "min": 13.26,
+      "gzip": 6.33
+    }
+  },
+  "nota": "DPR con tope 1.5; móvil = este Mac con CPU ×4, no un teléfono",
+  "arranqueEnFrio": {
+    "primerFrame_ms": 647,
+    "nota": "primer contexto WebGL de un Chrome recién lanzado"
+  },
+  "perf": {
+    "escritorio 1440×900 · D1": {
+      "primerFrame_ms": 94,
+      "sdf_ms": 33.2,
+      "tareasLargas_ms": [
+        93,
+        72
+      ],
+      "intervaloFrame_ms": {
+        "n": 572,
+        "media": 16.75,
+        "p95": 16.8,
+        "max": 66.6
+      },
+      "fps_medio": 59.7,
+      "cpuFrame_ms": {
+        "n": 573,
+        "media": 0.06,
+        "p95": 0.1,
+        "max": 0.2
+      },
+      "gpuFrame_ms": {
+        "n": 572,
+        "media": 11.88,
+        "p95": 12.16,
+        "max": 12.17
+      },
+      "escalaFinal": 1,
+      "framesFueraDePantalla_1500ms": 0,
+      "framesEnPausa_1500ms": 0
+    },
+    "escritorio 1440×900 · D3": {
+      "primerFrame_ms": 80,
+      "sdf_ms": 33.8,
+      "tareasLargas_ms": [
+        79,
+        72
+      ],
+      "intervaloFrame_ms": {
+        "n": 571,
+        "media": 16.75,
+        "p95": 16.7,
+        "max": 66.7
+      },
+      "fps_medio": 59.7,
+      "cpuFrame_ms": {
+        "n": 572,
+        "media": 0.07,
+        "p95": 0.2,
+        "max": 0.3
+      },
+      "gpuFrame_ms": {
+        "n": 571,
+        "media": 12.52,
+        "p95": 13.57,
+        "max": 14.74
+      },
+      "escalaFinal": 1,
+      "framesFueraDePantalla_1500ms": 0,
+      "framesEnPausa_1500ms": 0
+    },
+    "móvil 390×844 · D1": {
+      "primerFrame_ms": 159,
+      "sdf_ms": 106.8,
+      "tareasLargas_ms": [
+        58,
+        120,
+        157,
+        120
+      ],
+      "intervaloFrame_ms": {
+        "n": 243,
+        "media": 16.67,
+        "p95": 16.7,
+        "max": 16.8
+      },
+      "fps_medio": 60,
+      "cpuFrame_ms": {
+        "n": 244,
+        "media": 0.21,
+        "p95": 0.8,
+        "max": 2.2
+      },
+      "gpuFrame_ms": {
+        "n": 243,
+        "media": 4.46,
+        "p95": 6.2,
+        "max": 6.23
+      },
+      "escalaFinal": 1,
+      "framesFueraDePantalla_1500ms": 0,
+      "framesEnPausa_1500ms": 0
+    },
+    "móvil 390×844 · D3": {
+      "primerFrame_ms": 187,
+      "sdf_ms": 98.8,
+      "tareasLargas_ms": [
+        114,
+        185,
+        108
+      ],
+      "intervaloFrame_ms": {
+        "n": 246,
+        "media": 16.67,
+        "p95": 16.7,
+        "max": 16.8
+      },
+      "fps_medio": 60,
+      "cpuFrame_ms": {
+        "n": 247,
+        "media": 0.23,
+        "p95": 0.8,
+        "max": 1.7
+      },
+      "gpuFrame_ms": {
+        "n": 246,
+        "media": 4.54,
+        "p95": 6.4,
+        "max": 6.86
+      },
+      "escalaFinal": 1,
+      "framesFueraDePantalla_1500ms": 0,
+      "framesEnPausa_1500ms": 0
+    },
+    "reduced-motion · D1": {
+      "frames": 2
+    },
+    "reduced-motion · D3": {
+      "frames": 2
+    }
+  }
+}

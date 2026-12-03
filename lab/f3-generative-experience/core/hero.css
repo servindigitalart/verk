@@ -1,0 +1,44 @@
+/* F3 · hero: jerarquía A (NHG Text 75 Bold) sobre cream, con el campo halftone violeta detrás.
+   Composición heredada de F2 Presentation (aprobada). La marca oficial es el SVG; el canvas va debajo. */
+:root { --k: 10.12; --km: 5.732; }
+.hero { position: relative; min-height: 100svh; overflow: hidden; isolation: isolate; background: var(--cream);
+  grid-template-rows: auto auto 1fr auto auto; row-gap: clamp(16px, 2.6vh, 32px);
+  padding-top: clamp(100px, 14vh, 148px); padding-bottom: clamp(28px, 6vh, 64px); touch-action: pan-y; }
+.hero > .field-canvas { grid-area: auto; position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
+.hero > :not(.field-canvas) { position: relative; z-index: 2; }
+/* Fallback estático: póster del propio campo SOLO si el campo no arranca (así nunca compite por el LCP con el H1) */
+.hero[data-field-off] { background: var(--cream) var(--poster, none) center / cover no-repeat; }
+.hero[data-field-lost] .field-canvas { visibility: hidden; }
+.hero-meta { grid-row: 1; }
+.hero-copy { grid-row: 2; container-type: inline-size; }
+.h1 { font: 700 calc(100cqi / (var(--km) * 1.04))/.9 var(--text); letter-spacing: -.045em; text-wrap: balance; }
+.h1 > span { display: block; }
+.mark { grid-row: 3; z-index: 1 !important; justify-self: end; align-self: center; height: min(30svh, 260px); width: auto; aspect-ratio: 567 / 739; overflow: visible; color: var(--violet); }
+.mark-pending .mark path { opacity: 0; animation: mark-fallback 1ms 2.5s forwards; }
+@keyframes mark-fallback { to { opacity: 1; } }
+.sub { grid-row: 4; max-width: 34ch; font-size: clamp(17px, .5vw + 15px, 21px); line-height: 1.45; text-wrap: pretty; }
+.ctas { grid-row: 5; display: flex; flex-wrap: wrap; gap: 12px; }
+.field-ctl { grid-row: 3; align-self: end; justify-self: start; display: flex; gap: 8px; }
+.field-ctl button { min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid currentColor; background: var(--cream); color: var(--ink); font: 400 12px/1 var(--mono); text-transform: uppercase; letter-spacing: .04em; cursor: pointer; }
+.hero:not([data-field-on]) .field-ctl { display: none; }
+@media (min-width: 768px) {
+  .h1 { font-size: calc(100cqi / (var(--k) * 1.02)); }
+  .mark { grid-column: 6 / content-end; grid-row: 2 / 4; height: min(46svh, 440px); align-self: end; }
+  .sub { grid-column: content-start / span 6; grid-row: 4; }
+  .ctas { grid-column: content-start / span 6; grid-row: 5; }
+  .field-ctl { grid-column: -4 / -2; grid-row: 5; justify-self: end; }
+}
+@media (min-width: 1024px) {
+  .hero { grid-template-rows: auto auto 1fr auto; }
+  .hero-meta { grid-column: content-start / span 6; }
+  .mark { grid-column: 8 / content-end; height: min(50svh, 460px); }
+  .sub { grid-column: content-start / span 5; }
+  .ctas { grid-column: 7 / span 4; grid-row: 4; align-self: end; flex-wrap: nowrap; }
+  .field-ctl { grid-row: 4; }
+}
+.next { min-height: 130svh; padding-block: clamp(88px, 11vw, 168px); align-content: start; row-gap: 16px; }
+.next h2 { font: 700 clamp(44px, 7vw, 112px)/.92 var(--text); letter-spacing: -.045em; }
+/* ?bare: solo el hero (comparaciones en iframe) */
+[data-bare] .next, [data-bare] .nav, [data-bare] .menu { display: none; }
+.tour-cursor { position: fixed; z-index: 90; left: 0; top: 0; width: 22px; height: 22px; margin: -11px 0 0 -11px; border: 2px solid #ff2d55; border-radius: 50%; pointer-events: none; display: none; }
+[data-tour] .tour-cursor { display: block; }

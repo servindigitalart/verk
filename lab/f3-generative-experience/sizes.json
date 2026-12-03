@@ -1,0 +1,26 @@
+{
+  "tool": "esbuild 0.27.7 · bundle · minify · esm · gzip -9",
+  "unit": "KiB",
+  "chunks": {
+    "dist/liquid.js": {
+      "min": 21.1,
+      "gzip": 9.66
+    },
+    "dist/fluid.js": {
+      "min": 25.48,
+      "gzip": 10.7
+    },
+    "dist/reaction.js": {
+      "min": 22.22,
+      "gzip": 9.88
+    },
+    "dist/header.js": {
+      "min": 6.2,
+      "gzip": 2.87
+    },
+    "dist/portfolio.js": {
+      "min": 6.08,
+      "gzip": 2.43
+    }
+  }
+}

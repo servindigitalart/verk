@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="es" data-v="liquid" data-p="index">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>F3.4 · VERK · página integrada</title>
+<!-- ?v=liquid|fluid|reaction · ?ind=route|mark|coords|route-mark · ?p=index|collection · ?debug -->
+<script>{const q=new URLSearchParams(location.search),r=document.documentElement,v=q.get('v'),p=q.get('p');if(/^(liquid|fluid|reaction)$/.test(v))r.dataset.v=v;if(p==='collection')r.dataset.p=p;r.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)r.classList.add('mark-pending');r.style.setProperty('--poster',`url(../posters/${r.dataset.v}.avif)`)}</script>
+<link rel="stylesheet" href="../../f2-exploration/shared/base.css">
+<link rel="stylesheet" href="../core/header.css">
+<link rel="stylesheet" href="../core/hero.css">
+<link rel="stylesheet" href="../portfolio/portfolio.css">
+<style>
+  /* Corte limpio (aprobado): borde horizontal, sin efectos de frontera; el mismo ritmo en todas las secciones */
+  .sec { padding-block: clamp(88px, 11vw, 168px); row-gap: clamp(20px, 2.6vw, 36px); align-content: start; }
+  .h2 { font: 700 clamp(44px, 7vw, 112px)/.92 var(--text); letter-spacing: -.045em; text-wrap: balance; }
+  .lead { max-width: 46ch; font-size: clamp(17px, .5vw + 15px, 20px); }
+  .svc-rows { display: grid; border-top: 1px solid currentColor; }
+  .svc { display: grid; gap: 8px; padding-block: 24px; border-bottom: 1px solid currentColor; }
+  .svc h3 { font: 700 clamp(24px, 2.4vw, 34px)/1.05 var(--text); letter-spacing: -.03em; }
+  @media (min-width: 1024px) { .svc { grid-template-columns: 1fr 4fr 6fr; align-items: baseline; } }
+  .steps { display: grid; gap: 28px; }
+  .step { display: grid; gap: 6px; border-top: 1px solid rgb(15 15 15 / .16); padding-top: 16px; }
+  .step b { font: 700 clamp(26px, 2.6vw, 40px)/1 var(--text); letter-spacing: -.03em; }
+  .cota { font: 12px/1.4 var(--mono); text-transform: uppercase; letter-spacing: .04em; color: var(--fg-2-light); }
+  @media (min-width: 1024px) { .steps { grid-template-columns: repeat(4, 1fr); } }
+  .contact { min-height: 70svh; }
+  footer.site { padding-block: clamp(88px, 11vw, 168px) 32px; row-gap: 20px; }
+  .sig { display: flex; align-items: baseline; gap: .3em; font: 700 clamp(28px, 3vw, 44px)/1 var(--text); letter-spacing: -.03em; }
+  .sig svg { width: .5em; color: var(--violet); }
+  .wm svg { width: 100%; height: auto; color: var(--cream); margin-top: clamp(40px, 8vw, 120px); }
+  [data-p="index"] [data-pf="collection"], [data-p="collection"] [data-pf="index"] { display: none; }
+  .lab-notes { font: 12px/1.6 var(--mono); background: #161616; color: var(--cream); padding: 16px clamp(16px, 4vw, 64px); }
+  .lab-notes a { color: var(--cream); } .lab-notes b { color: var(--lime); font-weight: 500; }
+</style>
+</head>
+<body>
+<header class="nav" data-nav-root>
+  <div class="pill" data-pill data-v="cream">
+    <a class="nav-mark" href="#top" aria-label="verk — inicio"><svg viewBox="0 0 902 217" fill="currentColor" aria-hidden="true"><path class="l-v" d="M0 57.9C0 58.4 5.5 67 12.2 77.1C32 107.1 54.3 141.4 77.5 177.5C89.5 196.2 100 212.3 100.8 213.2C102.2 214.8 105.1 215 134.4 215C152.1 215 167 214.6 167.6 214.2C168.7 213.4 179.8 196.5 213.2 144.5C225.6 125.2 242.8 98.5 251.5 85C260.2 71.6 267.5 59.8 267.8 58.8C268.2 57.1 266.4 57 236.6 57L205 57L202.6 60.7C201.3 62.8 188.3 83.6 173.7 107C141.8 158.3 136.2 167 135.2 167C134.8 167 133.1 164.8 131.5 162.1C129.8 159.5 114.6 134.7 97.6 107.1L66.7 57L33.3 57C14.4 57 0 57.4 0 57.9Z"/>
+  <path class="l-e" d="M346.3 53C325.7 55 304.3 61.5 289.6 70.2C279 76.4 265.4 90.5 260.3 100.5C249.8 120.9 248.2 146.2 256.1 166.3C266.8 193.4 293.9 210.6 335.9 216.7C351.9 219 390.1 218.9 405.5 216.6C434.4 212.2 453.3 204.3 466.8 191C472 185.9 478 177.9 478 176.1C478 175.6 476.5 174.8 474.8 174.4C473 174.1 461.8 171.1 450 167.9L428.5 162L424.5 166.5C416 175.9 403.2 181.1 383.5 183C360.8 185.2 335.7 181.4 322.6 173.6C314.6 168.9 306 157.8 306 152.3L306 150L393.6 150L481.3 150L480.7 135.7C480.1 119.3 478.5 111.9 472.9 100.5C461.1 76.3 437.5 61 402.4 55C388.7 52.6 360.7 51.6 346.3 53ZM395.2 90.8C412.7 95.5 424.7 105.2 428.5 117.7L429.1 120L367.5 120L305.9 120L306.5 117.7C308 112.9 312.6 105.7 316.3 102.3C322.8 96.4 335.6 91.4 351 88.6C352.4 88.4 361.2 88.3 370.5 88.5C383.7 88.7 389.2 89.2 395.2 90.8Z"/>
+  <path class="l-r" d="M595.2 59.1C583.3 61.1 570.1 69.1 563.5 78.3C561.3 81.4 559.3 83.9 559 84C558.7 84 558.6 80.8 558.8 77C559 73.1 558.9 67.5 558.5 64.5L557.9 59L532.2 59.2L506.5 59.5L506.2 135.9C506.1 188.1 506.3 212.7 507 213.5C508.5 215.3 556.4 215.4 557.9 213.6C558.5 212.9 559 196.6 559.2 171.5C559.5 131.2 559.5 130.4 561.8 125.5C566.6 115.1 578.1 107.3 592 105.1C595.6 104.5 613.7 104 632.3 104L666 104L665.8 81.2L665.5 58.5L633 58.4C615.1 58.3 598.1 58.6 595.2 59.1Z"/>
+  <path class="l-k" d="M687.5 1.2C687.2 1.9 687.1 50 687.2 108L687.5 213.5L698.8 213.8L710.1 214.1L736.8 191.9C751.5 179.7 765.7 167.8 768.5 165.5L773.5 161.2L800.8 188.1L828.1 215L862.7 214.8C885 214.6 897.5 214.1 897.7 213.5C897.9 212.9 879.1 194 856 171.5L813.9 130.5L818.3 126.7C823.3 122.4 875.3 81.7 891.4 69.5C897.2 65.1 901.9 61.2 902 60.7C902 60.3 885.8 60 865.9 60L829.9 60L806.7 78.7C793.9 89 773.9 105.2 762.3 114.7C750.6 124.2 740.8 132 740.5 132C740.2 132 740 102.3 740 66L740 0L714 0C694.1 0 687.8 0.3 687.5 1.2Z"/></svg></a>
+    <nav class="nav-links" aria-label="Secciones"><a href="#servicios">Servicios</a><a href="#metodo">Método</a><a href="#sistemas">Sistemas</a><a href="#contacto">Contacto</a></nav>
+    <a class="btn nav-cta" href="#contacto">Auditoría</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+  </div>
+</header>
+<div class="menu" id="menu" hidden>
+  <a href="#servicios">Servicios</a><a href="#metodo">Método</a><a href="#sistemas">Sistemas</a><a href="#contacto">Contacto</a>
+  <a class="btn btn-lime" href="#contacto">Solicitar auditoría</a>
+</div>
+<main class="page-grid">
+  <section class="hero" id="top" data-surface="cream" data-field data-calm=".hero-meta, .hero-copy, .sub, .ctas" aria-labelledby="h1">
+    <p class="hero-meta label muted">Estudio de infraestructura digital · León, Gto. ⏳</p>
+    <div class="hero-copy"><h1 class="h1" id="h1"><span>Construimos sistemas.</span> <span>No sitios.</span></h1></div>
+    <svg class="mark" viewBox="0 0 567 739" fill="currentColor" aria-hidden="true"><path class="bar-1" d="M298.9 6.1C291.9 7.1 284.4 10.1 277.7 14.4C274.8 16.2 256.3 34.1 236.5 54.1C216.7 74.2 158.8 132.6 107.9 184C21.7 271.1 15.1 278 12.1 284.3C6.2 296.7 6 298.7 6 361.5C6 424.2 6.1 425.1 12.1 435.7C24.5 457.4 51.9 465 75.6 453.4C82.2 450.1 87.2 445.4 159.1 373.2C271.6 260.4 339.6 191.9 341.9 188.9C346.1 183.5 351.1 172.1 352.5 164.6C353.7 158.3 354 146.3 354 102.5C354 66.6 353.6 46.3 352.9 42.8C349.1 24.4 334.8 10.5 315.8 6.6C307.4 4.9 307.1 4.9 298.9 6.1Z"/>
+  <path class="bar-2" d="M516.5 131.3C512.6 132.6 508.3 134.4 506.9 135.4C505.4 136.3 477.1 164.6 443.9 198.3C410.7 232 368 275.2 349 294.5C330 313.7 313.6 330.6 312.7 332C311.6 333.6 311 336.4 311 340.2C311 345.2 311.4 346.4 314.1 349.5C315.9 351.6 318.7 353.4 321.1 354C323.7 354.7 347.8 355 393.8 354.8C470.3 354.4 467.1 354.7 479.1 347.4C487 342.7 551.9 276.2 555.3 269.3C561.5 257.2 561.5 257 561.5 203.5C561.5 154.7 561.5 154.5 559.2 148.8C552.8 133 534.3 125.4 516.5 131.3Z"/>
+  <path class="bar-3" d="M268.9 475.4C257 478.7 254.1 481.2 214.3 521.8C95.4 643 60.7 678.8 58.5 682.6C52.6 692.7 51.5 707.4 56 717.8C59 724.7 66.4 731.5 73.3 733.5C80.9 735.7 203.4 735.7 213 733.4C221.1 731.5 233 724.8 237.8 719.5C239.7 717.3 262.8 693.7 289 667C315.2 640.3 346.3 608.7 358.1 596.7C386.8 567.4 392.5 558 393.7 537.9C395.4 510 377.9 484.5 351.5 476.5C343.5 474 342.9 474 308.4 474.1C283.6 474.2 272.2 474.5 268.9 475.4Z"/></svg>
+    <p class="sub">De la primera visita al cliente que paga — sin seguimiento manual, sin leads perdidos, sin plantillas.</p>
+    <div class="ctas"><a class="btn btn-lime" href="#servicios">Ver cómo funciona</a><a class="btn btn-ghost" href="#sistemas">Ver sistemas</a></div>
+    <div class="field-ctl"><button class="field-pause" type="button" aria-pressed="false">Pausar</button><button class="field-burst" type="button">Intensificar</button></div>
+  </section>
+  <section class="sec" id="servicios" data-surface="violet" aria-labelledby="t-svc">
+    <p class="label">02 · Servicios</p>
+    <h2 class="h2" id="t-svc">Cuatro disciplinas.<br> Un sistema.</h2>
+    <div class="svc-rows">
+      <article class="svc"><span class="label">01</span><h3>Sitios Web</h3><p>Tu sitio web no es una vitrina. Es el primer paso de un sistema que convierte visitas en conversaciones reales.</p></article>
+      <article class="svc"><span class="label">02</span><h3>Automatizaciones</h3><p>Cada tarea que se repite puede automatizarse. Construimos los flujos que ejecutan seguimientos, confirmaciones y recordatorios sin intervención.</p></article>
+      <article class="svc"><span class="label">03</span><h3>Integraciones CRM</h3><p>Cuando tus herramientas no hablan entre sí, los clientes potenciales se pierden. Conectamos CRM, WhatsApp, formularios y calendario para que nada quede sin respuesta.</p></article>
+      <article class="svc"><span class="label">04</span><h3>Herramientas con IA</h3><p>Las herramientas de IA genéricas no conocen tu negocio. Construimos las tuyas: entrenadas en tu operación, útiles desde el primer día.</p></article>
+    </div>
+  </section>
+  <section class="sec" id="metodo" data-surface="cream-warm" aria-labelledby="t-met">
+    <p class="label muted">03 · Método</p>
+    <h2 class="h2" id="t-met">Cómo funciona.</h2>
+    <ol class="steps">
+      <li class="step"><span class="cota">01 → alcance</span><b>Entendemos</b><span>Antes de diseñar, preguntamos. ¿Dónde se pierden los clientes? ¿Qué tarea se repite más?</span></li>
+      <li class="step"><span class="cota">02 → prototipo</span><b>Diseñamos</b><span>Diseñamos el sistema completo antes de escribir código.</span></li>
+      <li class="step"><span class="cota">03 → sistema en producción</span><b>Construimos</b><span>No entregamos piezas sueltas, entregamos el sistema completo.</span></li>
+      <li class="step"><span class="cota">04 → QA: Lighthouse · axe · Playwright</span><b>Verificamos</b><span>El sistema funciona antes de que lo llamemos terminado.</span></li>
+    </ol>
+  </section>
+  <section id="sistemas" data-surface="ink" aria-labelledby="t-sys">
+<div class="pf pf-index" data-pf="index">
+    <header class="pf-head"><p class="label muted">04 · Sistemas · propuesta 1 · índice</p><h2 class="h2" id="t-sys">Sistemas.</h2><p class="pf-count label muted">10 sistemas · 4 operativos (1 ⏳) · 4 en evolución · 1 en investigación · 1 en desarrollo activo</p></header>
+    <ol class="ix-list">
+      <li class="ix-row" data-id="SIS-01"><button class="ix-btn" type="button" data-open="SIS-01" aria-haspopup="dialog" aria-current="true">
+        <span class="ix-id label">SIS-01</span><span class="ix-name">Sonoro</span><span class="ix-cap label">Sistemas distribuidos · IA en producción</span><span class="st" data-state="op"><i aria-hidden="true"></i>Operativo</span>
+      </button></li>
+      <li class="ix-row" data-id="SIS-02"><button class="ix-btn" type="button" data-open="SIS-02" aria-haspopup="dialog">
+        <span class="ix-id label">SIS-02</span><span class="ix-name">DocLink</span><span class="ix-cap label">Plataforma</span><span class="st" data-state="evo"><i aria-hidden="true"></i>En Evolución</span>
+      </button></li>
+      <li class="ix-row" data-id="SIS-03"><button class="ix-btn" type="button" data-open="SIS-03" aria-haspopup="dialog">
+        <span class="ix-id label">SIS-03</span><span class="ix-name">PRISMA</span><span class="ix-cap label">Arquitectura de conocimiento</span><span class="st" data-state="evo"><i aria-hidden="true"></i>En Evolución</span>
+      </button></li>
+      <li class="ix-row" data-id="SIS-04"><button class="ix-btn" type="button" data-open="SIS-04" aria-haspopup="dialog">
+        <span class="ix-id label">SIS-04</span><span class="ix-name">UX Analyzer</span><span class="ix-cap label">Arquitectura de conocimiento</span><span class="st" data-state="inv"><i aria-hidden="true"></i>Investigación</span>
+      </button></li>
+      <li class="ix-row" data-id="SIS-05"><button class="ix-btn" type="button" data-open="SIS-05" aria-haspopup="dialog">
+        <span class="ix-id label">SIS-05</span><span class="ix-name">CleanSolarAus</span><span class="ix-cap label">IA en producción</span><span class="st" data-state="op"><i aria-hidden="true"></i>Operativo</span>
+      </button></li>
+      <li class="ix-row" data-id="SIS-06"><button class="ix-btn" type="button" data-open="SIS-06" aria-haspopup="dialog">
+        <span class="ix-id label">SIS-06</span><span class="ix-name">Riot</span><span class="ix-cap label">Producto a largo plazo</span><span class="st" data-state="evo"><i aria-hidden="true"></i>En Evolución</span>
+      </button></li>
+      <li class="ix-row" data-id="SIS-07"><button class="ix-btn" type="button" data-open="SIS-07" aria-haspopup="dialog">
+        <span class="ix-id label">SIS-07</span><span class="ix-name">Bufón</span><span class="ix-cap label">Producto a largo plazo</span><span class="st" data-state="evo"><i aria-hidden="true"></i>En Evolución</span>
+      </button></li>
+      <li class="ix-row" data-id="SIS-08"><button class="ix-btn" type="button" data-open="SIS-08" aria-haspopup="dialog">
+        <span class="ix-id label">SIS-08</span><span class="ix-name">Los Fibos</span><span class="ix-cap label">Plataforma</span><span class="st" data-state="op"><i aria-hidden="true"></i>Operativo ⏳</span>
+      </button></li>
+      <li class="ix-row" data-id="SIS-09"><button class="ix-btn" type="button" data-open="SIS-09" aria-haspopup="dialog">
+        <span class="ix-id label">SIS-09</span><span class="ix-name">Bloom Undies</span><span class="ix-cap label">Producto a largo plazo</span><span class="st" data-state="dev"><i aria-hidden="true"></i>Desarrollo Activo</span>
+      </button></li>
+      <li class="ix-row" data-id="SIS-10"><button class="ix-btn" type="button" data-open="SIS-10" aria-haspopup="dialog">
+        <span class="ix-id label">SIS-10</span><span class="ix-name">WATERLÜ</span><span class="ix-cap label">Ejecución real</span><span class="st" data-state="op"><i aria-hidden="true"></i>Operativo</span>
+      </button></li>
+    </ol>
+    <aside class="ix-viewer" aria-label="Vista del sistema activo">
+      <article class="ix-card" data-id="SIS-01" aria-label="Sonoro">
+        <div class="plate plate-icon" style="--plate:#111110"><img src="/public/project-logos/sonoro/favicon.svg" width="640" height="640" alt="Logo de Sonoro" loading="lazy" decoding="async"></div>
+        <p class="ix-glosa">Convertir contenido extenso en audio no es narrar un texto. Es construir un pipeline que no falle.</p>
+        <ol class="layers"><li><span class="ly-n">01</span><span class="ly-k">Presentation</span><span class="ly-v">Astro, React Islands</span></li><li><span class="ly-n">02</span><span class="ly-k">Logic</span><span class="ly-v">FastAPI</span></li><li><span class="ly-n">03</span><span class="ly-k">Processing</span><span class="ly-v">Redis, async workers</span></li><li><span class="ly-n">04</span><span class="ly-k">Storage</span><span class="ly-v">PostgreSQL, S3</span></li><li><span class="ly-n">05</span><span class="ly-k">Infrastructure</span><span class="ly-v">Stripe billing</span></li><li><span class="ly-n">06</span><span class="ly-k">AI</span><span class="ly-v">Google TTS</span></li></ol>
+        <p class="ix-act"><span class="label muted">SIS-01 · Sistemas distribuidos · IA en producción</span><span class="label">Explorar →</span></p>
+      </article>
+      <article class="ix-card" data-id="SIS-02" hidden aria-label="DocLink">
+        <div class="plate plate-wordmark" style="--plate:#F0EEE9"><img src="/public/project-logos/doclink/doclink-logo-dark.png" width="640" height="213" alt="Logo de DocLink" loading="lazy" decoding="async"></div>
+        <p class="ix-glosa">Las clínicas tienen potencial de crecimiento digital que nadie identifica ni convierte en clientes.</p>
+        <ol class="layers"><li><span class="ly-n">01</span><span class="ly-k">Presentation</span><span class="ly-v">Next.js, Astro</span></li><li><span class="ly-n">02</span><span class="ly-k">Logic</span><span class="ly-v">FastAPI microservices</span></li><li><span class="ly-n">03</span><span class="ly-k">Automation</span><span class="ly-v">automation engine</span></li><li><span class="ly-n">04</span><span class="ly-k">Storage</span><span class="ly-v">PostgreSQL, Supabase</span></li><li><span class="ly-n">05</span><span class="ly-k">Infrastructure</span><span class="ly-v">Railway, Clerk, Paddle</span></li><li><span class="ly-n">06</span><span class="ly-k">AI</span><span class="ly-v">scoring &amp; enrichment engines</span></li></ol>
+        <p class="ix-act"><span class="label muted">SIS-02 · Plataforma</span><span class="label">Explorar →</span></p>
+      </article>
+      <article class="ix-card" data-id="SIS-03" hidden aria-label="PRISMA">
+        <div class="plate plate-cover" style="--plate:#000000"><img src="../portfolio/assets/sis-03.webp" width="640" height="640" alt="Logo de PRISMA" loading="lazy" decoding="async"></div>
+        <p class="ix-glosa">El cine siempre se organiza por género, director o país. Nunca por cómo se siente.</p>
+        <ol class="layers"><li><span class="ly-n">01</span><span class="ly-k">Presentation</span><span class="ly-v">Astro, SSR</span></li><li><span class="ly-n">02</span><span class="ly-k">Data</span><span class="ly-v">Supabase auth &amp; APIs</span></li><li><span class="ly-n">03</span><span class="ly-k">Enrichment</span><span class="ly-v">Python pipeline + AI scoring</span></li><li><span class="ly-n">04</span><span class="ly-k">Storage</span><span class="ly-v">PostgreSQL</span></li></ol>
+        <p class="ix-act"><span class="label muted">SIS-03 · Arquitectura de conocimiento</span><span class="label">Explorar →</span></p>
+      </article>
+      <article class="ix-card" data-id="SIS-04" hidden aria-label="UX Analyzer">
+        <div class="plate plate-none"><span class="pn-name">UX Analyzer</span><span class="pn-note">Logo pendiente ⏳</span></div>
+        <p class="ix-glosa">Diseñar por inspiración es subjetivo. Antes de construir, hay que entender cómo funcionan los sitios premium.</p>
+        <ol class="layers"><li><span class="ly-n">01</span><span class="ly-k">Automation</span><span class="ly-v">Playwright</span></li><li><span class="ly-n">02</span><span class="ly-k">Analysis</span><span class="ly-v">Gemini visual analysis</span></li><li><span class="ly-n">03</span><span class="ly-k">Output</span><span class="ly-v">JSON, Markdown, screenshots</span></li></ol>
+        <p class="ix-act"><span class="label muted">SIS-04 · Arquitectura de conocimiento</span><span class="label">Explorar →</span></p>
+      </article>
+      <article class="ix-card" data-id="SIS-05" hidden aria-label="CleanSolarAus">
+        <div class="plate plate-icon" style="--plate:#1a6b3a"><img src="/public/project-logos/cleansolaraus/favicon.svg" width="640" height="640" alt="Logo de CleanSolarAus" loading="lazy" decoding="async"></div>
+        <p class="ix-glosa">Publicar suficiente contenido para ganar autoridad en un tema no es sostenible a mano.</p>
+        <ol class="layers"><li><span class="ly-n">01</span><span class="ly-k">Research</span><span class="ly-v">Python agents, Search Console</span></li><li><span class="ly-n">02</span><span class="ly-k">Writing</span><span class="ly-v">Claude Sonnet 4.5</span></li><li><span class="ly-n">03</span><span class="ly-k">Deployment</span><span class="ly-v">GitHub Actions → Cloudflare Pages</span></li></ol>
+        <p class="ix-act"><span class="label muted">SIS-05 · IA en producción</span><span class="label">Explorar →</span></p>
+      </article>
+      <article class="ix-card" data-id="SIS-06" hidden aria-label="Riot">
+        <div class="plate plate-cover" style="--plate:#00060b"><img src="../portfolio/assets/sis-06.webp" width="640" height="640" alt="Logo de Riot" loading="lazy" decoding="async"></div>
+        <p class="ix-glosa">Las apps de eventos tratan cada evento como un anuncio, no como algo a lo que alguien te invita.</p>
+        <ol class="layers"><li><span class="ly-n">01</span><span class="ly-k">Presentation</span><span class="ly-v">Flutter, feature-first</span></li><li><span class="ly-n">02</span><span class="ly-k">Realtime</span><span class="ly-v">Firestore, Cloud Functions</span></li><li><span class="ly-n">03</span><span class="ly-k">Access Control</span><span class="ly-v">Firebase Auth, Rules, QR check-in</span></li></ol>
+        <p class="ix-act"><span class="label muted">SIS-06 · Producto a largo plazo</span><span class="label">Explorar →</span></p>
+      </article>
+      <article class="ix-card" data-id="SIS-07" hidden aria-label="Bufón">
+        <div class="plate plate-cover" style="--plate:#f8e867"><img src="../portfolio/assets/sis-07.webp" width="640" height="388" alt="Logo de Bufón" loading="lazy" decoding="async"></div>
+        <p class="ix-glosa">Un juego de fiesta no sobrevive por sus funciones. Sobrevive por cómo se siente jugarlo.</p>
+        <ol class="layers"><li><span class="ly-n">01</span><span class="ly-k">Presentation</span><span class="ly-v">Flutter, Riverpod</span></li><li><span class="ly-n">02</span><span class="ly-k">Realtime</span><span class="ly-v">Firestore: rooms, rounds, voting</span></li><li><span class="ly-n">03</span><span class="ly-k">Experience</span><span class="ly-v">audio, haptics, timed reveal</span></li></ol>
+        <p class="ix-act"><span class="label muted">SIS-07 · Producto a largo plazo</span><span class="label">Explorar →</span></p>
+      </article>
+      <article class="ix-card" data-id="SIS-08" hidden aria-label="Los Fibos">
+        <div class="plate plate-icon" style="--plate:#F0EEE9"><img src="../portfolio/assets/sis-08.webp" width="622" height="640" alt="Logo de Los Fibos" loading="lazy" decoding="async"></div>
+        <p class="ix-glosa">Una tienda propia. Un sistema completo de comercio. <span class="label">⏳ contenido pendiente</span></p>
+        <ol class="layers"><li><span class="ly-n">01</span><span class="ly-k">Frontend</span><span class="ly-v">Astro 5, React, TypeScript</span></li><li><span class="ly-n">02</span><span class="ly-k">Backend</span><span class="ly-v">Astro API Routes, Netlify SSR</span></li><li><span class="ly-n">03</span><span class="ly-k">Payments</span><span class="ly-v">Stripe Checkout, signed webhooks</span></li><li><span class="ly-n">04</span><span class="ly-k">Inventory</span><span class="ly-v">SELECT … FOR UPDATE, reservations</span></li><li><span class="ly-n">05</span><span class="ly-k">Persistence</span><span class="ly-v">Neon PostgreSQL, Drizzle ORM</span></li><li><span class="ly-n">06</span><span class="ly-k">Admin</span><span class="ly-v">/admin, HttpOnly cookie</span></li></ol>
+        <p class="ix-act"><span class="label muted">SIS-08 · Plataforma</span><span class="label">Explorar →</span></p>
+      </article>
+      <article class="ix-card" data-id="SIS-09" hidden aria-label="Bloom Undies">
+        <div class="plate plate-cover" style="--plate:#fff2e1"><img src="../portfolio/assets/sis-09.webp" width="640" height="310" alt="Logo de Bloom Undies" loading="lazy" decoding="async"></div>
+        <p class="ix-glosa">Las apps de salud femenina suelen optimizar el engagement, en una categoría que necesita privacidad.</p>
+        <ol class="layers"><li><span class="ly-n">01</span><span class="ly-k">Presentation</span><span class="ly-v">Flutter, Clean Architecture</span></li><li><span class="ly-n">02</span><span class="ly-k">Storage</span><span class="ly-v">Hive, local, encrypted</span></li><li><span class="ly-n">03</span><span class="ly-k">Roadmap</span><span class="ly-v">Firebase + Gemini moderation, planned</span></li></ol>
+        <p class="ix-act"><span class="label muted">SIS-09 · Producto a largo plazo</span><span class="label">Explorar →</span></p>
+      </article>
+      <article class="ix-card" data-id="SIS-10" hidden aria-label="WATERLÜ">
+        <div class="plate plate-wordmark" style="--plate:#F0EEE9"><img src="../portfolio/assets/sis-10.webp" width="640" height="312" alt="Logo de WATERLÜ" loading="lazy" decoding="async"></div>
+        <p class="ix-glosa">Convencer a restaurantes de adoptar un sistema de filtración exige marca y conversión, para un negocio real.</p>
+        <ol class="layers"><li><span class="ly-n">01</span><span class="ly-k">Presentation</span><span class="ly-v">Astro, Tailwind, GSAP</span></li><li><span class="ly-n">02</span><span class="ly-k">Interaction</span><span class="ly-v">Netlify Forms, scroll storytelling</span></li><li><span class="ly-n">03</span><span class="ly-k">Infrastructure</span><span class="ly-v">Netlify, GitHub CI/CD</span></li></ol>
+        <p class="ix-act"><span class="label muted">SIS-10 · Ejecución real</span><span class="label">Explorar →</span></p>
+      </article>
+    </aside>
+  </div>
+<div class="pf pf-coll" data-pf="collection">
+    <header class="pf-head"><p class="label muted">04 · Sistemas · propuesta 2 · colección</p><h2 class="h2" id="t-sys">Sistemas.</h2><p class="pf-count label muted">10 sistemas · 4 operativos (1 ⏳) · 4 en evolución · 1 en investigación · 1 en desarrollo activo</p></header>
+    <ul class="co-grid">
+      <li class="co-tile co-xl" data-id="SIS-01"><button class="co-btn" type="button" data-open="SIS-01" aria-haspopup="dialog">
+        <div class="plate plate-icon" style="--plate:#111110"><img src="/public/project-logos/sonoro/favicon.svg" width="640" height="640" alt="Logo de Sonoro" loading="lazy" decoding="async"></div>
+        <span class="co-cap"><span class="ix-id label">SIS-01</span><span class="co-name">Sonoro</span><span class="ix-cap label">Sistemas distribuidos · IA en producción</span><span class="st" data-state="op"><i aria-hidden="true"></i>Operativo</span></span>
+        <span class="co-glosa">Convertir contenido extenso en audio no es narrar un texto. Es construir un pipeline que no falle.</span>
+        <span class="co-go label" aria-hidden="true">Explorar →</span>
+      </button></li>
+      <li class="co-tile co-m" data-id="SIS-02"><button class="co-btn" type="button" data-open="SIS-02" aria-haspopup="dialog">
+        <div class="plate plate-wordmark" style="--plate:#F0EEE9"><img src="/public/project-logos/doclink/doclink-logo-dark.png" width="640" height="213" alt="Logo de DocLink" loading="lazy" decoding="async"></div>
+        <span class="co-cap"><span class="ix-id label">SIS-02</span><span class="co-name">DocLink</span><span class="ix-cap label">Plataforma</span><span class="st" data-state="evo"><i aria-hidden="true"></i>En Evolución</span></span>
+        <span class="co-glosa">Las clínicas tienen potencial de crecimiento digital que nadie identifica ni convierte en clientes.</span>
+        <span class="co-go label" aria-hidden="true">Explorar →</span>
+      </button></li>
+      <li class="co-tile co-m" data-id="SIS-03"><button class="co-btn" type="button" data-open="SIS-03" aria-haspopup="dialog">
+        <div class="plate plate-cover" style="--plate:#000000"><img src="../portfolio/assets/sis-03.webp" width="640" height="640" alt="Logo de PRISMA" loading="lazy" decoding="async"></div>
+        <span class="co-cap"><span class="ix-id label">SIS-03</span><span class="co-name">PRISMA</span><span class="ix-cap label">Arquitectura de conocimiento</span><span class="st" data-state="evo"><i aria-hidden="true"></i>En Evolución</span></span>
+        <span class="co-glosa">El cine siempre se organiza por género, director o país. Nunca por cómo se siente.</span>
+        <span class="co-go label" aria-hidden="true">Explorar →</span>
+      </button></li>
+      <li class="co-tile co-s" data-id="SIS-04"><button class="co-btn" type="button" data-open="SIS-04" aria-haspopup="dialog">
+        <div class="plate plate-none"><span class="pn-name">UX Analyzer</span><span class="pn-note">Logo pendiente ⏳</span></div>
+        <span class="co-cap"><span class="ix-id label">SIS-04</span><span class="co-name">UX Analyzer</span><span class="ix-cap label">Arquitectura de conocimiento</span><span class="st" data-state="inv"><i aria-hidden="true"></i>Investigación</span></span>
+        <span class="co-glosa">Diseñar por inspiración es subjetivo. Antes de construir, hay que entender cómo funcionan los sitios premium.</span>
+        <span class="co-go label" aria-hidden="true">Explorar →</span>
+      </button></li>
+      <li class="co-tile co-xw" data-id="SIS-05"><button class="co-btn" type="button" data-open="SIS-05" aria-haspopup="dialog">
+        <div class="co-media"><div class="plate plate-icon" style="--plate:#1a6b3a"><img src="/public/project-logos/cleansolaraus/favicon.svg" width="640" height="640" alt="Logo de CleanSolarAus" loading="lazy" decoding="async"></div><img class="co-prev" src="../portfolio/assets/sis-05-preview.webp" width="1200" height="630" alt="Tarjeta Open Graph del sitio (recurso del proyecto) de CleanSolarAus" loading="lazy" decoding="async"></div>
+        <span class="co-cap"><span class="ix-id label">SIS-05</span><span class="co-name">CleanSolarAus</span><span class="ix-cap label">IA en producción</span><span class="st" data-state="op"><i aria-hidden="true"></i>Operativo</span></span>
+        <span class="co-glosa">Publicar suficiente contenido para ganar autoridad en un tema no es sostenible a mano.</span>
+        <span class="co-go label" aria-hidden="true">Explorar →</span>
+      </button></li>
+      <li class="co-tile co-s" data-id="SIS-06"><button class="co-btn" type="button" data-open="SIS-06" aria-haspopup="dialog">
+        <div class="plate plate-cover" style="--plate:#00060b"><img src="../portfolio/assets/sis-06.webp" width="640" height="640" alt="Logo de Riot" loading="lazy" decoding="async"></div>
+        <span class="co-cap"><span class="ix-id label">SIS-06</span><span class="co-name">Riot</span><span class="ix-cap label">Producto a largo plazo</span><span class="st" data-state="evo"><i aria-hidden="true"></i>En Evolución</span></span>
+        <span class="co-glosa">Las apps de eventos tratan cada evento como un anuncio, no como algo a lo que alguien te invita.</span>
+        <span class="co-go label" aria-hidden="true">Explorar →</span>
+      </button></li>
+      <li class="co-tile co-s" data-id="SIS-07"><button class="co-btn" type="button" data-open="SIS-07" aria-haspopup="dialog">
+        <div class="plate plate-cover" style="--plate:#f8e867"><img src="../portfolio/assets/sis-07.webp" width="640" height="388" alt="Logo de Bufón" loading="lazy" decoding="async"></div>
+        <span class="co-cap"><span class="ix-id label">SIS-07</span><span class="co-name">Bufón</span><span class="ix-cap label">Producto a largo plazo</span><span class="st" data-state="evo"><i aria-hidden="true"></i>En Evolución</span></span>
+        <span class="co-glosa">Un juego de fiesta no sobrevive por sus funciones. Sobrevive por cómo se siente jugarlo.</span>
+        <span class="co-go label" aria-hidden="true">Explorar →</span>
+      </button></li>
+      <li class="co-tile co-s" data-id="SIS-08"><button class="co-btn" type="button" data-open="SIS-08" aria-haspopup="dialog">
+        <div class="plate plate-icon" style="--plate:#F0EEE9"><img src="../portfolio/assets/sis-08.webp" width="622" height="640" alt="Logo de Los Fibos" loading="lazy" decoding="async"></div>
+        <span class="co-cap"><span class="ix-id label">SIS-08</span><span class="co-name">Los Fibos</span><span class="ix-cap label">Plataforma</span><span class="st" data-state="op"><i aria-hidden="true"></i>Operativo ⏳</span></span>
+        <span class="co-glosa">Una banda necesita vender su mercancía con un sistema propio, no con un enlace a una plataforma ajena.</span>
+        <span class="co-go label" aria-hidden="true">Explorar →</span>
+      </button></li>
+      <li class="co-tile co-s" data-id="SIS-09"><button class="co-btn" type="button" data-open="SIS-09" aria-haspopup="dialog">
+        <div class="plate plate-cover" style="--plate:#fff2e1"><img src="../portfolio/assets/sis-09.webp" width="640" height="310" alt="Logo de Bloom Undies" loading="lazy" decoding="async"></div>
+        <span class="co-cap"><span class="ix-id label">SIS-09</span><span class="co-name">Bloom Undies</span><span class="ix-cap label">Producto a largo plazo</span><span class="st" data-state="dev"><i aria-hidden="true"></i>Desarrollo Activo</span></span>
+        <span class="co-glosa">Las apps de salud femenina suelen optimizar el engagement, en una categoría que necesita privacidad.</span>
+        <span class="co-go label" aria-hidden="true">Explorar →</span>
+      </button></li>
+      <li class="co-tile co-band" data-id="SIS-10"><button class="co-btn" type="button" data-open="SIS-10" aria-haspopup="dialog">
+        <div class="plate plate-wordmark" style="--plate:#F0EEE9"><img src="../portfolio/assets/sis-10.webp" width="640" height="312" alt="Logo de WATERLÜ" loading="lazy" decoding="async"></div>
+        <span class="co-cap"><span class="ix-id label">SIS-10</span><span class="co-name">WATERLÜ</span><span class="ix-cap label">Ejecución real</span><span class="st" data-state="op"><i aria-hidden="true"></i>Operativo</span></span>
+        <span class="co-glosa">Convencer a restaurantes de adoptar un sistema de filtración exige marca y conversión, para un negocio real.</span>
+        <span class="co-go label" aria-hidden="true">Explorar →</span>
+      </button></li>
+    </ul>
+  </div>
+  </section>
+  <section class="sec contact" id="contacto" data-surface="lime" aria-labelledby="t-con">
+    <p class="label">05 · Contacto</p>
+    <h2 class="h2" id="t-con">Ya viste cómo pensamos.<br> Ahora construyamos el tuyo.</h2>
+    <p class="lead">Analizamos tu presencia digital y te entregamos un plan concreto. Sin compromiso.</p>
+    <p><a class="btn btn-ink" href="#top">Solicitar auditoría</a></p>
+  </section>
+  <footer class="site" data-surface="ink">
+    <p class="sig">Seguimos construyendo<svg viewBox="0 0 567 739" fill="currentColor" aria-hidden="true"><path class="bar-1" d="M298.9 6.1C291.9 7.1 284.4 10.1 277.7 14.4C274.8 16.2 256.3 34.1 236.5 54.1C216.7 74.2 158.8 132.6 107.9 184C21.7 271.1 15.1 278 12.1 284.3C6.2 296.7 6 298.7 6 361.5C6 424.2 6.1 425.1 12.1 435.7C24.5 457.4 51.9 465 75.6 453.4C82.2 450.1 87.2 445.4 159.1 373.2C271.6 260.4 339.6 191.9 341.9 188.9C346.1 183.5 351.1 172.1 352.5 164.6C353.7 158.3 354 146.3 354 102.5C354 66.6 353.6 46.3 352.9 42.8C349.1 24.4 334.8 10.5 315.8 6.6C307.4 4.9 307.1 4.9 298.9 6.1Z"/>
+  <path class="bar-2" d="M516.5 131.3C512.6 132.6 508.3 134.4 506.9 135.4C505.4 136.3 477.1 164.6 443.9 198.3C410.7 232 368 275.2 349 294.5C330 313.7 313.6 330.6 312.7 332C311.6 333.6 311 336.4 311 340.2C311 345.2 311.4 346.4 314.1 349.5C315.9 351.6 318.7 353.4 321.1 354C323.7 354.7 347.8 355 393.8 354.8C470.3 354.4 467.1 354.7 479.1 347.4C487 342.7 551.9 276.2 555.3 269.3C561.5 257.2 561.5 257 561.5 203.5C561.5 154.7 561.5 154.5 559.2 148.8C552.8 133 534.3 125.4 516.5 131.3Z"/>
+  <path class="bar-3" d="M268.9 475.4C257 478.7 254.1 481.2 214.3 521.8C95.4 643 60.7 678.8 58.5 682.6C52.6 692.7 51.5 707.4 56 717.8C59 724.7 66.4 731.5 73.3 733.5C80.9 735.7 203.4 735.7 213 733.4C221.1 731.5 233 724.8 237.8 719.5C239.7 717.3 262.8 693.7 289 667C315.2 640.3 346.3 608.7 358.1 596.7C386.8 567.4 392.5 558 393.7 537.9C395.4 510 377.9 484.5 351.5 476.5C343.5 474 342.9 474 308.4 474.1C283.6 474.2 272.2 474.5 268.9 475.4Z"/></svg></p>
+    <p class="label muted">Conectamos. Automatizamos. Construimos.</p>
+    <a class="wm" href="#top" aria-label="verk — inicio"><svg viewBox="0 0 902 217" fill="currentColor" aria-hidden="true"><path class="l-v" d="M0 57.9C0 58.4 5.5 67 12.2 77.1C32 107.1 54.3 141.4 77.5 177.5C89.5 196.2 100 212.3 100.8 213.2C102.2 214.8 105.1 215 134.4 215C152.1 215 167 214.6 167.6 214.2C168.7 213.4 179.8 196.5 213.2 144.5C225.6 125.2 242.8 98.5 251.5 85C260.2 71.6 267.5 59.8 267.8 58.8C268.2 57.1 266.4 57 236.6 57L205 57L202.6 60.7C201.3 62.8 188.3 83.6 173.7 107C141.8 158.3 136.2 167 135.2 167C134.8 167 133.1 164.8 131.5 162.1C129.8 159.5 114.6 134.7 97.6 107.1L66.7 57L33.3 57C14.4 57 0 57.4 0 57.9Z"/>
+  <path class="l-e" d="M346.3 53C325.7 55 304.3 61.5 289.6 70.2C279 76.4 265.4 90.5 260.3 100.5C249.8 120.9 248.2 146.2 256.1 166.3C266.8 193.4 293.9 210.6 335.9 216.7C351.9 219 390.1 218.9 405.5 216.6C434.4 212.2 453.3 204.3 466.8 191C472 185.9 478 177.9 478 176.1C478 175.6 476.5 174.8 474.8 174.4C473 174.1 461.8 171.1 450 167.9L428.5 162L424.5 166.5C416 175.9 403.2 181.1 383.5 183C360.8 185.2 335.7 181.4 322.6 173.6C314.6 168.9 306 157.8 306 152.3L306 150L393.6 150L481.3 150L480.7 135.7C480.1 119.3 478.5 111.9 472.9 100.5C461.1 76.3 437.5 61 402.4 55C388.7 52.6 360.7 51.6 346.3 53ZM395.2 90.8C412.7 95.5 424.7 105.2 428.5 117.7L429.1 120L367.5 120L305.9 120L306.5 117.7C308 112.9 312.6 105.7 316.3 102.3C322.8 96.4 335.6 91.4 351 88.6C352.4 88.4 361.2 88.3 370.5 88.5C383.7 88.7 389.2 89.2 395.2 90.8Z"/>
+  <path class="l-r" d="M595.2 59.1C583.3 61.1 570.1 69.1 563.5 78.3C561.3 81.4 559.3 83.9 559 84C558.7 84 558.6 80.8 558.8 77C559 73.1 558.9 67.5 558.5 64.5L557.9 59L532.2 59.2L506.5 59.5L506.2 135.9C506.1 188.1 506.3 212.7 507 213.5C508.5 215.3 556.4 215.4 557.9 213.6C558.5 212.9 559 196.6 559.2 171.5C559.5 131.2 559.5 130.4 561.8 125.5C566.6 115.1 578.1 107.3 592 105.1C595.6 104.5 613.7 104 632.3 104L666 104L665.8 81.2L665.5 58.5L633 58.4C615.1 58.3 598.1 58.6 595.2 59.1Z"/>
+  <path class="l-k" d="M687.5 1.2C687.2 1.9 687.1 50 687.2 108L687.5 213.5L698.8 213.8L710.1 214.1L736.8 191.9C751.5 179.7 765.7 167.8 768.5 165.5L773.5 161.2L800.8 188.1L828.1 215L862.7 214.8C885 214.6 897.5 214.1 897.7 213.5C897.9 212.9 879.1 194 856 171.5L813.9 130.5L818.3 126.7C823.3 122.4 875.3 81.7 891.4 69.5C897.2 65.1 901.9 61.2 902 60.7C902 60.3 885.8 60 865.9 60L829.9 60L806.7 78.7C793.9 89 773.9 105.2 762.3 114.7C750.6 124.2 740.8 132 740.5 132C740.2 132 740 102.3 740 66L740 0L714 0C694.1 0 687.8 0.3 687.5 1.2Z"/></svg></a>
+  </footer>
+</main>
+<div class="lab-notes">
+  <p><b>F3.4 · laboratorio</b> · hero: <a href="?v=liquid">A Liquid</a> · <a href="?v=fluid">B Fluid</a> · <a href="?v=reaction">C Reaction</a> · indicador: <a href="?ind=route">A ruta</a> · <a href="?ind=mark">B isotipo</a> · <a href="?ind=coords">C coordenadas</a> · <a href="?ind=route-mark">A+B</a> · sistemas: <a href="?p=index">1 índice</a> · <a href="?p=collection">2 colección</a> · <a href="?debug">depuración</a> · <a href="../">← F3</a></p>
+  <p><b>Placeholders ⏳:</b> etiqueta del hero · «Ver sistemas» · copy de Contacto · estado y contenido de Los Fibos · logo de UX Analyzer · capturas de producto.</p>
+</div>
+<script type="application/json" id="sys-data">{"checked":"2026-11-04","systems":[{"id":"SIS-01","name":"Sonoro","state":"op","cap":["Sistemas distribuidos","IA en producción"],"glosa":"Convertir contenido extenso en audio no es narrar un texto. Es construir un pipeline que no falle.","system":"Una plataforma que transforma documentos en audiolibros narrados con IA, de principio a fin.","layers":[["Presentation","Astro, React Islands"],["Logic","FastAPI"],["Processing","Redis, async workers"],["Storage","PostgreSQL, S3"],["Infrastructure","Stripe billing"],["AI","Google TTS"]],"tech":"Astro, React, TypeScript, Python, FastAPI, PostgreSQL, Redis, S3-compatible storage, Google Cloud Text-to-Speech, Google Books API, Open Library API, Stripe","url":"https://sonoro-six.vercel.app/","logo":"/public/project-logos/sonoro/favicon.svg","stateLabel":"Operativo","embed":{"embeddable":true,"header":"sin X-Frame-Options ni CSP frame-ancestors"},"logoOpt":{"src":"/public/project-logos/sonoro/favicon.svg","w":640,"h":640,"kind":"icon","plate":"#111110","source":"public/project-logos/sonoro/favicon.svg","originalKB":0.4,"servedKB":0.4}},{"id":"SIS-02","name":"DocLink","state":"evo","cap":["Plataforma"],"glosa":"Las clínicas tienen potencial de crecimiento digital que nadie identifica ni convierte en clientes.","system":"Un ecosistema que prospecta, califica y convierte clínicas en suscriptores, en una sola plataforma.","layers":[["Presentation","Next.js, Astro"],["Logic","FastAPI microservices"],["Automation","automation engine"],["Storage","PostgreSQL, Supabase"],["Infrastructure","Railway, Clerk, Paddle"],["AI","scoring & enrichment engines"]],"tech":"Python, FastAPI, Next.js, React, Clerk, Astro, Railway, Redis, PostgreSQL, Supabase, Paddle, Resend","url":null,"urlNote":"URL pública pendiente ⏳ (la actual es un preview que expone un usuario)","logo":"/public/project-logos/doclink/doclink-logo-dark.png","stateLabel":"En Evolución","embed":null,"logoOpt":{"src":"/public/project-logos/doclink/doclink-logo-dark.png","w":640,"h":213,"kind":"wordmark","plate":"#F0EEE9","source":"public/project-logos/doclink/doclink-logo-dark.png","originalKB":20,"servedKB":20}},{"id":"SIS-03","name":"PRISMA","state":"evo","cap":["Arquitectura de conocimiento"],"glosa":"El cine siempre se organiza por género, director o país. Nunca por cómo se siente.","system":"Una plataforma que explora cine a través de una taxonomía visual propia: color, ritmo, abstracción.","layers":[["Presentation","Astro, SSR"],["Data","Supabase auth & APIs"],["Enrichment","Python pipeline + AI scoring"],["Storage","PostgreSQL"]],"tech":"Astro, TypeScript, Supabase, PostgreSQL, Python, TMDB API, Vercel","url":"https://prisma-site-eight.vercel.app/","logo":"/public/project-logos/prisma/logo.png","stateLabel":"En Evolución","embed":{"embeddable":false,"header":"X-Frame-Options: DENY"},"logoOpt":{"src":"../portfolio/assets/sis-03.webp","w":640,"h":640,"kind":"cover","plate":"#000000","source":"public/project-logos/prisma/logo.png","originalKB":31.1,"servedKB":6.6}},{"id":"SIS-04","name":"UX Analyzer","state":"inv","cap":["Arquitectura de conocimiento"],"glosa":"Diseñar por inspiración es subjetivo. Antes de construir, hay que entender cómo funcionan los sitios premium.","system":"Una herramienta interna que analiza sitios existentes y convierte lo observado en datos estructurados.","layers":[["Automation","Playwright"],["Analysis","Gemini visual analysis"],["Output","JSON, Markdown, screenshots"]],"tech":"Python, FastAPI, Playwright, Gemini","url":null,"urlNote":"Herramienta interna: sin URL pública","logo":null,"stateLabel":"Investigación","embed":null,"logoOpt":null},{"id":"SIS-05","name":"CleanSolarAus","state":"op","cap":["IA en producción"],"glosa":"Publicar suficiente contenido para ganar autoridad en un tema no es sostenible a mano.","system":"Una operación de contenido programático que investiga, escribe, revisa y publica sola, todos los días.","layers":[["Research","Python agents, Search Console"],["Writing","Claude Sonnet 4.5"],["Deployment","GitHub Actions → Cloudflare Pages"]],"tech":"Astro, Cloudflare Pages, Supabase, PostgreSQL, Python 3.11, Anthropic Claude Sonnet 4.5, GitHub Actions, Google Search Console","url":"https://cleansolaraus.com/","logo":"/public/project-logos/cleansolaraus/favicon.svg","stateLabel":"Operativo","embed":{"embeddable":false,"header":"X-Frame-Options: SAMEORIGIN"},"logoOpt":{"src":"/public/project-logos/cleansolaraus/favicon.svg","w":640,"h":640,"kind":"icon","plate":"#1a6b3a","source":"public/project-logos/cleansolaraus/favicon.svg","originalKB":1.4,"servedKB":1.4,"preview":{"src":"../portfolio/assets/sis-05-preview.webp","w":1200,"h":630,"label":"Tarjeta Open Graph del sitio (recurso del proyecto)","kb":26.4}}},{"id":"SIS-06","name":"Riot","state":"evo","cap":["Producto a largo plazo"],"glosa":"Las apps de eventos tratan cada evento como un anuncio, no como algo a lo que alguien te invita.","system":"Una plataforma social para descubrir y organizar eventos reales, construida alrededor de comunidades.","layers":[["Presentation","Flutter, feature-first"],["Realtime","Firestore, Cloud Functions"],["Access Control","Firebase Auth, Rules, QR check-in"]],"tech":"Flutter, Dart, Firebase (Firestore, Cloud Functions, Authentication, Cloud Messaging), Realtime Database","url":null,"logo":"/public/project-logos/riot/riot-logo.png","stateLabel":"En Evolución","embed":null,"logoOpt":{"src":"../portfolio/assets/sis-06.webp","w":640,"h":640,"kind":"cover","plate":"#00060b","source":"public/project-logos/riot/riot-logo.png","originalKB":405.9,"servedKB":11.8}},{"id":"SIS-07","name":"Bufón","state":"evo","cap":["Producto a largo plazo"],"glosa":"Un juego de fiesta no sobrevive por sus funciones. Sobrevive por cómo se siente jugarlo.","system":"Un juego social multijugador diseñado alrededor del ritmo emocional de una sesión en vivo.","layers":[["Presentation","Flutter, Riverpod"],["Realtime","Firestore: rooms, rounds, voting"],["Experience","audio, haptics, timed reveal"]],"tech":"Flutter, Dart, Riverpod, Firebase (Firestore, Anonymous Authentication)","url":null,"logo":"/public/project-logos/bufon/BUFON-LOGO.png","stateLabel":"En Evolución","embed":null,"logoOpt":{"src":"../portfolio/assets/sis-07.webp","w":640,"h":388,"kind":"cover","plate":"#f8e867","source":"public/project-logos/bufon/BUFON-LOGO.png","originalKB":985.5,"servedKB":10.3}},{"id":"SIS-08","name":"Los Fibos","state":"op","statePending":true,"cap":["Plataforma"],"pending":true,"title":"Una tienda propia. Un sistema completo de comercio.","glosa":"Una banda necesita vender su mercancía con un sistema propio, no con un enlace a una plataforma ajena.","system":"Una plataforma de ecommerce desarrollada a medida para una banda independiente. Desde el catálogo y el inventario hasta los pagos, pedidos y administración, cada componente forma parte de una infraestructura propia.","layers":[["Frontend","Astro 5, React, TypeScript"],["Backend","Astro API Routes, Netlify SSR"],["Payments","Stripe Checkout, signed webhooks"],["Inventory","SELECT … FOR UPDATE, reservations"],["Persistence","Neon PostgreSQL, Drizzle ORM"],["Admin","/admin, HttpOnly cookie"]],"tech":"Astro 5, React, TypeScript, Neon PostgreSQL, Drizzle ORM, Stripe, Resend, Netlify, GitHub","url":"https://losfibos.com/","urlNote":"URL a verificar antes del deploy ⏳","logo":"/public/project-logos/fibos/isonegro.png","stateLabel":"Operativo","embed":{"embeddable":true,"header":"sin X-Frame-Options ni CSP frame-ancestors","hold":"Contenido pendiente de aprobación: no se embebe ni se captura"},"logoOpt":{"src":"../portfolio/assets/sis-08.webp","w":622,"h":640,"kind":"icon","plate":"#F0EEE9","source":"public/project-logos/fibos/isonegro.png","originalKB":11.9,"servedKB":11.7}},{"id":"SIS-09","name":"Bloom Undies","state":"dev","cap":["Producto a largo plazo"],"glosa":"Las apps de salud femenina suelen optimizar el engagement, en una categoría que necesita privacidad.","system":"Una app de seguimiento de ciclo y salud hormonal, local y privada por diseño.","layers":[["Presentation","Flutter, Clean Architecture"],["Storage","Hive, local, encrypted"],["Roadmap","Firebase + Gemini moderation, planned"]],"tech":"Flutter, Dart, Riverpod, Hive, Firebase (planificado), Gemini (planificado)","url":null,"logo":"/public/project-logos/bloom%20undies/bloom%20undies%20logo%20simplificado%20con%20coral.png","stateLabel":"Desarrollo Activo","embed":null,"logoOpt":{"src":"../portfolio/assets/sis-09.webp","w":640,"h":310,"kind":"cover","plate":"#fff2e1","source":"public/project-logos/bloom undies/bloom undies logo simplificado con coral.png","originalKB":52.1,"servedKB":12.4}},{"id":"SIS-10","name":"WATERLÜ","state":"op","cap":["Ejecución real"],"glosa":"Convencer a restaurantes de adoptar un sistema de filtración exige marca y conversión, para un negocio real.","system":"Un sitio de adquisición B2B con identidad de marca completa, refinado en varias iteraciones.","layers":[["Presentation","Astro, Tailwind, GSAP"],["Interaction","Netlify Forms, scroll storytelling"],["Infrastructure","Netlify, GitHub CI/CD"]],"tech":"Astro 4, Tailwind CSS, GSAP, Netlify Forms, Netlify, GitHub","url":"https://waterlu.com.mx/","logo":"/public/project-logos/waterlu/waterlu-logo-negro-rectangulo.png","stateLabel":"Operativo","embed":{"embeddable":false,"header":"X-Frame-Options: DENY"},"logoOpt":{"src":"../portfolio/assets/sis-10.webp","w":640,"h":312,"kind":"wordmark","plate":"#F0EEE9","source":"public/project-logos/waterlu/waterlu-logo-naranja-transparente.png","originalKB":38.7,"servedKB":22.7}}]}</script>
+<script type="module">
+  const q = new URLSearchParams(location.search), r = document.documentElement;
+  document.querySelectorAll('.lab-notes a[href^="?"]').forEach((a) => { const u = new URL(a.href, location.href); for (const [k, v] of q) if (!u.searchParams.has(k)) u.searchParams.set(k, v); a.href = u.search; });
+  document.querySelectorAll(`[data-pf]:not([data-pf="${r.dataset.p}"]) [id]`).forEach((n) => n.removeAttribute('id'));
+  import('../../f2-exploration/shared/fonts.js');
+  const { initHeader } = await import('../dist/header.js');
+  window.__header = initHeader({ indicator: q.get('ind') || 'route-mark', debug: q.has('debug') });
+  if (q.has('nofield')) { r.classList.remove('mark-pending'); document.querySelector('.hero').dataset.fieldOff = 'nofield'; }   // demo del header: sin WebGL
+  else import(`../dist/${r.dataset.v}.js`).then(() => document.querySelector('.field-burst')?.addEventListener('click', () => window.__f3?.burst()));
+  const { initPortfolio } = await import('../dist/portfolio.js'); initPortfolio(document);
+</script>
+</body>
+</html>

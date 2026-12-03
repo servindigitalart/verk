@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>F1.3 · Cursor y motion</title>
+<script>{const q=new URLSearchParams(location.search);document.documentElement.dataset.wm=q.get('wm')==='opacity'?'opacity':'y';document.documentElement.classList.add('js')}</script>
+<link rel="stylesheet" href="../shared/base.css">
+<style>
+  .nav { position: sticky; top: 12px; z-index: 5; margin: 12px auto 0; width: max-content; display: flex; align-items: center; gap: 24px; padding: 6px 6px 6px 20px; background: var(--ink); color: var(--cream); border-radius: 999px; }
+  .nav-mark { display: flex; align-items: center; min-height: 44px; }
+  .nav-mark svg { width: 72px; height: auto; overflow: visible; }
+  /* Hover del wordmark: eje de la retícula (vertical) con stagger v-e-r-k, o solo opacidad */
+  [data-wm="y"] .nav-mark path { transition: transform 220ms var(--ease-ui); }
+  [data-wm="y"] .nav-mark:is(:hover, :focus-visible) path { transform: translateY(-14px); } /* 14 u del viewBox ≈ 1.1 px a 72 px */
+  [data-wm="y"] .nav-mark path:nth-child(2) { transition-delay: 30ms; }
+  [data-wm="y"] .nav-mark path:nth-child(3) { transition-delay: 60ms; }
+  [data-wm="y"] .nav-mark path:nth-child(4) { transition-delay: 90ms; }
+  [data-wm="opacity"] .nav-mark { transition: opacity 200ms var(--ease-ui); }
+  [data-wm="opacity"] .nav-mark:is(:hover, :focus-visible) { opacity: .72; }
+  .nav a.link { font: 500 14px/1 var(--sans); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; opacity: .82; transition: opacity 150ms var(--ease-ui); }
+  .nav a.link:hover, .nav a.link:focus-visible { opacity: 1; }
+  .nav .btn { min-height: 40px; }
+  @media (max-width: 767px) { .nav a.link { display: none; } }
+
+  section { padding-block: clamp(56px, 10vw, 128px); row-gap: 28px; }
+  h2 { font: 600 clamp(36px, 5vw, 72px)/1 var(--sans); font-stretch: 80%; letter-spacing: -.03em; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 16px; }
+  .btn-lime:is(:hover, :focus-visible) { box-shadow: inset 0 0 0 1.5px var(--ink); } /* sin colores nuevos */
+  .btn-ghost:hover { background: var(--ink); color: var(--cream); }
+  .btn-ink { background: var(--ink); color: var(--lime); }
+  .rows { border-top: 1px solid currentColor; }
+  .row { display: grid; grid-template-columns: 8ch 1fr auto; gap: 16px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid color-mix(in srgb, currentColor 30%, transparent); text-decoration: none; }
+  .row b { font: 600 clamp(24px, 3vw, 40px)/1 var(--sans); font-stretch: 85%; }
+  .row:hover b, .row:focus-visible b { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+  [data-surface="ink"] { background: var(--ink); color: var(--cream); }
+  [data-surface="lime"] { background: var(--lime); }
+  .note { max-width: 62ch; }
+  [data-surface="ink"] .muted { color: var(--fg-2-dark); }
+  .muted { color: var(--fg-2-light); }
+
+  /* Cursor acompañante: barra 4×14 a 45°, nunca sustituye al nativo (doc 21 §12) */
+  .cursor { position: fixed; left: 0; top: 0; z-index: 50; pointer-events: none; opacity: 0; transition: opacity 150ms var(--ease-ui); }
+  .cursor.is-on { opacity: 1; }
+  .cursor.is-hidden { opacity: 0; }
+  .cursor i { position: absolute; left: 10px; top: 10px; width: 4px; height: 14px; border-radius: 2px; background: var(--ink); rotate: 45deg; transition: translate 150ms var(--ease-ui), background-color 150ms; }
+  .cursor span { position: absolute; left: 26px; top: 8px; font: 500 11px/1 var(--mono); letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; padding: 4px 6px; background: var(--ink); color: var(--cream); opacity: 0; translate: -4px 0; transition: opacity 150ms var(--ease-ui), translate 150ms var(--ease-ui); }
+  .cursor.has-label i { translate: 4px -4px; } /* la barra se traslada por su eje de 45° */
+  .cursor.has-label span { opacity: 1; translate: 0 0; }
+  .cursor[data-surface="ink"] i { background: var(--cream); }
+  .cursor[data-surface="ink"] span { background: var(--cream); color: var(--ink); }
+</style>
+</head>
+<body>
+<header class="nav" data-surface="cream" aria-label="Principal">
+  <a class="nav-mark" href="#" aria-label="verk — inicio" data-cursor="inicio"><svg viewBox="0 0 902 217" fill="currentColor" aria-hidden="true">{{WORDMARK}}</svg></a>
+  <a class="link" href="#s" data-cursor="ir">Sistemas</a>
+  <a class="btn btn-lime" href="#c" data-magnet data-cursor="escribir">Auditoría</a>
+</header>
+<main class="page-grid">
+  <section data-surface="cream" aria-labelledby="t1">
+    <p class="label muted">F1.3 · interacciones funcionales</p>
+    <h2 id="t1">Hover, press e imanes.</h2>
+    <div class="ctas">
+      <a class="btn btn-lime" href="#" data-magnet data-cursor="abrir">Ver cómo funciona</a>
+      <a class="btn btn-ghost" href="#" data-magnet data-cursor="abrir">Ver sistemas</a>
+    </div>
+    <p class="note muted">Sobre el texto el acompañante desaparece y queda el cursor nativo. Prueba con teclado: el foco tiene el mismo estado que el hover.</p>
+  </section>
+  <section data-surface="ink" id="s" aria-labelledby="t2">
+    <p class="label muted">Sistemas · superficie ink</p>
+    <h2 id="t2">El cursor lee la superficie.</h2>
+    <div class="rows">
+      <a class="row" href="#" data-cursor="SIS-01 · operativo"><span class="label">SIS-01</span><b>Sonoro</b><span class="label">Operativo</span></a>
+      <a class="row" href="#" data-cursor="SIS-02 · en evolución"><span class="label">SIS-02</span><b>DocLink</b><span class="label">En Evolución</span></a>
+      <a class="row" href="#" data-cursor="SIS-03 · en evolución"><span class="label">SIS-03</span><b>PRISMA</b><span class="label">En Evolución</span></a>
+    </div>
+  </section>
+  <section data-surface="lime" id="c" aria-labelledby="t3">
+    <h2 id="t3">Dentro de lime, el CTA se invierte.</h2>
+    <div class="ctas"><a class="btn btn-ink" href="#" data-magnet data-cursor="escribir">Solicitar diagnóstico</a></div>
+  </section>
+</main>
+<footer class="lab-notes">
+  <p><b>F1.3 · lab</b> · animador: <a href="?impl=motion">Motion</a> · <a href="?impl=vanilla">vanilla</a> · wordmark: <a href="?wm=y">eje vertical</a> · <a href="?wm=opacity">opacidad</a> · <span id="state">sin JS: cursor nativo</span></p>
+  <p><b>Placeholder ⏳:</b> «Solicitar diagnóstico» (copy de Contacto pendiente). Todos los estados usan solo la paleta aprobada.</p>
+</footer>
+<script type="module">
+  const q = new URLSearchParams(location.search);
+  const impl = q.get('impl') === 'vanilla' ? 'vanilla' : 'motion';
+  const el = document.getElementById('state');
+  // Se carga al primer pointermove o en idle, nunca en el entry (doc 21 §19)
+  let loaded = false;
+  const load = async () => {
+    if (loaded) return; loaded = true;
+    const t0 = performance.now();
+    const { start } = await import(`./dist/pointer-${impl}.js`);
+    const r = start(); window.__pointer = { impl, ms: performance.now() - t0, ...r };
+    el.textContent = r.active ? `activo · ${impl}` : `desactivado · ${r.reason}`;
+  };
+  addEventListener('pointermove', load, { once: true, passive: true });
+  ('requestIdleCallback' in window ? requestIdleCallback : (f) => setTimeout(f, 200))(load, { timeout: 2000 });
+</script>
+</body>
+</html>

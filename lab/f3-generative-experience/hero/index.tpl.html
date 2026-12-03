@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es" data-v="liquid">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>F3 · Hero · Liquid Halftone</title>
+<!-- Jerarquía A (aprobada, F2 Presentation) · fondo cream · halftone violeta · header geo + wipe con indicador F3 -->
+<script>{const q=new URLSearchParams(location.search),r=document.documentElement,v=q.get('v');if(/^(liquid|fluid|reaction)$/.test(v))r.dataset.v=v;r.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)r.classList.add('mark-pending');if(q.has('tour'))r.dataset.tour='';if(q.has('bare'))r.dataset.bare=''}</script>
+<link rel="stylesheet" href="../../f2-exploration/shared/base.css">
+<link rel="stylesheet" href="../core/header.css">
+<link rel="stylesheet" href="../core/hero.css">
+</head>
+<body>
+{{HEADER}}
+<main class="page-grid">
+{{HERO}}
+  <section class="next" id="servicios" data-surface="violet" aria-labelledby="t-next">
+    <p class="label">02 · Servicios</p>
+    <h2 id="t-next">Cuatro disciplinas.<br> Un sistema.</h2>
+    <p>Sección siguiente: recorrido para ver la salida del isotipo y la pausa del campo fuera del viewport.</p>
+  </section>
+</main>
+<div class="tour-cursor" aria-hidden="true"></div>
+<script type="module">
+  const r = document.documentElement, q = new URLSearchParams(location.search);
+  if ('tour' in r.dataset) { const c = document.querySelector('.tour-cursor'); addEventListener('pointermove', (e) => { c.style.translate = `${e.clientX}px ${e.clientY}px`; }, { passive: true }); }
+  import('../../f2-exploration/shared/fonts.js');
+  const { initHeader } = await import('../dist/header.js');
+  initHeader({ indicator: q.get('ind') || 'route-mark' });
+  import(`../dist/${r.dataset.v}.js`);
+</script>
+</body>
+</html>

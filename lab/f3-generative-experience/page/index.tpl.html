@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es" data-v="liquid" data-p="index">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>F3.4 · VERK · página integrada</title>
+<!-- ?v=liquid|fluid|reaction · ?ind=route|mark|coords|route-mark · ?p=index|collection · ?debug -->
+<script>{const q=new URLSearchParams(location.search),r=document.documentElement,v=q.get('v'),p=q.get('p');if(/^(liquid|fluid|reaction)$/.test(v))r.dataset.v=v;if(p==='collection')r.dataset.p=p;r.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)r.classList.add('mark-pending');r.style.setProperty('--poster',`url(../posters/${r.dataset.v}.avif)`)}</script>
+<link rel="stylesheet" href="../../f2-exploration/shared/base.css">
+<link rel="stylesheet" href="../core/header.css">
+<link rel="stylesheet" href="../core/hero.css">
+<link rel="stylesheet" href="../portfolio/portfolio.css">
+<style>
+  /* Corte limpio (aprobado): borde horizontal, sin efectos de frontera; el mismo ritmo en todas las secciones */
+  .sec { padding-block: clamp(88px, 11vw, 168px); row-gap: clamp(20px, 2.6vw, 36px); align-content: start; }
+  .h2 { font: 700 clamp(44px, 7vw, 112px)/.92 var(--text); letter-spacing: -.045em; text-wrap: balance; }
+  .lead { max-width: 46ch; font-size: clamp(17px, .5vw + 15px, 20px); }
+  .svc-rows { display: grid; border-top: 1px solid currentColor; }
+  .svc { display: grid; gap: 8px; padding-block: 24px; border-bottom: 1px solid currentColor; }
+  .svc h3 { font: 700 clamp(24px, 2.4vw, 34px)/1.05 var(--text); letter-spacing: -.03em; }
+  @media (min-width: 1024px) { .svc { grid-template-columns: 1fr 4fr 6fr; align-items: baseline; } }
+  .steps { display: grid; gap: 28px; }
+  .step { display: grid; gap: 6px; border-top: 1px solid rgb(15 15 15 / .16); padding-top: 16px; }
+  .step b { font: 700 clamp(26px, 2.6vw, 40px)/1 var(--text); letter-spacing: -.03em; }
+  .cota { font: 12px/1.4 var(--mono); text-transform: uppercase; letter-spacing: .04em; color: var(--fg-2-light); }
+  @media (min-width: 1024px) { .steps { grid-template-columns: repeat(4, 1fr); } }
+  .contact { min-height: 70svh; }
+  footer.site { padding-block: clamp(88px, 11vw, 168px) 32px; row-gap: 20px; }
+  .sig { display: flex; align-items: baseline; gap: .3em; font: 700 clamp(28px, 3vw, 44px)/1 var(--text); letter-spacing: -.03em; }
+  .sig svg { width: .5em; color: var(--violet); }
+  .wm svg { width: 100%; height: auto; color: var(--cream); margin-top: clamp(40px, 8vw, 120px); }
+  [data-p="index"] [data-pf="collection"], [data-p="collection"] [data-pf="index"] { display: none; }
+  .lab-notes { font: 12px/1.6 var(--mono); background: #161616; color: var(--cream); padding: 16px clamp(16px, 4vw, 64px); }
+  .lab-notes a { color: var(--cream); } .lab-notes b { color: var(--lime); font-weight: 500; }
+</style>
+</head>
+<body>
+{{HEADER}}
+<main class="page-grid">
+{{HERO}}
+  <section class="sec" id="servicios" data-surface="violet" aria-labelledby="t-svc">
+    <p class="label">02 · Servicios</p>
+    <h2 class="h2" id="t-svc">Cuatro disciplinas.<br> Un sistema.</h2>
+    <div class="svc-rows">
+      <article class="svc"><span class="label">01</span><h3>Sitios Web</h3><p>Tu sitio web no es una vitrina. Es el primer paso de un sistema que convierte visitas en conversaciones reales.</p></article>
+      <article class="svc"><span class="label">02</span><h3>Automatizaciones</h3><p>Cada tarea que se repite puede automatizarse. Construimos los flujos que ejecutan seguimientos, confirmaciones y recordatorios sin intervención.</p></article>
+      <article class="svc"><span class="label">03</span><h3>Integraciones CRM</h3><p>Cuando tus herramientas no hablan entre sí, los clientes potenciales se pierden. Conectamos CRM, WhatsApp, formularios y calendario para que nada quede sin respuesta.</p></article>
+      <article class="svc"><span class="label">04</span><h3>Herramientas con IA</h3><p>Las herramientas de IA genéricas no conocen tu negocio. Construimos las tuyas: entrenadas en tu operación, útiles desde el primer día.</p></article>
+    </div>
+  </section>
+  <section class="sec" id="metodo" data-surface="cream-warm" aria-labelledby="t-met">
+    <p class="label muted">03 · Método</p>
+    <h2 class="h2" id="t-met">Cómo funciona.</h2>
+    <ol class="steps">
+      <li class="step"><span class="cota">01 → alcance</span><b>Entendemos</b><span>Antes de diseñar, preguntamos. ¿Dónde se pierden los clientes? ¿Qué tarea se repite más?</span></li>
+      <li class="step"><span class="cota">02 → prototipo</span><b>Diseñamos</b><span>Diseñamos el sistema completo antes de escribir código.</span></li>
+      <li class="step"><span class="cota">03 → sistema en producción</span><b>Construimos</b><span>No entregamos piezas sueltas, entregamos el sistema completo.</span></li>
+      <li class="step"><span class="cota">04 → QA: Lighthouse · axe · Playwright</span><b>Verificamos</b><span>El sistema funciona antes de que lo llamemos terminado.</span></li>
+    </ol>
+  </section>
+  <section id="sistemas" data-surface="ink" aria-labelledby="t-sys">
+{{PF_INDEX}}
+{{PF_COLLECTION}}
+  </section>
+  <section class="sec contact" id="contacto" data-surface="lime" aria-labelledby="t-con">
+    <p class="label">05 · Contacto</p>
+    <h2 class="h2" id="t-con">Ya viste cómo pensamos.<br> Ahora construyamos el tuyo.</h2>
+    <p class="lead">Analizamos tu presencia digital y te entregamos un plan concreto. Sin compromiso.</p>
+    <p><a class="btn btn-ink" href="#top">Solicitar auditoría</a></p>
+  </section>
+  <footer class="site" data-surface="ink">
+    <p class="sig">Seguimos construyendo<svg viewBox="0 0 567 739" fill="currentColor" aria-hidden="true">{{ISOTIPO}}</svg></p>
+    <p class="label muted">Conectamos. Automatizamos. Construimos.</p>
+    <a class="wm" href="#top" aria-label="verk — inicio"><svg viewBox="0 0 902 217" fill="currentColor" aria-hidden="true">{{WORDMARK}}</svg></a>
+  </footer>
+</main>
+<div class="lab-notes">
+  <p><b>F3.4 · laboratorio</b> · hero: <a href="?v=liquid">A Liquid</a> · <a href="?v=fluid">B Fluid</a> · <a href="?v=reaction">C Reaction</a> · indicador: <a href="?ind=route">A ruta</a> · <a href="?ind=mark">B isotipo</a> · <a href="?ind=coords">C coordenadas</a> · <a href="?ind=route-mark">A+B</a> · sistemas: <a href="?p=index">1 índice</a> · <a href="?p=collection">2 colección</a> · <a href="?debug">depuración</a> · <a href="../">← F3</a></p>
+  <p><b>Placeholders ⏳:</b> etiqueta del hero · «Ver sistemas» · copy de Contacto · estado y contenido de Los Fibos · logo de UX Analyzer · capturas de producto.</p>
+</div>
+{{PF_DATA}}
+<script type="module">
+  const q = new URLSearchParams(location.search), r = document.documentElement;
+  document.querySelectorAll('.lab-notes a[href^="?"]').forEach((a) => { const u = new URL(a.href, location.href); for (const [k, v] of q) if (!u.searchParams.has(k)) u.searchParams.set(k, v); a.href = u.search; });
+  document.querySelectorAll(`[data-pf]:not([data-pf="${r.dataset.p}"]) [id]`).forEach((n) => n.removeAttribute('id'));
+  import('../../f2-exploration/shared/fonts.js');
+  const { initHeader } = await import('../dist/header.js');
+  window.__header = initHeader({ indicator: q.get('ind') || 'route-mark', debug: q.has('debug') });
+  if (q.has('nofield')) { r.classList.remove('mark-pending'); document.querySelector('.hero').dataset.fieldOff = 'nofield'; }   // demo del header: sin WebGL
+  else import(`../dist/${r.dataset.v}.js`).then(() => document.querySelector('.field-burst')?.addEventListener('click', () => window.__f3?.burst()));
+  const { initPortfolio } = await import('../dist/portfolio.js'); initPortfolio(document);
+</script>
+</body>
+</html>

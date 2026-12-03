@@ -1,0 +1,107 @@
+{
+  "axe": {
+    "/": [],
+    "/hero/?v=liquid": [],
+    "/hero/?v=fluid": [],
+    "/hero/?v=reaction": [],
+    "/compare/": [],
+    "/header/": [],
+    "/portfolio/?p=index": [],
+    "/portfolio/?p=collection": [],
+    "/page/?v=liquid&ind=route": [],
+    "/page/?v=fluid&ind=mark&p=collection": [],
+    "/page/?v=reaction&ind=coords": [],
+    "/page/?ind=route-mark": []
+  },
+  "scrollX": {
+    "/ @390": 0,
+    "/ @1024": 0,
+    "/hero/?v=liquid @390": 0,
+    "/hero/?v=liquid @1024": 0,
+    "/hero/?v=fluid @390": 0,
+    "/hero/?v=fluid @1024": 0,
+    "/hero/?v=reaction @390": 0,
+    "/hero/?v=reaction @1024": 0,
+    "/compare/ @390": 0,
+    "/compare/ @1024": 0,
+    "/header/ @390": 0,
+    "/header/ @1024": 0,
+    "/portfolio/?p=index @390": 0,
+    "/portfolio/?p=index @1024": 0,
+    "/portfolio/?p=collection @390": 0,
+    "/portfolio/?p=collection @1024": 0,
+    "/page/?v=liquid&ind=route @390": 0,
+    "/page/?v=liquid&ind=route @1024": 0,
+    "/page/?v=fluid&ind=mark&p=collection @390": 0,
+    "/page/?v=fluid&ind=mark&p=collection @1024": 0,
+    "/page/?v=reaction&ind=coords @390": 0,
+    "/page/?v=reaction&ind=coords @1024": 0,
+    "/page/?ind=route-mark @390": 0,
+    "/page/?ind=route-mark @1024": 0
+  },
+  "lcp": {
+    "liquid": {
+      "entradas": [
+        {
+          "t": 628,
+          "el": "SPAN"
+        }
+      ],
+      "h1": {
+        "opacity": "1",
+        "visibility": "visible"
+      },
+      "marcaVisible": "1"
+    },
+    "liquid · sin JS": {
+      "entradas": "(sin JS no hay observador)",
+      "h1": {
+        "opacity": "1",
+        "visibility": "visible"
+      },
+      "marcaVisible": "1"
+    },
+    "fluid": {
+      "entradas": [
+        {
+          "t": 396,
+          "el": "SPAN"
+        }
+      ],
+      "h1": {
+        "opacity": "1",
+        "visibility": "visible"
+      },
+      "marcaVisible": "1"
+    },
+    "fluid · sin JS": {
+      "entradas": "(sin JS no hay observador)",
+      "h1": {
+        "opacity": "1",
+        "visibility": "visible"
+      },
+      "marcaVisible": "1"
+    },
+    "reaction": {
+      "entradas": [
+        {
+          "t": 304,
+          "el": "SPAN"
+        }
+      ],
+      "h1": {
+        "opacity": "1",
+        "visibility": "visible"
+      },
+      "marcaVisible": "1"
+    },
+    "reaction · sin JS": {
+      "entradas": "(sin JS no hay observador)",
+      "h1": {
+        "opacity": "1",
+        "visibility": "visible"
+      },
+      "marcaVisible": "1"
+    }
+  }
+}

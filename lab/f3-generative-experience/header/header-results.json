@@ -1,0 +1,342 @@
+{
+  "fecha": "2026-11-05T01:52:39.381Z",
+  "metodo": "Página integrada sin WebGL (?nofield). Muestreo en cada rAF: color pintado en el centro de la píldora y CTA (incl. clon del wipe) frente a la superficie real (elementsFromPoint), y link activo frente a la sección real. Racha = del primer frame erróneo al siguiente correcto. Frames con la píldora oculta (móvil, al bajar) excluidos.",
+  "resultados": {
+    "escritorio · route": {
+      "scroll lento": {
+        "frames": 1242,
+        "mal_color": 1,
+        "mal_indicador": 1,
+        "peor_racha_ms": 17,
+        "cambios": 8,
+        "reales": 8
+      },
+      "scroll rápido": {
+        "frames": 72,
+        "mal_color": 0,
+        "mal_indicador": 0,
+        "peor_racha_ms": 0,
+        "cambios": 8,
+        "reales": 8
+      },
+      "saltos": {
+        "frames": 251,
+        "mal_color": 0,
+        "mal_indicador": 0,
+        "peor_racha_ms": 0,
+        "cambios": 16,
+        "reales": 16
+      },
+      "cambios de dirección": {
+        "frames": 701,
+        "mal_color": 0,
+        "mal_indicador": 0,
+        "peor_racha_ms": 0,
+        "cambios": 16,
+        "reales": 16
+      },
+      "cruces bajo la píldora": {
+        "frames": 526,
+        "mal_color": 3,
+        "mal_indicador": 3,
+        "peor_racha_ms": 17,
+        "cambios": 5,
+        "reales": 5
+      }
+    },
+    "escritorio · mark": {
+      "scroll lento": {
+        "frames": 1242,
+        "mal_color": 1,
+        "mal_indicador": 1,
+        "peor_racha_ms": 17,
+        "cambios": 8,
+        "reales": 8
+      },
+      "scroll rápido": {
+        "frames": 72,
+        "mal_color": 0,
+        "mal_indicador": 0,
+        "peor_racha_ms": 0,
+        "cambios": 8,
+        "reales": 8
+      },
+      "saltos": {
+        "frames": 251,
+        "mal_color": 0,
+        "mal_indicador": 0,
+        "peor_racha_ms": 0,
+        "cambios": 16,
+        "reales": 16
+      },
+      "cambios de dirección": {
+        "frames": 701,
+        "mal_color": 0,
+        "mal_indicador": 0,
+        "peor_racha_ms": 0,
+        "cambios": 16,
+        "reales": 16
+      },
+      "cruces bajo la píldora": {
+        "frames": 526,
+        "mal_color": 3,
+        "mal_indicador": 3,
+        "peor_racha_ms": 17,
+        "cambios": 5,
+        "reales": 5
+      }
+    },
+    "escritorio · coords": {
+      "scroll lento": {
+        "frames": 1242,
+        "mal_color": 1,
+        "mal_indicador": 1,
+        "peor_racha_ms": 17,
+        "cambios": 8,
+        "reales": 8
+      },
+      "scroll rápido": {
+        "frames": 72,
+        "mal_color": 0,
+        "mal_indicador": 0,
+        "peor_racha_ms": 0,
+        "cambios": 8,
+        "reales": 8
+      },
+      "saltos": {
+        "frames": 251,
+        "mal_color": 0,
+        "mal_indicador": 0,
+        "peor_racha_ms": 0,
+        "cambios": 16,
+        "reales": 16
+      },
+      "cambios de dirección": {
+        "frames": 701,
+        "mal_color": 0,
+        "mal_indicador": 0,
+        "peor_racha_ms": 0,
+        "cambios": 16,
+        "reales": 16
+      },
+      "cruces bajo la píldora": {
+        "frames": 526,
+        "mal_color": 3,
+        "mal_indicador": 3,
+        "peor_racha_ms": 17,
+        "cambios": 5,
+        "reales": 5
+      }
+    },
+    "escritorio · route-mark": {
+      "scroll lento": {
+        "frames": 1242,
+        "mal_color": 1,
+        "mal_indicador": 1,
+        "peor_racha_ms": 17,
+        "cambios": 8,
+        "reales": 8
+      },
+      "scroll rápido": {
+        "frames": 72,
+        "mal_color": 0,
+        "mal_indicador": 0,
+        "peor_racha_ms": 0,
+        "cambios": 8,
+        "reales": 8
+      },
+      "saltos": {
+        "frames": 250,
+        "mal_color": 0,
+        "mal_indicador": 0,
+        "peor_racha_ms": 0,
+        "cambios": 16,
+        "reales": 16
+      },
+      "cambios de dirección": {
+        "frames": 701,
+        "mal_color": 0,
+        "mal_indicador": 0,
+        "peor_racha_ms": 0,
+        "cambios": 16,
+        "reales": 16
+      },
+      "cruces bajo la píldora": {
+        "frames": 526,
+        "mal_color": 3,
+        "mal_indicador": 3,
+        "peor_racha_ms": 17,
+        "cambios": 5,
+        "reales": 5
+      }
+    },
+    "móvil · CPU ×4 · route": {
+      "scroll lento": {
+        "frames": 531,
+        "mal_color": 0,
+        "mal_indicador": 0,
+        "peor_racha_ms": 0,
+        "cambios": 5,
+        "reales": 5
+      },
+      "scroll rápido": {
+        "frames": 29,
+        "mal_color": 0,
+        "mal_indicador": 0,
+        "peor_racha_ms": 0,
+        "cambios": 4,
+        "reales": 4
+      },
+      "saltos": {
+        "frames": 132,
+        "mal_color": 0,
+        "mal_indicador": 0,
+        "peor_racha_ms": 0,
+        "cambios": 11,
+        "reales": 11
+      },
+      "cambios de dirección": {
+        "frames": 290,
+        "mal_color": 0,
+        "mal_indicador": 0,
+        "peor_racha_ms": 0,
+        "cambios": 16,
+        "reales": 16
+      },
+      "cruces bajo la píldora": {
+        "frames": 420,
+        "mal_color": 3,
+        "mal_indicador": 3,
+        "peor_racha_ms": 33,
+        "cambios": 5,
+        "reales": 5
+      }
+    },
+    "móvil · CPU ×4 · mark": {
+      "scroll lento": {
+        "frames": 531,
+        "mal_color": 0,
+        "mal_indicador": 0,
+        "peor_racha_ms": 0,
+        "cambios": 5,
+        "reales": 5
+      },
+      "scroll rápido": {
+        "frames": 29,
+        "mal_color": 0,
+        "mal_indicador": 0,
+        "peor_racha_ms": 0,
+        "cambios": 4,
+        "reales": 4
+      },
+      "saltos": {
+        "frames": 133,
+        "mal_color": 0,
+        "mal_indicador": 0,
+        "peor_racha_ms": 0,
+        "cambios": 11,
+        "reales": 11
+      },
+      "cambios de dirección": {
+        "frames": 294,
+        "mal_color": 0,
+        "mal_indicador": 0,
+        "peor_racha_ms": 0,
+        "cambios": 16,
+        "reales": 16
+      },
+      "cruces bajo la píldora": {
+        "frames": 420,
+        "mal_color": 3,
+        "mal_indicador": 3,
+        "peor_racha_ms": 17,
+        "cambios": 5,
+        "reales": 5
+      }
+    },
+    "móvil · CPU ×4 · coords": {
+      "scroll lento": {
+        "frames": 532,
+        "mal_color": 0,
+        "mal_indicador": 0,
+        "peor_racha_ms": 0,
+        "cambios": 5,
+        "reales": 5
+      },
+      "scroll rápido": {
+        "frames": 28,
+        "mal_color": 0,
+        "mal_indicador": 0,
+        "peor_racha_ms": 0,
+        "cambios": 4,
+        "reales": 4
+      },
+      "saltos": {
+        "frames": 125,
+        "mal_color": 0,
+        "mal_indicador": 0,
+        "peor_racha_ms": 0,
+        "cambios": 11,
+        "reales": 11
+      },
+      "cambios de dirección": {
+        "frames": 296,
+        "mal_color": 0,
+        "mal_indicador": 0,
+        "peor_racha_ms": 0,
+        "cambios": 16,
+        "reales": 16
+      },
+      "cruces bajo la píldora": {
+        "frames": 421,
+        "mal_color": 3,
+        "mal_indicador": 3,
+        "peor_racha_ms": 17,
+        "cambios": 5,
+        "reales": 5
+      }
+    },
+    "móvil · CPU ×4 · route-mark": {
+      "scroll lento": {
+        "frames": 531,
+        "mal_color": 0,
+        "mal_indicador": 0,
+        "peor_racha_ms": 0,
+        "cambios": 5,
+        "reales": 5
+      },
+      "scroll rápido": {
+        "frames": 29,
+        "mal_color": 0,
+        "mal_indicador": 0,
+        "peor_racha_ms": 0,
+        "cambios": 4,
+        "reales": 4
+      },
+      "saltos": {
+        "frames": 133,
+        "mal_color": 0,
+        "mal_indicador": 0,
+        "peor_racha_ms": 0,
+        "cambios": 11,
+        "reales": 11
+      },
+      "cambios de dirección": {
+        "frames": 290,
+        "mal_color": 1,
+        "mal_indicador": 1,
+        "peor_racha_ms": 17,
+        "cambios": 16,
+        "reales": 16
+      },
+      "cruces bajo la píldora": {
+        "frames": 420,
+        "mal_color": 3,
+        "mal_indicador": 3,
+        "peor_racha_ms": 100,
+        "cambios": 5,
+        "reales": 5
+      }
+    }
+  }
+}

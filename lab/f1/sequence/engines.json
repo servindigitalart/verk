@@ -1,0 +1,15 @@
+{
+  "webkit": {
+    "error": "browserType.launch: Executable doesn't exist at /Users/servinemilio/Library/Caches/ms-playwright/webkit-2370/pw_run.sh"
+  },
+  "firefox": {
+    "error": "browserType.launch: Executable doesn't exist at /Users/servinemilio/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox"
+  },
+  "chromium": {
+    "version": "150.0.7871.125",
+    "animationTimeline": true,
+    "serviciosVisible": "polygon(100% 100%, 100% calc(100% - 1376.66px), calc(100% - 1376.66px) 100%)",
+    "requestIdleCallback": true,
+    "webgl2": true
+  }
+}

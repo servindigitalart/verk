@@ -1,0 +1,99 @@
+{
+  "SIS-01": {
+    "src": "/public/project-logos/sonoro/favicon.svg",
+    "w": 640,
+    "h": 640,
+    "kind": "icon",
+    "plate": "#111110",
+    "source": "public/project-logos/sonoro/favicon.svg",
+    "originalKB": 0.4,
+    "servedKB": 0.4
+  },
+  "SIS-02": {
+    "src": "/public/project-logos/doclink/doclink-logo-dark.png",
+    "w": 640,
+    "h": 213,
+    "kind": "wordmark",
+    "plate": "#F0EEE9",
+    "source": "public/project-logos/doclink/doclink-logo-dark.png",
+    "originalKB": 20,
+    "servedKB": 20
+  },
+  "SIS-03": {
+    "src": "../portfolio/assets/sis-03.webp",
+    "w": 640,
+    "h": 640,
+    "kind": "cover",
+    "plate": "#000000",
+    "source": "public/project-logos/prisma/logo.png",
+    "originalKB": 31.1,
+    "servedKB": 6.6
+  },
+  "SIS-05": {
+    "src": "/public/project-logos/cleansolaraus/favicon.svg",
+    "w": 640,
+    "h": 640,
+    "kind": "icon",
+    "plate": "#1a6b3a",
+    "source": "public/project-logos/cleansolaraus/favicon.svg",
+    "originalKB": 1.4,
+    "servedKB": 1.4,
+    "preview": {
+      "src": "../portfolio/assets/sis-05-preview.webp",
+      "w": 1200,
+      "h": 630,
+      "label": "Tarjeta Open Graph del sitio (recurso del proyecto)",
+      "kb": 26.4
+    }
+  },
+  "SIS-06": {
+    "src": "../portfolio/assets/sis-06.webp",
+    "w": 640,
+    "h": 640,
+    "kind": "cover",
+    "plate": "#00060b",
+    "source": "public/project-logos/riot/riot-logo.png",
+    "originalKB": 405.9,
+    "servedKB": 11.8
+  },
+  "SIS-07": {
+    "src": "../portfolio/assets/sis-07.webp",
+    "w": 640,
+    "h": 388,
+    "kind": "cover",
+    "plate": "#f8e867",
+    "source": "public/project-logos/bufon/BUFON-LOGO.png",
+    "originalKB": 985.5,
+    "servedKB": 10.3
+  },
+  "SIS-08": {
+    "src": "../portfolio/assets/sis-08.webp",
+    "w": 622,
+    "h": 640,
+    "kind": "icon",
+    "plate": "#F0EEE9",
+    "source": "public/project-logos/fibos/isonegro.png",
+    "originalKB": 11.9,
+    "servedKB": 11.7
+  },
+  "SIS-09": {
+    "src": "../portfolio/assets/sis-09.webp",
+    "w": 640,
+    "h": 310,
+    "kind": "cover",
+    "plate": "#fff2e1",
+    "source": "public/project-logos/bloom undies/bloom undies logo simplificado con coral.png",
+    "originalKB": 52.1,
+    "servedKB": 12.4
+  },
+  "SIS-10": {
+    "src": "../portfolio/assets/sis-10.webp",
+    "w": 640,
+    "h": 312,
+    "kind": "wordmark",
+    "plate": "#F0EEE9",
+    "source": "public/project-logos/waterlu/waterlu-logo-naranja-transparente.png",
+    "originalKB": 38.7,
+    "servedKB": 22.7
+  }
+}

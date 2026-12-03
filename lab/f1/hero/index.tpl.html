@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="es" data-v="a">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>F1.1 · Hero e Instrument Sans</title>
+<!-- Variante de jerarquía antes del primer pintado. Sin JS se ve la A; el H1 se ve siempre. -->
+<script>{const v=new URLSearchParams(location.search).get('v');if(/^[a-d]$/.test(v))document.documentElement.dataset.v=v;if(new URLSearchParams(location.search).get('m')==='fit')document.documentElement.dataset.m='fit';document.documentElement.classList.add('js')}</script>
+<link rel="preload" href="/node_modules/@fontsource-variable/instrument-sans/files/instrument-sans-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="../shared/sculpture.css">
+<style>
+  /* ── Jerarquías dentro de Instrument Sans (F1.1). k = ancho de «Construimos sistemas.» / tamaño, medido en el navegador ── */
+  :root, [data-v="a"] { --h1-w: 700; --h1-s: 75%; --h1-k: 7.40; --h1-kw: 4.21; --h1-tr: -0.035em; --sub-w: 400; --nav-w: 500; --cta-w: 500; --lab-w: 400; }
+  [data-v="b"] { --h1-w: 600; --h1-s: 80%;  --h1-k: 7.74; --h1-kw: 4.42; --sub-w: 400; --nav-w: 500; --cta-w: 600; }
+  [data-v="c"] { --h1-w: 700; --h1-s: 100%; --h1-k: 10.18; --h1-kw: 5.82; --sub-w: 400; --nav-w: 600; --cta-w: 600; }
+  [data-v="d"] { --h1-w: 500; --h1-s: 85%;  --h1-k: 8.09; --h1-kw: 4.63; --sub-w: 400; --nav-w: 500; --cta-w: 500; --lab-w: 500; }
+
+  /* ── Nav: píldora flotante, variante cream (doc 22 §13.1) ── */
+  .nav {
+    position: fixed; z-index: 10; top: max(12px, env(safe-area-inset-top)); left: 50%; translate: -50% 0;
+    display: flex; align-items: center; gap: clamp(12px, 2vw, 28px); padding: 6px 6px 6px 20px;
+    background: var(--ink); color: var(--cream); border-radius: 999px; white-space: nowrap;
+  }
+  .nav-mark { display: flex; align-items: center; min-height: 44px; }
+  .nav-mark svg { width: 64px; height: auto; }
+  .nav-links { display: flex; gap: clamp(12px, 1.6vw, 24px); }
+  .nav-links a { font: var(--nav-w) 14px/1 var(--sans); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+  .nav .btn { min-height: 40px; padding: 0 18px; font-size: 14px; font-weight: var(--cta-w); }
+  .nav-toggle { display: none; }
+  @media (max-width: 767px) {
+    .nav { left: 16px; right: 16px; translate: none; justify-content: space-between; }
+    .nav-links, .nav .btn { display: none; }
+    .nav-toggle { display: inline-flex; min-height: 44px; min-width: 44px; align-items: center; justify-content: center; font: 500 13px var(--mono); color: inherit; background: none; border: 0; }
+  }
+
+  /* ── Hero (doc 22 §10.1) ── */
+  .hero { min-height: 100svh; padding-top: clamp(96px, 12vh, 140px); padding-bottom: clamp(32px, 6vh, 72px); row-gap: clamp(20px, 3vh, 36px); align-content: start; }
+  .hero-meta { display: flex; align-items: center; gap: 12px; color: var(--fg-2-light); font-weight: var(--lab-w); }
+  .hero-meta svg { width: 18px; height: auto; color: var(--violet); flex: none; }
+  .hero-copy { container-type: inline-size; position: relative; z-index: 1; }
+  .h1 {
+    font-weight: var(--h1-w); font-stretch: var(--h1-s); letter-spacing: var(--h1-tr, -0.035em);
+    font-size: calc(100cqi / (var(--h1-kw) * 1.04)); line-height: .92; text-wrap: balance;
+  }
+  .h1 br { display: none; }
+  .sub { font-weight: var(--sub-w); font-size: clamp(17px, .5vw + 15px, 21px); line-height: 1.5; max-width: 34ch; text-wrap: pretty; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 12px; align-content: start; position: relative; z-index: 1; }
+  .sub { position: relative; z-index: 1; }
+  .ctas .btn { font-weight: var(--cta-w); }
+  .sculpt { position: relative; z-index: 0; }
+  .sculpt [data-sculpture] { width: 100%; }
+
+  /* ?m=fit · variante móvil que cumple doc 22 §17 (CTA sin scroll a 390×844) reduciendo la escultura; §10.1 pide 1:1 a 4 col */
+  @media (max-width: 767px) {
+    [data-m="fit"] .hero { row-gap: 16px; padding-top: 88px; }
+    [data-m="fit"] .sculpt { width: 58%; justify-self: end; margin-block: -8px -28px; }
+    [data-m="fit"] .cota-fig { display: none; }
+  }
+  @media (min-width: 768px) {
+    .h1 { font-size: calc(100cqi / (var(--h1-k) * 1.03)); }
+    .h1 br { display: inline; }
+  }
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .hero-meta, .hero-copy { grid-column: content-start / span 8; }
+    .sculpt { grid-column: 4 / span 6; grid-row: auto; margin-top: -4vw; }
+    .sub { grid-column: content-start / span 5; }
+    .ctas { grid-column: 7 / span 3; }
+  }
+  @media (min-width: 1024px) {
+    .hero { grid-template-rows: auto auto auto 1fr; }
+    .hero-meta { grid-column: content-start / span 8; grid-row: 1; }
+    .hero-copy { grid-column: content-start / span 9; grid-row: 2; align-self: end; }
+    .sculpt { grid-column: 8 / content-end; grid-row: 1 / 4; align-self: center; margin-top: -2vh; }
+    .sub { grid-column: content-start / span 5; grid-row: 3; }
+    .ctas { grid-column: 7 / span 3; grid-row: 3; }
+    /* cols 9–12 de la fila 3 quedan vacías (silencio, doc 22 §2.4) */
+  }
+  .variants { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+</style>
+</head>
+<body>
+<header class="nav" aria-label="Principal">
+  <a class="nav-mark" href="#" aria-label="verk — inicio"><svg viewBox="0 0 902 217" fill="currentColor" aria-hidden="true">{{WORDMARK}}</svg></a>
+  <nav class="nav-links" aria-label="Secciones"><a href="#">Servicios</a><a href="#">Método</a><a href="#">Sistemas</a><a href="#">Contacto</a></nav>
+  <a class="btn btn-lime" href="#">Auditoría</a>
+  <button class="nav-toggle" type="button" aria-expanded="false">Menú</button>
+</header>
+
+<main class="page-grid" data-scroll-host data-pointer-host>
+  <section class="hero" data-surface="cream" aria-labelledby="h1">
+    <p class="hero-meta label">
+      <svg viewBox="0 0 567 739" fill="currentColor" aria-hidden="true">{{ISOTIPO}}</svg>
+      <span>Estudio de infraestructura digital · León, Gto.</span>
+    </p>
+    <div class="hero-copy">
+      <h1 class="h1" id="h1">Construimos sistemas.<br> No sitios.</h1>
+    </div>
+    <div class="sculpt">
+      <div data-sculpture>
+        <img class="poster" src="../sculpture/poster-three.avif" alt="" width="760" height="760" fetchpriority="low">
+        <p class="cota cota-fig">fig. 01 — sistema · vista axonométrica</p>
+        <ol class="cota cota-layers" aria-label="Capas del despiece"><li>02 · presentación</li><li>01 · lógica</li><li>03 · datos</li></ol>
+      </div>
+    </div>
+    <p class="sub">De la primera visita al cliente que paga — sin seguimiento manual, sin leads perdidos, sin plantillas.</p>
+    <div class="ctas" data-cta="a">
+      <a class="btn btn-lime" href="#">Ver cómo funciona</a>
+      <a class="btn btn-ghost" href="#">Ver sistemas</a>
+    </div>
+  </section>
+</main>
+
+<footer class="lab-notes">
+  <p><b>F1.1 · lab</b> · jerarquía: <span class="variants"><a href="?v=a">A · 700/75</a><a href="?v=b">B · 600/80</a><a href="?v=c">C · 700/100</a><a href="?v=d">D · 500/85</a></span></p>
+  <p>Escultura: <a href="?r=three&force=1">viva A</a> · <a href="?r=webgl2&force=1">viva B</a> · por defecto, póster (sin WebGL). CTA: <a href="?cta=b">orden alternativo</a>. Móvil: <a href="?m=fit">escultura reducida (CTA sin scroll)</a>.</p>
+  <p><b>Placeholders ⏳:</b> la etiqueta «Estudio de infraestructura digital · León, Gto.» (doc 22 §10.1) · «Ver sistemas» (doc 21 §15: «Ver proyectos» o «Ver sistemas») · «Auditoría» del nav (texto de producción).</p>
+</footer>
+
+<script type="module">
+  const q = new URLSearchParams(location.search);
+  if (q.get('cta') === 'b') { // lectura alternativa de doc 22 §10.1: el lime va en el segundo CTA
+    const [a, b] = document.querySelectorAll('.ctas .btn'); a.className = 'btn btn-ghost'; b.className = 'btn btn-lime'; a.before(b);
+  }
+  if (q.get('r') === 'three' || q.get('r') === 'webgl2') {
+    if (q.get('r') === 'webgl2') document.querySelector('.poster').src = '../sculpture/poster-webgl2.avif';
+    import('../shared/sculpture-loader.js');
+  }
+</script>
+</body>
+</html>

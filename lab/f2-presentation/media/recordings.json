@@ -1,0 +1,27 @@
+{
+  "metodo": "CDP Page.startScreencast (JPEG q88) + ffmpeg del sistema (H.264 CRF 20, duración real por frame)",
+  "isolineas-1440": {
+    "frames": 873,
+    "segundos": 15.5,
+    "fps_capturados": 56.2,
+    "MB": 10.9
+  },
+  "isolineas-390": {
+    "frames": 879,
+    "segundos": 15.5,
+    "fps_capturados": 56.6,
+    "MB": 3.5
+  },
+  "trama-1440": {
+    "frames": 776,
+    "segundos": 15.5,
+    "fps_capturados": 50.1,
+    "MB": 8.3
+  },
+  "trama-390": {
+    "frames": 898,
+    "segundos": 15.5,
+    "fps_capturados": 57.8,
+    "MB": 4.3
+  }
+}

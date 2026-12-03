@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es" data-d="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>F2 · Hero A · finalista</title>
+<!-- Decisiones aprobadas: jerarquía A (NHG Text 75 Bold) · header geo + wipe · corte limpio. Finalistas: d=1 Isolíneas · d=3 Trama -->
+<script>{const q=new URLSearchParams(location.search),r=document.documentElement;r.dataset.d=q.get('d')==='3'?'3':'1';r.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&q.get('d')!=='0')r.classList.add('mark-pending');if(q.has('tour'))r.dataset.tour=''}</script>
+<link rel="stylesheet" href="../../f2-exploration/shared/base.css">
+<link rel="stylesheet" href="../../f2-exploration/shared/header.css">
+<style>
+  /* Jerarquía A (aprobada): NHG Text 75 Bold, −0.045em. k medido en lab/f2-exploration/hero/type-k.json */
+  :root { --k: 10.12; --km: 5.732; }
+  .hero { position: relative; min-height: 100svh; overflow: hidden; isolation: isolate;
+    grid-template-rows: auto auto 1fr auto auto; row-gap: clamp(16px, 2.6vh, 32px);
+    padding-top: clamp(100px, 14vh, 148px); padding-bottom: clamp(28px, 6vh, 64px); }
+  .hero > .field-canvas { grid-area: auto; position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
+  .hero > :not(.field-canvas) { position: relative; z-index: 2; }
+  .hero-meta { grid-row: 1; }
+  .hero-copy { grid-row: 2; container-type: inline-size; }
+  .h1 { font: 700 calc(100cqi / (var(--km) * 1.04))/.9 var(--text); letter-spacing: -.045em; text-wrap: balance; }
+  .h1 > span { display: block; }
+  /* Capa 1 · marca oficial. Las barras solo se trasladan por su eje (lo hace field.js); overflow visible para que salgan enteras */
+  .mark { grid-row: 3; z-index: 1 !important; justify-self: end; align-self: center; height: min(30svh, 260px); width: auto; aspect-ratio: 567 / 739; overflow: visible; color: var(--violet); }
+  .mark-pending .mark path { opacity: 0; animation: mark-fallback 1ms 2.5s forwards; } /* si el JS no llega, la marca aparece igual */
+  @keyframes mark-fallback { to { opacity: 1; } }
+  .sub { grid-row: 4; max-width: 34ch; font-size: clamp(17px, .5vw + 15px, 21px); line-height: 1.45; text-wrap: pretty; }
+  .ctas { grid-row: 5; display: flex; flex-wrap: wrap; gap: 12px; }
+  .field-pause { grid-row: 3; align-self: end; justify-self: start; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid currentColor; background: transparent; color: inherit; cursor: pointer; }
+  .hero:not([data-field-on]) .field-pause { display: none; }
+  @media (min-width: 768px) {
+    .h1 { font-size: calc(100cqi / (var(--k) * 1.02)); }
+    .mark { grid-column: 6 / content-end; grid-row: 2 / 4; height: min(46svh, 440px); align-self: end; }
+    .sub { grid-column: content-start / span 6; grid-row: 4; }
+    .ctas { grid-column: content-start / span 6; grid-row: 5; }
+    .field-pause { grid-column: -3 / -2; grid-row: 5; justify-self: end; }
+  }
+  @media (min-width: 1024px) {
+    .hero { grid-template-rows: auto auto 1fr auto; }
+    .hero-meta { grid-column: content-start / span 6; }
+    .mark { grid-column: 8 / content-end; height: min(50svh, 460px); }
+    .sub { grid-column: content-start / span 5; }
+    .ctas { grid-column: 7 / span 4; grid-row: 4; align-self: end; flex-wrap: nowrap; }
+    .field-pause { grid-row: 4; }
+  }
+  [data-d="3"] .hero { background: var(--violet); } [data-d="3"] .mark { color: var(--ink); } [data-d="3"] .hero .muted { color: var(--ink); }
+
+  .next { min-height: 130svh; padding-block: clamp(88px, 11vw, 168px); align-content: start; row-gap: 16px; }
+  .next h2 { font: 700 clamp(44px, 7vw, 112px)/.92 var(--text); letter-spacing: -.045em; }
+
+  /* ?tour: cursor visible para grabaciones y para la comparación con recorrido sintético */
+  .tour-cursor { position: fixed; z-index: 90; left: 0; top: 0; width: 22px; height: 22px; margin: -11px 0 0 -11px; border: 2px solid #ff2d55; border-radius: 50%; pointer-events: none; display: none; }
+  [data-tour] .tour-cursor { display: block; }
+</style>
+</head>
+<body>
+{{HEADER}}
+<main class="page-grid">
+  <section class="hero" id="top" data-surface="cream" data-calm=".hero-meta, .hero-copy, .sub, .ctas" aria-labelledby="h1">
+    <p class="hero-meta label muted">Estudio de infraestructura digital · León, Gto. ⏳</p>
+    <div class="hero-copy">
+      <h1 class="h1" id="h1"><span>Construimos sistemas.</span> <span>No sitios.</span></h1>
+    </div>
+    <svg class="mark" viewBox="0 0 567 739" fill="currentColor" aria-hidden="true">{{ISOTIPO}}</svg>
+    <p class="sub">De la primera visita al cliente que paga — sin seguimiento manual, sin leads perdidos, sin plantillas.</p>
+    <div class="ctas">
+      <a class="btn btn-lime" href="#servicios">Ver cómo funciona</a>
+      <a class="btn btn-ghost" href="#servicios">Ver sistemas</a>
+    </div>
+    <button class="field-pause label" type="button" aria-pressed="false">Pausar</button>
+  </section>
+  <section class="next" id="servicios" data-surface="violet" aria-labelledby="t-next">
+    <p class="label">02 · Servicios</p>
+    <h2 id="t-next">Cuatro disciplinas.<br> Un sistema.</h2>
+    <p>Sección siguiente: da recorrido para ver la salida del isotipo y la respuesta del campo al scroll.</p>
+  </section>
+</main>
+<div class="tour-cursor" aria-hidden="true"></div>
+<script type="module">
+  const r = document.documentElement, hero = document.querySelector('.hero');
+  if (r.dataset.d === '3') { hero.dataset.surface = 'violet'; document.querySelector('.next').dataset.surface = 'cream'; }
+  if ('tour' in r.dataset) { const c = document.querySelector('.tour-cursor'); addEventListener('pointermove', (e) => { c.style.translate = `${e.clientX}px ${e.clientY}px`; }, { passive: true }); }
+  import('../../f2-exploration/shared/fonts.js');
+  const { initHeader } = await import('../../f2-exploration/shared/header.js');
+  initHeader({ mode: 'geo', fx: 'wipe' });
+  hero.dataset.field = r.dataset.d; import('./dist/field.js');
+</script>
+</body>
+</html>

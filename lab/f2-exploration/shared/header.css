@@ -1,0 +1,51 @@
+/* F2 · header: píldora flotante aprobada (doc 21 §16, doc 22 §13.1). Misma estructura; solo cambia
+   la detección de superficie y la forma de cambiar de variante.
+   Variantes (doc 22 §13.1):  cream / cream-warm / violet → píldora ink, texto cream, CTA lime
+                              ink → píldora cream, texto ink, CTA lime · lime → píldora ink, CTA cream */
+.nav {
+  position: fixed; z-index: 50; top: max(12px, env(safe-area-inset-top)); left: 50%; translate: -50% 0;
+  transition: transform 200ms var(--ease-ui);
+}
+.pill {
+  --pill-bg: var(--ink); --pill-fg: var(--cream); --cta-bg: var(--lime); --cta-fg: var(--ink);
+  position: relative; display: flex; align-items: center; gap: clamp(12px, 2vw, 28px);
+  padding: 6px 6px 6px 20px; border-radius: 999px; white-space: nowrap;
+  background: var(--pill-bg); color: var(--pill-fg);
+  transition: background-color var(--nav-dur, 140ms) var(--ease-ui), color var(--nav-dur, 140ms) var(--ease-ui);
+}
+.pill[data-v="ink"] { --pill-bg: var(--cream); --pill-fg: var(--ink); }
+.pill[data-v="lime"] { --cta-bg: var(--cream); }
+.nav-mark { display: flex; align-items: center; min-height: 44px; }
+.nav-mark svg { width: 62px; height: auto; }
+.nav-links { display: flex; gap: clamp(12px, 1.6vw, 24px); }
+.nav-links a { position: relative; font: 500 14px/1 var(--text); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+/* Estado activo real (doc 22 §13.1): barra de 2 px a 45° bajo el label */
+.nav-links a::after { content: ''; position: absolute; left: 50%; bottom: 9px; width: 10px; height: 2px; background: currentColor; transform: translateX(-50%) skewX(-45deg) scaleX(0); transition: transform 160ms var(--ease-ui); }
+.nav-links a[aria-current="true"]::after { transform: translateX(-50%) skewX(-45deg) scaleX(1); }
+.pill .nav-cta { min-height: 40px; padding: 0 18px; font-size: 14px; background: var(--cta-bg); color: var(--cta-fg);
+  transition: transform 120ms ease-out, background-color var(--nav-dur, 140ms) var(--ease-ui), color var(--nav-dur, 140ms) var(--ease-ui); }
+.pill :focus-visible { outline-color: currentColor; }
+.nav-toggle { display: none; min-height: 44px; min-width: 44px; padding: 0 14px; align-items: center; justify-content: center; font: 500 13px var(--mono); color: inherit; background: none; border: 0; border-radius: 999px; cursor: pointer; }
+
+/* Modo wipe: copia decorativa de la píldora, recortada exactamente por el borde de la sección que entra */
+.pill-clone { position: absolute; inset: 0; pointer-events: none; visibility: hidden; transition: none; }
+.pill-clone.on { visibility: visible; clip-path: inset(var(--cut, 0px) 0 0 0 round 0); }
+
+@media (max-width: 767px) {
+  .nav { left: 16px; right: 16px; translate: none; }
+  .pill { justify-content: space-between; padding-left: 18px; }
+  .nav-links, .pill .nav-cta { display: none; }
+  .nav-toggle { display: inline-flex; }
+  .nav.is-hidden { transform: translateY(calc(-100% - 24px)); }
+}
+
+/* Overlay móvil: estructura aprobada (toggle + overlay). Sin backdrop-filter (doc 21 §16). */
+.menu { position: fixed; z-index: 40; inset: 0; display: grid; align-content: center; gap: 8px; padding: 96px 24px 40px; background: var(--ink); color: var(--cream); }
+.menu[hidden] { display: none; }
+.menu a:not(.btn) { font: 700 clamp(40px, 12vw, 64px)/1.05 var(--text); letter-spacing: -.03em; text-decoration: none; min-height: 44px; }
+.menu .btn { margin-top: 24px; justify-self: start; }
+.menu :focus-visible { outline-color: var(--lime); }
+
+/* Depuración (?debug=1): línea de sondeo y lectura en vivo */
+.nav-debug-line { position: fixed; z-index: 49; left: 0; right: 0; height: 0; border-top: 1px dashed #ff2d55; pointer-events: none; }
+.nav-debug { position: fixed; z-index: 60; right: 12px; bottom: 12px; padding: 8px 10px; font: 11px/1.5 var(--mono); background: #ff2d55; color: #fff; border-radius: 6px; pointer-events: none; white-space: pre; }

@@ -36,3 +36,21 @@ qa-artifacts/
 test-results/
 playwright-report/
 docs/screenshots/
+
+# Python virtual environments
+.venv/
+
+# Local temporary files
+tmp/
+
+# Python caches and virtual environments
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+
+# Generated social experiments
+lab/social-lean/out/
+
+# Generated social experiments
+lab/social-lean/out/

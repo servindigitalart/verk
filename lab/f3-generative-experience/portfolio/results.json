@@ -1,0 +1,193 @@
+{
+  "fecha": "2026-11-05T02:06:30.900Z",
+  "resultados": {
+    "escritorio · index": {
+      "iframesAlCargar": 0,
+      "red": {
+        "peticiones": 9,
+        "imagenes": 1,
+        "imagenesKB": 0.4,
+        "jsKB": 13.2,
+        "cssKB": 22.9
+      },
+      "lcp": {
+        "t": 180,
+        "el": "H1."
+      },
+      "cls": 0,
+      "teclado": {
+        "foco": true,
+        "abrirPanel_ms": 77,
+        "abierto": true,
+        "focoDentro": true,
+        "panelesVisibles": 1,
+        "seleccionada": "Arquitectura",
+        "focoEnPestaña": "sp-t1"
+      },
+      "sonoroEnVivo": {
+        "carga_ms": 662,
+        "iframes": 0,
+        "cerrado": true,
+        "focoDevuelto": true
+      },
+      "casos": {
+        "SIS-03": {
+          "mensaje": "Este sitio no permite embeberse (X-Frame-Options: DENY, comprobado el 2026-11-04). Ábrelo en una pestaña nueva.Abrir sitio ↗",
+          "iframes": 0,
+          "enlaceActivo": true
+        },
+        "SIS-08": {
+          "mensaje": "Contenido pendiente de aprobación: no se embebe ni se captura.",
+          "iframes": 0,
+          "enlaceActivo": false
+        },
+        "SIS-02": {
+          "mensaje": "URL pública pendiente ⏳ (la actual es un preview que expone un usuario)",
+          "iframes": 0,
+          "enlaceActivo": false
+        }
+      }
+    },
+    "escritorio · collection": {
+      "iframesAlCargar": 0,
+      "red": {
+        "peticiones": 17,
+        "imagenes": 10,
+        "imagenesKB": 123.8,
+        "jsKB": 13.2,
+        "cssKB": 22.9
+      },
+      "lcp": {
+        "t": 188,
+        "el": "H1."
+      },
+      "cls": 0,
+      "teclado": {
+        "foco": true,
+        "abrirPanel_ms": 73,
+        "abierto": true,
+        "focoDentro": true,
+        "panelesVisibles": 1,
+        "seleccionada": "Arquitectura",
+        "focoEnPestaña": "sp-t1"
+      },
+      "sonoroEnVivo": {
+        "carga_ms": 683,
+        "iframes": 0,
+        "cerrado": true,
+        "focoDevuelto": true
+      },
+      "casos": {
+        "SIS-03": {
+          "mensaje": "Este sitio no permite embeberse (X-Frame-Options: DENY, comprobado el 2026-11-04). Ábrelo en una pestaña nueva.Abrir sitio ↗",
+          "iframes": 0,
+          "enlaceActivo": true
+        },
+        "SIS-08": {
+          "mensaje": "Contenido pendiente de aprobación: no se embebe ni se captura.",
+          "iframes": 0,
+          "enlaceActivo": false
+        },
+        "SIS-02": {
+          "mensaje": "URL pública pendiente ⏳ (la actual es un preview que expone un usuario)",
+          "iframes": 0,
+          "enlaceActivo": false
+        }
+      }
+    },
+    "móvil · CPU ×4 · index": {
+      "iframesAlCargar": 0,
+      "red": {
+        "peticiones": 8,
+        "imagenes": 0,
+        "imagenesKB": 0,
+        "jsKB": 13.2,
+        "cssKB": 22.9
+      },
+      "lcp": {
+        "t": 340,
+        "el": "H1."
+      },
+      "cls": 0,
+      "teclado": {
+        "foco": true,
+        "abrirPanel_ms": 301,
+        "abierto": true,
+        "focoDentro": true,
+        "panelesVisibles": 1,
+        "seleccionada": "Arquitectura",
+        "focoEnPestaña": "sp-t1"
+      },
+      "sonoroEnVivo": {
+        "carga_ms": 677,
+        "iframes": 0,
+        "cerrado": true,
+        "focoDevuelto": true
+      },
+      "casos": {
+        "SIS-03": {
+          "mensaje": "Este sitio no permite embeberse (X-Frame-Options: DENY, comprobado el 2026-11-04). Ábrelo en una pestaña nueva.Abrir sitio ↗",
+          "iframes": 0,
+          "enlaceActivo": true
+        },
+        "SIS-08": {
+          "mensaje": "Contenido pendiente de aprobación: no se embebe ni se captura.",
+          "iframes": 0,
+          "enlaceActivo": false
+        },
+        "SIS-02": {
+          "mensaje": "URL pública pendiente ⏳ (la actual es un preview que expone un usuario)",
+          "iframes": 0,
+          "enlaceActivo": false
+        }
+      }
+    },
+    "móvil · CPU ×4 · collection": {
+      "iframesAlCargar": 0,
+      "red": {
+        "peticiones": 18,
+        "imagenes": 10,
+        "imagenesKB": 123.8,
+        "jsKB": 13.2,
+        "cssKB": 22.9
+      },
+      "lcp": {
+        "t": 464,
+        "el": "IMG."
+      },
+      "cls": 0,
+      "teclado": {
+        "foco": true,
+        "abrirPanel_ms": 270,
+        "abierto": true,
+        "focoDentro": true,
+        "panelesVisibles": 1,
+        "seleccionada": "Arquitectura",
+        "focoEnPestaña": "sp-t1"
+      },
+      "sonoroEnVivo": {
+        "carga_ms": 785,
+        "iframes": 0,
+        "cerrado": true,
+        "focoDevuelto": true
+      },
+      "casos": {
+        "SIS-03": {
+          "mensaje": "Este sitio no permite embeberse (X-Frame-Options: DENY, comprobado el 2026-11-04). Ábrelo en una pestaña nueva.Abrir sitio ↗",
+          "iframes": 0,
+          "enlaceActivo": true
+        },
+        "SIS-08": {
+          "mensaje": "Contenido pendiente de aprobación: no se embebe ni se captura.",
+          "iframes": 0,
+          "enlaceActivo": false
+        },
+        "SIS-02": {
+          "mensaje": "URL pública pendiente ⏳ (la actual es un preview que expone un usuario)",
+          "iframes": 0,
+          "enlaceActivo": false
+        }
+      }
+    }
+  }
+}

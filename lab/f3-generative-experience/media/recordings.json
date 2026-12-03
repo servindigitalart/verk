@@ -1,0 +1,63 @@
+{
+  "metodo": "Screencast de Chrome por CDP (JPEG q88; escritorio a 960 px y q80, marca de tiempo real por frame) + ffmpeg del sistema (H.264 CRF 20, duración real por frame). Mismo guion para las tres variantes.",
+  "liquid-1440": {
+    "frames": 557,
+    "segundos": 31.1,
+    "fps": 17.9,
+    "MB": 13.3
+  },
+  "liquid-390": {
+    "frames": 363,
+    "segundos": 15.5,
+    "fps": 23.4,
+    "MB": 4.3
+  },
+  "fluid-1440": {
+    "frames": 553,
+    "segundos": 28.4,
+    "fps": 19.5,
+    "MB": 10.3
+  },
+  "fluid-390": {
+    "frames": 325,
+    "segundos": 15,
+    "fps": 21.6,
+    "MB": 3.5
+  },
+  "reaction-1440": {
+    "frames": 477,
+    "segundos": 26.8,
+    "fps": 17.8,
+    "MB": 2.7
+  },
+  "reaction-390": {
+    "frames": 317,
+    "segundos": 13.5,
+    "fps": 23.4,
+    "MB": 2.3
+  },
+  "header-route-mark-1440": {
+    "frames": 358,
+    "segundos": 21.1,
+    "fps": 17,
+    "MB": 8.8
+  },
+  "header-coords-390": {
+    "frames": 395,
+    "segundos": 12.6,
+    "fps": 31.4,
+    "MB": 4.1
+  },
+  "portfolio-index-1440": {
+    "frames": 52,
+    "segundos": 11.9,
+    "fps": 4.4,
+    "MB": 1.1
+  },
+  "portfolio-collection-1440": {
+    "frames": 80,
+    "segundos": 11.7,
+    "fps": 6.8,
+    "MB": 0.8
+  }
+}

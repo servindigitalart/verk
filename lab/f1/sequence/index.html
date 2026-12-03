@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="es" data-sweep="clip" data-nav="cream">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>F1.4 · Secuencia cromática A</title>
+<script>{const q=new URLSearchParams(location.search),s=q.get('sweep');if(s==='transform'||s==='cut')document.documentElement.dataset.sweep=s;document.documentElement.classList.add('js')}</script>
+<link rel="stylesheet" href="../shared/base.css">
+<style>
+  /* ── Superficies (secuencia A, doc 22 §5.3). Solo paleta aprobada. ── */
+  [data-surface="cream"] { background: var(--cream); color: var(--ink); }
+  [data-surface="violet"] { background: var(--violet); color: var(--ink); }
+  [data-surface="cream-warm"] { background: var(--cream-warm); color: var(--ink); }
+  [data-surface="ink"] { background: var(--ink); color: var(--cream); }
+  [data-surface="lime"] { background: var(--lime); color: var(--ink); }
+  section, footer.site { position: relative; padding-block: clamp(80px, 12vw, 176px); row-gap: clamp(20px, 3vw, 40px); align-content: start; }
+  .label { display: block; }
+  .h2 { font: 600 clamp(44px, 7vw, 120px)/.95 var(--sans); font-stretch: 78%; letter-spacing: -.035em; text-wrap: balance; }
+  .lead { max-width: 46ch; font-size: clamp(17px, .5vw + 15px, 20px); }
+  .muted-light { color: var(--fg-2-light); }
+  [data-surface="ink"] .muted { color: var(--fg-2-dark); }
+
+  /* ── Nav: variante por superficie (doc 22 §13.1), transición de 200 ms ── */
+  .nav { position: fixed; z-index: 20; top: 12px; left: 50%; translate: -50% 0; display: flex; align-items: center; gap: 20px; padding: 6px 6px 6px 18px; border-radius: 999px; white-space: nowrap;
+    background: var(--ink); color: var(--cream); transition: background-color 200ms var(--ease-ui), color 200ms var(--ease-ui); }
+  .nav svg { width: 60px; height: auto; } .nav-mark { display: flex; min-height: 44px; align-items: center; }
+  .nav a.l { font: 500 14px/1 var(--sans); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+  .nav .btn { min-height: 40px; font-size: 14px; transition: background-color 200ms var(--ease-ui), color 200ms var(--ease-ui); }
+  [data-nav="ink"] .nav { background: var(--cream); color: var(--ink); }
+  [data-nav="lime"] .nav .btn { background: var(--cream); color: var(--ink); }
+  @media (max-width: 767px) { .nav { left: 16px; right: 16px; translate: none; justify-content: space-between; } .nav a.l { display: none; } }
+
+  /* 01 · Hero */
+  .hero { min-height: 92svh; align-content: end; }
+  .hero .h1 { font: 700 clamp(56px, 9.6vw, 140px)/.92 var(--sans); font-stretch: 75%; letter-spacing: -.035em; }
+  @media (min-width: 1024px) { .hero .h1 { grid-column: content-start / span 9; } }
+
+  /* 02 · Servicios en violet: todo el texto en ink (doc 21 §8) */
+  .svc-rows { border-top: 1px solid var(--ink); }
+  .svc { display: grid; grid-template-columns: 3ch 1fr; gap: 8px 16px; padding: 20px 0; border-bottom: 1px solid var(--ink); }
+  .svc h3 { font: 600 clamp(26px, 3.4vw, 52px)/1 var(--sans); font-stretch: 85%; letter-spacing: -.02em; }
+  .svc p { grid-column: 2; max-width: 52ch; }
+  .svc.ia { background: var(--ink); color: var(--cream); padding-inline: 16px; margin-inline: -16px; border-radius: 2px; }
+  @media (min-width: 1024px) { .svc { grid-template-columns: 1fr 5fr 4fr; } .svc p { grid-column: 3; } }
+
+  /* Barrido diagonal Hero → Servicios. Sin soporte o con reduced-motion: corte duro (estado final). */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      [data-sweep="clip"] .services {
+        animation: sweep-clip linear both; animation-timeline: view(); animation-range: entry 0% entry 85vh;
+      }
+      /* Triángulo que crece desde la esquina inferior derecha: su borde es la diagonal ↗ de la marca, a 45° exactos */
+      @keyframes sweep-clip {
+        from { clip-path: polygon(100% 100%, 100% 100%, 100% 100%); }
+        to   { clip-path: polygon(100% 100%, 100% calc(100% - 100vw - 100vh), calc(100% - 100vw - 100vh) 100%); }
+      }
+      [data-sweep="transform"] .services { background: transparent; overflow: clip; }
+      [data-sweep="transform"] .services::before {
+        content: ''; position: absolute; z-index: -1; left: 0; bottom: 0; width: 300vmax; height: 300vmax;
+        background: var(--violet); transform-origin: 0 100%; rotate: 45deg;
+        animation: sweep-tf linear both; animation-timeline: view(); animation-range: entry 0% entry 85vh;
+      }
+      [data-sweep="transform"] .services > * { position: relative; }
+      @keyframes sweep-tf { from { translate: -212vmax 0; } to { translate: 0 0; } }
+    }
+  }
+
+  /* 02 → 03 · corte duro con hairline y etiqueta mono */
+  .method { border-top: 1px solid var(--ink); }
+
+  /* 03 · Método en cream-warm: escalera diagonal y retícula visible al 8 % */
+  .method::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--ink) 8%, transparent) 0 1px, transparent 1px calc((100% - 2 * var(--margin)) / var(--cols) + var(--gutter)));
+    background-position-x: var(--margin); mask: linear-gradient(#000, #000); opacity: 1; }
+  .steps { display: grid; gap: 28px; }
+  .step { display: grid; gap: 6px; max-width: 40ch; }
+  .step b { font: 600 clamp(26px, 3vw, 44px)/1 var(--sans); font-stretch: 85%; }
+  .step .cota { font: 400 11px/1.3 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--fg-2-light); }
+  @media (min-width: 1024px) {
+    .steps { grid-column: content; grid-template-columns: repeat(12, 1fr); column-gap: var(--gutter); row-gap: 20px; }
+    .step:nth-child(1) { grid-column: 1 / span 4; } .step:nth-child(2) { grid-column: 4 / span 4; }
+    .step:nth-child(3) { grid-column: 7 / span 4; } .step:nth-child(4) { grid-column: 10 / span 3; }
+  }
+  /* Telón: Método se queda fijo y Sistemas sube encima (solo si cabe en el viewport) */
+  @media (min-width: 1024px) and (min-height: 760px) {
+    .method { position: sticky; top: 0; min-height: 100svh; z-index: 0; }
+    .systems, .contact { z-index: 1; }
+  }
+
+  /* 04 · Sistemas en ink */
+  .sys-rows { border-top: 1px solid var(--fg-2-dark); }
+  .sys { display: grid; grid-template-columns: 7ch 1fr; gap: 4px 16px; padding: 16px 0; border-bottom: 1px solid #2a2a2a; align-items: baseline; }
+  .sys b { font: 600 clamp(24px, 3vw, 44px)/1 var(--sans); font-stretch: 85%; }
+  .state { display: inline-flex; align-items: center; gap: 8px; color: var(--cream); }
+  .state i { width: 4px; height: 12px; border-radius: 2px; rotate: 45deg; background: var(--lime); }
+  .state.evo i { background: var(--violet); }
+  @media (min-width: 1024px) { .sys { grid-template-columns: 2fr 5fr 5fr; } }
+
+  /* 04 → 05 · las barras oficiales cruzan el viewport por su eje (traslación ↗) */
+  .crossing { position: absolute; z-index: 3; left: 0; right: 0; top: -45vh; height: 90vh; pointer-events: none; overflow: clip; }
+  .crossing svg { position: absolute; left: 50%; top: 50%; width: min(70vw, 70vh); height: auto; translate: -50% -50%; color: var(--lime); }
+  .crossing path { transform-box: fill-box; }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      /* Un path de SVG no tiene caja CSS: la timeline es la de la sección de Contacto */
+      .contact { view-timeline: --contact block; }
+      .crossing path { animation: cross linear both; animation-timeline: --contact; }
+      .crossing .bar-1 { animation-range: entry 0% entry 110vh; }
+      .crossing .bar-2 { animation-range: entry 8vh entry 118vh; }
+      .crossing .bar-3 { animation-range: entry 16vh entry 126vh; }
+      @keyframes cross { from { transform: translate(-120vmax, 120vmax); } to { transform: translate(120vmax, -120vmax); } }
+    }
+  }
+  @supports not (animation-timeline: view()) { .crossing { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .crossing { display: none; } }
+
+  /* 05 · Contacto en lime: solo texto ink; CTA invertido (doc 21 §7) */
+  .contact .btn { background: var(--ink); color: var(--lime); }
+  .contact > :not(.crossing) { position: relative; z-index: 4; } /* el texto de Contacto siempre por encima de las barras */
+  .contact .lead { color: var(--on-lime-2); }
+
+  /* 06 · Footer en ink */
+  footer.site { padding-bottom: 32px; }
+  .sig { font: 600 clamp(36px, 6vw, 96px)/1 var(--sans); font-stretch: 80%; display: flex; align-items: baseline; gap: .12em; }
+  .sig svg { width: .42em; height: auto; color: var(--violet); }
+  .wm { color: var(--cream); } .wm svg { width: 100%; height: auto; }
+  .tag { color: var(--fg-2-dark); }
+</style>
+</head>
+<body>
+<header class="nav" aria-label="Principal">
+  <a class="nav-mark" href="#" aria-label="verk — inicio"><svg viewBox="0 0 902 217" fill="currentColor" aria-hidden="true"><path class="l-v" d="M0 57.9C0 58.4 5.5 67 12.2 77.1C32 107.1 54.3 141.4 77.5 177.5C89.5 196.2 100 212.3 100.8 213.2C102.2 214.8 105.1 215 134.4 215C152.1 215 167 214.6 167.6 214.2C168.7 213.4 179.8 196.5 213.2 144.5C225.6 125.2 242.8 98.5 251.5 85C260.2 71.6 267.5 59.8 267.8 58.8C268.2 57.1 266.4 57 236.6 57L205 57L202.6 60.7C201.3 62.8 188.3 83.6 173.7 107C141.8 158.3 136.2 167 135.2 167C134.8 167 133.1 164.8 131.5 162.1C129.8 159.5 114.6 134.7 97.6 107.1L66.7 57L33.3 57C14.4 57 0 57.4 0 57.9Z"/>
+  <path class="l-e" d="M346.3 53C325.7 55 304.3 61.5 289.6 70.2C279 76.4 265.4 90.5 260.3 100.5C249.8 120.9 248.2 146.2 256.1 166.3C266.8 193.4 293.9 210.6 335.9 216.7C351.9 219 390.1 218.9 405.5 216.6C434.4 212.2 453.3 204.3 466.8 191C472 185.9 478 177.9 478 176.1C478 175.6 476.5 174.8 474.8 174.4C473 174.1 461.8 171.1 450 167.9L428.5 162L424.5 166.5C416 175.9 403.2 181.1 383.5 183C360.8 185.2 335.7 181.4 322.6 173.6C314.6 168.9 306 157.8 306 152.3L306 150L393.6 150L481.3 150L480.7 135.7C480.1 119.3 478.5 111.9 472.9 100.5C461.1 76.3 437.5 61 402.4 55C388.7 52.6 360.7 51.6 346.3 53ZM395.2 90.8C412.7 95.5 424.7 105.2 428.5 117.7L429.1 120L367.5 120L305.9 120L306.5 117.7C308 112.9 312.6 105.7 316.3 102.3C322.8 96.4 335.6 91.4 351 88.6C352.4 88.4 361.2 88.3 370.5 88.5C383.7 88.7 389.2 89.2 395.2 90.8Z"/>
+  <path class="l-r" d="M595.2 59.1C583.3 61.1 570.1 69.1 563.5 78.3C561.3 81.4 559.3 83.9 559 84C558.7 84 558.6 80.8 558.8 77C559 73.1 558.9 67.5 558.5 64.5L557.9 59L532.2 59.2L506.5 59.5L506.2 135.9C506.1 188.1 506.3 212.7 507 213.5C508.5 215.3 556.4 215.4 557.9 213.6C558.5 212.9 559 196.6 559.2 171.5C559.5 131.2 559.5 130.4 561.8 125.5C566.6 115.1 578.1 107.3 592 105.1C595.6 104.5 613.7 104 632.3 104L666 104L665.8 81.2L665.5 58.5L633 58.4C615.1 58.3 598.1 58.6 595.2 59.1Z"/>
+  <path class="l-k" d="M687.5 1.2C687.2 1.9 687.1 50 687.2 108L687.5 213.5L698.8 213.8L710.1 214.1L736.8 191.9C751.5 179.7 765.7 167.8 768.5 165.5L773.5 161.2L800.8 188.1L828.1 215L862.7 214.8C885 214.6 897.5 214.1 897.7 213.5C897.9 212.9 879.1 194 856 171.5L813.9 130.5L818.3 126.7C823.3 122.4 875.3 81.7 891.4 69.5C897.2 65.1 901.9 61.2 902 60.7C902 60.3 885.8 60 865.9 60L829.9 60L806.7 78.7C793.9 89 773.9 105.2 762.3 114.7C750.6 124.2 740.8 132 740.5 132C740.2 132 740 102.3 740 66L740 0L714 0C694.1 0 687.8 0.3 687.5 1.2Z"/></svg></a>
+  <a class="l" href="#servicios">Servicios</a><a class="l" href="#metodo">Método</a><a class="l" href="#sistemas">Sistemas</a><a class="l" href="#contacto">Contacto</a>
+  <a class="btn btn-lime" href="#contacto">Auditoría</a>
+</header>
+<main class="page-grid">
+  <section class="hero" data-surface="cream" aria-labelledby="h1">
+    <span class="label muted-light">01 · Hero · cream</span>
+    <h1 class="h1" id="h1">Construimos sistemas.<br> No sitios.</h1>
+    <p class="lead">De la primera visita al cliente que paga — sin seguimiento manual, sin leads perdidos, sin plantillas.</p>
+  </section>
+
+  <section class="services" id="servicios" data-surface="violet" aria-labelledby="t-svc">
+    <span class="label">02 · Servicios · violet</span>
+    <h2 class="h2" id="t-svc">Cuatro disciplinas.<br> Un sistema.</h2>
+    <div class="svc-rows">
+      <article class="svc"><span class="label">01</span><h3>Sitios Web</h3><p>Tu sitio web no es una vitrina. Es el primer paso de un sistema que convierte visitas en conversaciones reales.</p></article>
+      <article class="svc"><span class="label">02</span><h3>Automatizaciones</h3><p>Cada tarea que se repite puede automatizarse. Construimos los flujos que ejecutan seguimientos, confirmaciones y recordatorios sin intervención.</p></article>
+      <article class="svc"><span class="label">03</span><h3>Integraciones CRM</h3><p>Cuando tus herramientas no hablan entre sí, los clientes potenciales se pierden. Conectamos CRM, WhatsApp, formularios y calendario para que nada quede sin respuesta.</p></article>
+      <article class="svc ia"><span class="label">04</span><h3>Herramientas con IA</h3><p>Las herramientas de IA genéricas no conocen tu negocio. Construimos las tuyas: entrenadas en tu operación, útiles desde el primer día.</p></article>
+    </div>
+  </section>
+
+  <section class="method" id="metodo" data-surface="cream-warm" aria-labelledby="t-met">
+    <span class="label muted-light">03 · Método · cream-warm</span>
+    <h2 class="h2" id="t-met">Cómo funciona.</h2>
+    <ol class="steps">
+      <li class="step"><span class="cota">01 → alcance</span><b>Entendemos</b><span>Antes de diseñar, preguntamos. ¿Dónde se pierden los clientes? ¿Qué tarea se repite más?</span></li>
+      <li class="step"><span class="cota">02 → prototipo</span><b>Diseñamos</b><span>Diseñamos el sistema completo antes de escribir código.</span></li>
+      <li class="step"><span class="cota">03 → sistema en producción</span><b>Construimos</b><span>No entregamos piezas sueltas, entregamos el sistema completo.</span></li>
+      <li class="step"><span class="cota">04 → QA: Lighthouse · axe · Playwright</span><b>Verificamos</b><span>El sistema funciona antes de que lo llamemos terminado.</span></li>
+    </ol>
+  </section>
+
+  <section class="systems" id="sistemas" data-surface="ink" aria-labelledby="t-sys">
+    <span class="label muted">04 · Sistemas · ink</span>
+    <h2 class="h2" id="t-sys">Sistemas.</h2>
+    <div class="sys-rows">
+      <div class="sys"><span class="label muted">SIS-01</span><b>Sonoro</b><span class="label state"><i aria-hidden="true"></i>Operativo</span></div>
+      <div class="sys"><span class="label muted">SIS-02</span><b>DocLink</b><span class="label state evo"><i aria-hidden="true"></i>En Evolución</span></div>
+      <div class="sys"><span class="label muted">SIS-03</span><b>PRISMA</b><span class="label state evo"><i aria-hidden="true"></i>En Evolución</span></div>
+    </div>
+    <p class="muted">Índice completo de los 10 sistemas en <a href="../systems/">F1.5</a>.</p>
+  </section>
+
+  <section class="contact" id="contacto" data-surface="lime" aria-labelledby="t-con">
+    <div class="crossing" aria-hidden="true"><svg viewBox="0 0 567 739" fill="currentColor"><path class="bar-1" d="M298.9 6.1C291.9 7.1 284.4 10.1 277.7 14.4C274.8 16.2 256.3 34.1 236.5 54.1C216.7 74.2 158.8 132.6 107.9 184C21.7 271.1 15.1 278 12.1 284.3C6.2 296.7 6 298.7 6 361.5C6 424.2 6.1 425.1 12.1 435.7C24.5 457.4 51.9 465 75.6 453.4C82.2 450.1 87.2 445.4 159.1 373.2C271.6 260.4 339.6 191.9 341.9 188.9C346.1 183.5 351.1 172.1 352.5 164.6C353.7 158.3 354 146.3 354 102.5C354 66.6 353.6 46.3 352.9 42.8C349.1 24.4 334.8 10.5 315.8 6.6C307.4 4.9 307.1 4.9 298.9 6.1Z"/>
+  <path class="bar-2" d="M516.5 131.3C512.6 132.6 508.3 134.4 506.9 135.4C505.4 136.3 477.1 164.6 443.9 198.3C410.7 232 368 275.2 349 294.5C330 313.7 313.6 330.6 312.7 332C311.6 333.6 311 336.4 311 340.2C311 345.2 311.4 346.4 314.1 349.5C315.9 351.6 318.7 353.4 321.1 354C323.7 354.7 347.8 355 393.8 354.8C470.3 354.4 467.1 354.7 479.1 347.4C487 342.7 551.9 276.2 555.3 269.3C561.5 257.2 561.5 257 561.5 203.5C561.5 154.7 561.5 154.5 559.2 148.8C552.8 133 534.3 125.4 516.5 131.3Z"/>
+  <path class="bar-3" d="M268.9 475.4C257 478.7 254.1 481.2 214.3 521.8C95.4 643 60.7 678.8 58.5 682.6C52.6 692.7 51.5 707.4 56 717.8C59 724.7 66.4 731.5 73.3 733.5C80.9 735.7 203.4 735.7 213 733.4C221.1 731.5 233 724.8 237.8 719.5C239.7 717.3 262.8 693.7 289 667C315.2 640.3 346.3 608.7 358.1 596.7C386.8 567.4 392.5 558 393.7 537.9C395.4 510 377.9 484.5 351.5 476.5C343.5 474 342.9 474 308.4 474.1C283.6 474.2 272.2 474.5 268.9 475.4Z"/></svg></div>
+    <span class="label">05 · Contacto · lime</span>
+    <h2 class="h2" id="t-con">Ya viste cómo pensamos.<br> Ahora construyamos el tuyo.</h2>
+    <p class="lead">Analizamos tu presencia digital y te entregamos un plan concreto. Sin compromiso.</p>
+    <p><a class="btn" href="#">Solicitar auditoría</a></p>
+  </section>
+</main>
+<footer class="site page-grid" data-surface="ink">
+  <p class="sig">Seguimos construyendo<svg viewBox="0 0 567 739" fill="currentColor" aria-hidden="true"><path class="bar-1" d="M298.9 6.1C291.9 7.1 284.4 10.1 277.7 14.4C274.8 16.2 256.3 34.1 236.5 54.1C216.7 74.2 158.8 132.6 107.9 184C21.7 271.1 15.1 278 12.1 284.3C6.2 296.7 6 298.7 6 361.5C6 424.2 6.1 425.1 12.1 435.7C24.5 457.4 51.9 465 75.6 453.4C82.2 450.1 87.2 445.4 159.1 373.2C271.6 260.4 339.6 191.9 341.9 188.9C346.1 183.5 351.1 172.1 352.5 164.6C353.7 158.3 354 146.3 354 102.5C354 66.6 353.6 46.3 352.9 42.8C349.1 24.4 334.8 10.5 315.8 6.6C307.4 4.9 307.1 4.9 298.9 6.1Z"/>
+  <path class="bar-2" d="M516.5 131.3C512.6 132.6 508.3 134.4 506.9 135.4C505.4 136.3 477.1 164.6 443.9 198.3C410.7 232 368 275.2 349 294.5C330 313.7 313.6 330.6 312.7 332C311.6 333.6 311 336.4 311 340.2C311 345.2 311.4 346.4 314.1 349.5C315.9 351.6 318.7 353.4 321.1 354C323.7 354.7 347.8 355 393.8 354.8C470.3 354.4 467.1 354.7 479.1 347.4C487 342.7 551.9 276.2 555.3 269.3C561.5 257.2 561.5 257 561.5 203.5C561.5 154.7 561.5 154.5 559.2 148.8C552.8 133 534.3 125.4 516.5 131.3Z"/>
+  <path class="bar-3" d="M268.9 475.4C257 478.7 254.1 481.2 214.3 521.8C95.4 643 60.7 678.8 58.5 682.6C52.6 692.7 51.5 707.4 56 717.8C59 724.7 66.4 731.5 73.3 733.5C80.9 735.7 203.4 735.7 213 733.4C221.1 731.5 233 724.8 237.8 719.5C239.7 717.3 262.8 693.7 289 667C315.2 640.3 346.3 608.7 358.1 596.7C386.8 567.4 392.5 558 393.7 537.9C395.4 510 377.9 484.5 351.5 476.5C343.5 474 342.9 474 308.4 474.1C283.6 474.2 272.2 474.5 268.9 475.4Z"/></svg></p>
+  <p class="label tag">Conectamos. Automatizamos. Construimos.</p>
+  <a class="wm" href="#" aria-label="verk — inicio"><svg viewBox="0 0 902 217" fill="currentColor" aria-hidden="true"><path class="l-v" d="M0 57.9C0 58.4 5.5 67 12.2 77.1C32 107.1 54.3 141.4 77.5 177.5C89.5 196.2 100 212.3 100.8 213.2C102.2 214.8 105.1 215 134.4 215C152.1 215 167 214.6 167.6 214.2C168.7 213.4 179.8 196.5 213.2 144.5C225.6 125.2 242.8 98.5 251.5 85C260.2 71.6 267.5 59.8 267.8 58.8C268.2 57.1 266.4 57 236.6 57L205 57L202.6 60.7C201.3 62.8 188.3 83.6 173.7 107C141.8 158.3 136.2 167 135.2 167C134.8 167 133.1 164.8 131.5 162.1C129.8 159.5 114.6 134.7 97.6 107.1L66.7 57L33.3 57C14.4 57 0 57.4 0 57.9Z"/>
+  <path class="l-e" d="M346.3 53C325.7 55 304.3 61.5 289.6 70.2C279 76.4 265.4 90.5 260.3 100.5C249.8 120.9 248.2 146.2 256.1 166.3C266.8 193.4 293.9 210.6 335.9 216.7C351.9 219 390.1 218.9 405.5 216.6C434.4 212.2 453.3 204.3 466.8 191C472 185.9 478 177.9 478 176.1C478 175.6 476.5 174.8 474.8 174.4C473 174.1 461.8 171.1 450 167.9L428.5 162L424.5 166.5C416 175.9 403.2 181.1 383.5 183C360.8 185.2 335.7 181.4 322.6 173.6C314.6 168.9 306 157.8 306 152.3L306 150L393.6 150L481.3 150L480.7 135.7C480.1 119.3 478.5 111.9 472.9 100.5C461.1 76.3 437.5 61 402.4 55C388.7 52.6 360.7 51.6 346.3 53ZM395.2 90.8C412.7 95.5 424.7 105.2 428.5 117.7L429.1 120L367.5 120L305.9 120L306.5 117.7C308 112.9 312.6 105.7 316.3 102.3C322.8 96.4 335.6 91.4 351 88.6C352.4 88.4 361.2 88.3 370.5 88.5C383.7 88.7 389.2 89.2 395.2 90.8Z"/>
+  <path class="l-r" d="M595.2 59.1C583.3 61.1 570.1 69.1 563.5 78.3C561.3 81.4 559.3 83.9 559 84C558.7 84 558.6 80.8 558.8 77C559 73.1 558.9 67.5 558.5 64.5L557.9 59L532.2 59.2L506.5 59.5L506.2 135.9C506.1 188.1 506.3 212.7 507 213.5C508.5 215.3 556.4 215.4 557.9 213.6C558.5 212.9 559 196.6 559.2 171.5C559.5 131.2 559.5 130.4 561.8 125.5C566.6 115.1 578.1 107.3 592 105.1C595.6 104.5 613.7 104 632.3 104L666 104L665.8 81.2L665.5 58.5L633 58.4C615.1 58.3 598.1 58.6 595.2 59.1Z"/>
+  <path class="l-k" d="M687.5 1.2C687.2 1.9 687.1 50 687.2 108L687.5 213.5L698.8 213.8L710.1 214.1L736.8 191.9C751.5 179.7 765.7 167.8 768.5 165.5L773.5 161.2L800.8 188.1L828.1 215L862.7 214.8C885 214.6 897.5 214.1 897.7 213.5C897.9 212.9 879.1 194 856 171.5L813.9 130.5L818.3 126.7C823.3 122.4 875.3 81.7 891.4 69.5C897.2 65.1 901.9 61.2 902 60.7C902 60.3 885.8 60 865.9 60L829.9 60L806.7 78.7C793.9 89 773.9 105.2 762.3 114.7C750.6 124.2 740.8 132 740.5 132C740.2 132 740 102.3 740 66L740 0L714 0C694.1 0 687.8 0.3 687.5 1.2Z"/></svg></a>
+</footer>
+<div class="lab-notes">
+  <p><b>F1.4 · lab</b> · barrido: <a href="?sweep=clip">clip-path</a> · <a href="?sweep=transform">transform</a> · <a href="?sweep=cut">corte duro</a></p>
+  <p><b>Copy:</b> textos de producción (Servicios, Método, Contacto, Footer). Las cotas de Método son propuesta del doc 22 §9.3 [REC]. <b>Placeholder ⏳:</b> el copy de Contacto y su CTA (doc 22 P5).</p>
+</div>
+<script type="module">
+  // Variante del nav según la superficie que pasa bajo la franja del header (un solo IntersectionObserver)
+  const root = document.documentElement;
+  const io = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) root.dataset.nav = e.target.dataset.surface; },
+    { rootMargin: '-30px 0px -96% 0px' });
+  for (const s of document.querySelectorAll('[data-surface]')) io.observe(s);
+</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+/* F1 · caja de la escultura: póster en el HTML, canvas encima con fundido de 300 ms y sin mover el layout */
+[data-sculpture] { position: relative; aspect-ratio: 1 / 1; }
+[data-sculpture] .poster, [data-sculpture] .sculpture-canvas {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+}
+[data-sculpture] .poster { object-fit: contain; transition: opacity 300ms var(--ease-ui); }
+[data-sculpture] .sculpture-canvas { opacity: 0; transition: opacity 300ms var(--ease-ui); }
+[data-sculpture].is-live .sculpture-canvas { opacity: 1; }
+[data-sculpture].is-live .poster { opacity: 0; }
+
+/* Cotas: DOM real, legibles y accesibles (doc 22 §11.2) */
+.cota { position: absolute; font: 400 11px/1.3 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--fg-2-light); white-space: nowrap; }
+.cota::before { content: ''; position: absolute; background: currentColor; }
+.cota-fig { left: 0; bottom: 0; padding-top: 10px; }
+.cota-fig::before { left: 0; right: 0; top: 0; height: 1px; }
+.cota-layers { right: 0; top: 8%; display: grid; gap: 6px; text-align: right; opacity: calc(var(--explode, 0) * 2 - .6); transition: opacity 200ms linear; }
+@media (prefers-reduced-motion: reduce) { .cota-layers { opacity: 0; } }

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VERK · F2 · Decisiones</title>
+<link rel="stylesheet" href="../f2-exploration/shared/base.css">
+<style>
+  body { background: var(--cream); }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: clamp(32px, 6vw, 80px) clamp(16px, 4vw, 48px) 96px; }
+  header.top { display: grid; gap: 14px; margin-bottom: clamp(40px, 6vw, 72px); }
+  header.top h1 { font: 700 clamp(44px, 7vw, 96px)/.92 var(--text); letter-spacing: -.045em; }
+  .status { display: inline-flex; align-items: center; gap: 10px; justify-self: start; padding: 10px 16px; border-radius: 999px; background: var(--ink); color: var(--cream); font: 500 15px var(--text); }
+  .status i { width: 18px; height: 6px; border-radius: 3px; background: var(--lime); transform: skewX(-45deg); }
+  h2 { font: 700 clamp(28px, 3.4vw, 44px)/1 var(--text); letter-spacing: -.035em; margin-bottom: 20px; }
+  section { padding-block: clamp(32px, 5vw, 56px); border-top: 1px solid rgb(15 15 15 / .16); }
+  .grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .card { display: grid; gap: 10px; align-content: start; }
+  .card img { width: 100%; height: auto; border-radius: 8px; border: 1px solid rgb(15 15 15 / .12); background: #ddd; }
+  .card h3 { font: 700 22px/1.1 var(--text); letter-spacing: -.02em; }
+  .card p, li { font-size: 16px; }
+  .tag { justify-self: start; padding: 4px 10px; border-radius: 999px; font: 12px var(--mono); text-transform: uppercase; letter-spacing: .04em; background: var(--lime); }
+  .tag.open { background: var(--violet); }
+  .links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--ink); text-decoration: none; font: 500 14px var(--text); }
+  .links a.p { background: var(--ink); color: var(--cream); }
+  .duo { display: grid; gap: 20px; grid-template-columns: 1fr 1fr; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid rgb(15 15 15 / .12); vertical-align: top; }
+  th { font: 12px var(--mono); text-transform: uppercase; letter-spacing: .04em; color: var(--fg-2-light); }
+  ul.plain { display: grid; gap: 8px; padding-left: 1.1em; list-style: disc; max-width: 80ch; }
+  .muted { color: var(--fg-2-light); }
+  code { font: 13px var(--mono); }
+  @media (max-width: 760px) { .duo { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <p class="label muted">VERK · rediseño · F2 · 2026-11-04 · laboratorio local</p>
+    <h1>Decisiones de dirección visual</h1>
+    <p class="status"><i aria-hidden="true"></i>Escultura: pendiente de tu elección entre Isolíneas y Trama</p>
+  </header>
+
+  <section aria-labelledby="s-ok">
+    <h2 id="s-ok">Aprobado</h2>
+    <div class="grid">
+      <article class="card">
+        <img src="shots/hero-isolineas-1440.png" alt="Hero con el H1 en Neue Haas Grotesk Text 75 Bold" width="1440" height="900" loading="lazy">
+        <span class="tag">Tipografía</span>
+        <h3>Jerarquía A · NHG Text 75 Bold</h3>
+        <p>H1 en Text 75 Bold, −0.045em, ajustado al ancho solo con CSS (127 px a 1440; 60 px a 390). Subtítulo en Text 55; nav y CTA en Text 65; Geist Mono en etiquetas. Se carga con <code>local()</code> desde las fuentes de escritorio de este Mac: la licencia web queda fuera de esta fase, como pediste.</p>
+        <div class="links"><a class="p" href="hero/?d=1">Ver hero</a></div>
+      </article>
+      <article class="card">
+        <img src="../f2-exploration/shots/page/completa-corte-390.png" alt="Página completa con cortes limpios entre superficies, a 390 px" width="390" height="844" loading="lazy" style="aspect-ratio: 16/10; object-fit: cover; object-position: 50% 14%">
+        <span class="tag">Transiciones</span>
+        <h3>Corte limpio</h3>
+        <p>Borde horizontal sin efecto, el mismo ritmo en todas las secciones y sin degradados. Se descartan los telones, barridos y barras cruzando de F1, y la entrada uniforme.</p>
+        <div class="links"><a class="p" href="../f2-exploration/page/?t=cut&amp;h=geo&amp;fx=wipe">Ver página</a></div>
+      </article>
+      <article class="card">
+        <img src="../f2-exploration/shots/_sheets/header-cruce-fade-vs-wipe.png" alt="Fila superior fade, fila inferior wipe: el borde de la sección atraviesa la píldora" width="3096" height="228" loading="lazy" style="aspect-ratio: 16/10; object-fit: cover; object-position: right">
+        <span class="tag">Header</span>
+        <h3>Geométrico + wipe</h3>
+        <p>La superficie bajo la píldora se lee en el propio evento de scroll; el borde de la sección la atraviesa ligado al scroll. Verificado en esta presentación: sin parpadeos y con contraste correcto en todos los estados (abajo).</p>
+        <div class="links"><a class="p" href="header/">Demostración en vivo</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="s-esc">
+    <h2 id="s-esc">Escultura · finalistas</h2>
+    <p style="max-width: 72ch; margin-bottom: 20px">Ambas sobre el hero aprobado y con la misma coreografía de la marca oficial: aparece 1-2-3 por su eje de 45° y sale por el mismo eje al hacer scroll (solo traslación y opacidad; no rota, no se escala, no se deforma). Corriente queda descartada. <b>No hay ganador elegido: la decisión es tuya.</b></p>
+    <div class="duo">
+      <article class="card">
+        <img src="shots/hero-isolineas-cursor-1440.png" alt="Isolíneas con el cursor curvando las líneas" width="1440" height="900" loading="lazy">
+        <span class="tag open">Finalista</span>
+        <h3>1 · Isolíneas · cream</h3>
+        <p>Campo de potencial grabado alrededor de la marca. El cursor curva las líneas; el scroll las propaga y la marca sale.</p>
+        <div class="links"><a class="p" href="hero/?d=1">En vivo</a><a href="media/isolineas-1440.mp4">Vídeo 1440</a><a href="media/isolineas-390.mp4">Vídeo 390</a></div>
+      </article>
+      <article class="card">
+        <img src="shots/hero-trama-cursor-1440.png" alt="Trama con la lupa del cursor ampliando el semitono" width="1440" height="900" loading="lazy">
+        <span class="tag open">Finalista</span>
+        <h3>3 · Trama · violet</h3>
+        <p>Semitono a 45° con la sombra larga de la marca por su eje. El cursor es una lupa; con el scroll la sombra se alarga y la marca sale.</p>
+        <div class="links"><a class="p" href="hero/?d=3">En vivo</a><a href="media/trama-1440.mp4">Vídeo 1440</a><a href="media/trama-390.mp4">Vídeo 390</a></div>
+      </article>
+    </div>
+    <div class="links" style="margin-top: 20px"><a class="p" href="compare/">Comparación en movimiento, sincronizada →</a></div>
+    <p class="muted" style="margin-top: 12px; max-width: 80ch">En la comparación: ambos heroes en vivo lado a lado con el mismo recorrido (aparición → movimiento continuo → cursor sobre la marca y sobre el H1 → salida por scroll → vuelta), las grabaciones de ese recorrido a 1440 y 390, y una tabla de hechos medidos por criterio, sin veredicto.</p>
+  </section>
+
+  <section aria-labelledby="s-hdr">
+    <h2 id="s-hdr">Header wipe · verificación</h2>
+    <table>
+      <thead><tr><th>Recorrido</th><th>Escritorio 1440</th><th>Móvil 390</th></tr></thead>
+      <tbody>
+        <tr><td>Referencia F2 (7 recorridos)</td><td>5 / 1363 frames mal pintados · peor racha 50 ms (sección de 40 px) · 17 ms en recorridos normales</td><td>1 / 657 · 17 ms</td></tr>
+        <tr><td>Cruces bajo la píldora, 1 px por frame, todas las fronteras</td><td>2 / 964 · peor racha 17 ms · 3 cambios de variante = 3 cambios reales</td><td>2 / 858 · 17 ms · 3 = 3</td></tr>
+        <tr><td>Scroll lento, toda la página ida y vuelta</td><td>4 / 2042 · 17 ms (frames aislados) · 5 = 5</td><td>0 / 1155 · 0 ms · 3 = 3</td></tr>
+        <tr><td>Scroll rápido (140 px por frame)</td><td>0 / 182</td><td>0 / 138 (la píldora se oculta al bajar)</td></tr>
+        <tr><td>Saltos aleatorios</td><td>0 / 392 · 22 = 22</td><td>—</td></tr>
+        <tr><td>Coste (rápido, CPU ×4 en móvil)</td><td>JS 0.15 ms por evento · estilo + layout 0.24 ms/frame · 0 frames lentos · 0 tareas largas</td><td>JS 0.19 ms · 0.19 ms/frame · 0 · 0</td></tr>
+      </tbody>
+    </table>
+    <p class="muted" style="margin-top: 12px; max-width: 84ch">«Cambios de variante = cambios reales» significa que el header no parpadea: no cambia más veces de las que cambia la superficie. Los frames mal pintados son de un solo frame (17 ms) por redondeo de subpíxel en el borde. Datos: <code>wipe-results.json</code> y el monitor de <a href="header/">la demostración</a>. Contraste: todas las variantes ≥ 4.5:1 en texto y CTA (tabla en la demostración).</p>
+  </section>
+
+  <section aria-labelledby="s-links">
+    <h2 id="s-links">Prototipos y evidencia</h2>
+    <ul class="plain">
+      <li><b>F2 (sin modificar):</b> <a href="../f2-exploration/hero/?v=a&amp;d=1">hero</a> · <a href="../f2-exploration/field/?d=1">campo aislado</a> · <a href="../f2-exploration/page/?debug=1">página + header</a> · informe <code>lab/f2-exploration/REPORT.md</code> · hojas <code>lab/f2-exploration/shots/_sheets/</code></li>
+      <li><b>F1 (archivo, sin modificar):</b> informe <code>lab/f1/REPORT.md</code> · <a href="../f1/sculpture/?r=three&amp;force=1">escultura three.js</a> · <a href="../f1/hero/">hero Instrument Sans</a></li>
+      <li><b>Esta presentación:</b> <a href="hero/?d=1">hero finalista</a> · <a href="compare/">comparación</a> · <a href="header/">header</a> · vídeos en <code>media/</code> · capturas en <code>shots/</code> · mediciones <code>results.json</code>, <code>wipe-results.json</code>, <code>media/recordings.json</code></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="s-notas">
+    <h2 id="s-notas">Notas técnicas y pendientes</h2>
+    <ul class="plain">
+      <li><b>Variante de la presentación</b> (<code>hero/src/field.js</code>, copia del runtime F2): un SDF por barra para que el campo siga a cada barra mientras se traslada; extrapolación de la distancia fuera de la textura (evita escalones en el borde); tope de DPR 1.5. Con el tope, la GPU de escritorio queda en 11.9 ms (Isolíneas) y 12.5 ms (Trama) por frame en esta máquina (AMD R9 M370X, de 2015), a 59.7 fps.</li>
+      <li><b>Coste de arranque:</b> el SDF por barra tarda 32–34 ms en escritorio y 105–109 ms con CPU ×4. Si se elige cualquiera de las dos, en producción conviene calcularlo en un Worker y cargar el campo después del LCP (el LCP sigue siendo el H1).</li>
+      <li><b>Pendiente de verificar:</b> Safari, Firefox y dispositivos reales. Las cifras de «móvil» son este Mac con la CPU limitada, no un teléfono.</li>
+      <li><b>Producción (fuera de esta fase):</b> licencia web de Neue Haas Grotesk y sus archivos; Display 65/75/95 no están instalados.</li>
+      <li><b>Sin cambios en:</b> <code>lab/f1/</code>, <code>lab/f2-exploration/</code>, <code>src/</code>, <code>public/</code>, dependencias, configuración y docs 21–22. Sin staging, commits, push ni deploy.</li>
+    </ul>
+  </section>
+</div>
+</body>
+</html>

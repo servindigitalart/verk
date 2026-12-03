@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es" data-t="cut">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>F2 · Secciones y header</title>
+<script>{const q=new URLSearchParams(location.search),r=document.documentElement;if(q.get('t')==='reveal')r.dataset.t='reveal';if(q.has('short'))r.dataset.short='';r.classList.add('js')}</script>
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="../shared/header.css">
+<style>
+  /* ── Lenguaje único de secciones: borde horizontal limpio, sin degradados, sin efectos de frontera.
+     Mismo ritmo en todas: padding vertical común, etiqueta mono → título → contenido. ── */
+  section, footer.site { padding-block: clamp(88px, 11vw, 168px); row-gap: clamp(20px, 2.6vw, 36px); align-content: start; }
+  .h2 { font: 700 clamp(44px, 7vw, 112px)/.92 var(--text); letter-spacing: -.045em; text-wrap: balance; }
+  .lead { max-width: 46ch; font-size: clamp(17px, .5vw + 15px, 20px); }
+
+  .hero { min-height: 100svh; padding-top: clamp(120px, 16vh, 168px); align-content: end; }
+  .hero .h1 { font: 700 clamp(62px, 8.9vw, 128px)/.9 var(--text); letter-spacing: -.045em; }
+  .hero .mark { width: 22px; color: var(--violet); }
+
+  .svc-rows { display: grid; gap: 0; border-top: 1px solid currentColor; }
+  .svc { display: grid; gap: 8px; padding-block: 24px; border-bottom: 1px solid currentColor; }
+  .svc h3 { font: 700 clamp(24px, 2.4vw, 34px)/1.05 var(--text); letter-spacing: -.03em; }
+  @media (min-width: 1024px) { .svc { grid-template-columns: 1fr 4fr 6fr; align-items: baseline; } }
+
+  .steps { display: grid; gap: 28px; counter-reset: s; }
+  .step { display: grid; gap: 6px; border-top: 1px solid rgb(15 15 15 / .16); padding-top: 16px; }
+  .step b { font: 700 clamp(26px, 2.6vw, 40px)/1 var(--text); letter-spacing: -.03em; }
+  .cota { font: 12px/1.4 var(--mono); text-transform: uppercase; letter-spacing: .04em; color: var(--fg-2-light); }
+  @media (min-width: 1024px) { .steps { grid-template-columns: repeat(4, 1fr); } }
+
+  .sys-list { display: grid; border-top: 1px solid rgb(240 238 233 / .18); }
+  .sys { display: grid; gap: 6px 24px; padding-block: 28px; border-bottom: 1px solid rgb(240 238 233 / .18); }
+  .sys b { font: 700 clamp(28px, 3.4vw, 52px)/1 var(--text); letter-spacing: -.035em; }
+  .sys p { max-width: 60ch; }
+  .state { display: inline-flex; align-items: center; gap: 10px; color: var(--cream); }
+  .state i { width: 18px; height: 6px; border-radius: 3px; transform: skewX(-45deg); }
+  [data-state="op"] i { background: var(--lime); } [data-state="evo"] i { background: var(--violet); }
+  [data-state="inv"] i { border: 1px solid var(--cream); } [data-state="dev"] i { border: 1px dashed var(--cream); }
+  @media (min-width: 1024px) { .sys { grid-template-columns: 1fr 4fr 3fr; align-items: baseline; } .sys p { grid-column: 2 / -1; } }
+
+  .contact { min-height: 70svh; }
+  [data-short] .contact { min-height: 0; height: 40px; padding: 0; overflow: hidden; } /* caso límite: sección más baja que la píldora */
+  [data-short] .contact > * { display: none; }
+
+  footer.site { padding-bottom: 32px; }
+  .sig { display: flex; align-items: baseline; gap: .3em; font: 700 clamp(28px, 3vw, 44px)/1 var(--text); letter-spacing: -.03em; }
+  .sig svg { width: .5em; color: var(--violet); }
+  .wm svg { width: 100%; height: auto; color: var(--cream); margin-top: clamp(40px, 8vw, 120px); }
+
+  /* ── Transición discreta (?t=reveal): un único gesto para todas las secciones. El contenido de cada sección entra
+     una vez (opacidad + 20 px, 640 ms ease-out-expo, escalonado 50 ms). La superficie cambia con corte limpio igual
+     que en ?t=cut. Estado oculto solo con JS y solo sin reduced-motion. ── */
+  @media (prefers-reduced-motion: no-preference) {
+    .js[data-t="reveal"] .rv { opacity: 0; translate: 0 20px; transition: opacity 640ms var(--ease-expo), translate 640ms var(--ease-expo); transition-delay: calc(var(--i, 0) * 50ms); }
+    .js[data-t="reveal"] .rv.in { opacity: 1; translate: 0 0; }
+  }
+</style>
+</head>
+<body>
+{{HEADER}}
+<main class="page-grid">
+  <section class="hero" id="top" data-surface="cream" aria-labelledby="h1">
+    <svg class="mark" viewBox="0 0 567 739" fill="currentColor" aria-hidden="true">{{ISOTIPO}}</svg>
+    <h1 class="h1" id="h1">Construimos sistemas.<br> No sitios.</h1>
+    <p class="lead">De la primera visita al cliente que paga — sin seguimiento manual, sin leads perdidos, sin plantillas.</p>
+  </section>
+
+  <section id="servicios" data-surface="violet" aria-labelledby="t-svc">
+    <p class="label">02 · Servicios</p>
+    <h2 class="h2" id="t-svc">Cuatro disciplinas.<br> Un sistema.</h2>
+    <div class="svc-rows">
+      <article class="svc"><span class="label">01</span><h3>Sitios Web</h3><p>Tu sitio web no es una vitrina. Es el primer paso de un sistema que convierte visitas en conversaciones reales.</p></article>
+      <article class="svc"><span class="label">02</span><h3>Automatizaciones</h3><p>Cada tarea que se repite puede automatizarse. Construimos los flujos que ejecutan seguimientos, confirmaciones y recordatorios sin intervención.</p></article>
+      <article class="svc"><span class="label">03</span><h3>Integraciones CRM</h3><p>Cuando tus herramientas no hablan entre sí, los clientes potenciales se pierden. Conectamos CRM, WhatsApp, formularios y calendario para que nada quede sin respuesta.</p></article>
+      <article class="svc"><span class="label">04</span><h3>Herramientas con IA</h3><p>Las herramientas de IA genéricas no conocen tu negocio. Construimos las tuyas: entrenadas en tu operación, útiles desde el primer día.</p></article>
+    </div>
+  </section>
+
+  <section id="metodo" data-surface="cream-warm" aria-labelledby="t-met">
+    <p class="label muted">03 · Método</p>
+    <h2 class="h2" id="t-met">Cómo funciona.</h2>
+    <ol class="steps">
+      <li class="step"><span class="cota">01 → alcance</span><b>Entendemos</b><span>Antes de diseñar, preguntamos. ¿Dónde se pierden los clientes? ¿Qué tarea se repite más?</span></li>
+      <li class="step"><span class="cota">02 → prototipo</span><b>Diseñamos</b><span>Diseñamos el sistema completo antes de escribir código.</span></li>
+      <li class="step"><span class="cota">03 → sistema en producción</span><b>Construimos</b><span>No entregamos piezas sueltas, entregamos el sistema completo.</span></li>
+      <li class="step"><span class="cota">04 → QA: Lighthouse · axe · Playwright</span><b>Verificamos</b><span>El sistema funciona antes de que lo llamemos terminado.</span></li>
+    </ol>
+  </section>
+
+  <section id="sistemas" data-surface="ink" aria-labelledby="t-sys">
+    <p class="label muted">04 · Sistemas</p>
+    <h2 class="h2" id="t-sys">Sistemas.</h2>
+    <ol class="sys-list">
+      {{SYSROWS}}
+    </ol>
+  </section>
+
+  <section class="contact" id="contacto" data-surface="lime" aria-labelledby="t-con">
+    <p class="label">05 · Contacto</p>
+    <h2 class="h2" id="t-con">Ya viste cómo pensamos.<br> Ahora construyamos el tuyo.</h2>
+    <p class="lead">Analizamos tu presencia digital y te entregamos un plan concreto. Sin compromiso.</p>
+    <p><a class="btn btn-ink" href="#top">Solicitar auditoría</a></p>
+  </section>
+
+  <footer class="site" data-surface="ink">
+    <p class="sig">Seguimos construyendo<svg viewBox="0 0 567 739" fill="currentColor" aria-hidden="true">{{ISOTIPO}}</svg></p>
+    <p class="label muted">Conectamos. Automatizamos. Construimos.</p>
+    <a class="wm" href="#top" aria-label="verk — inicio"><svg viewBox="0 0 902 217" fill="currentColor" aria-hidden="true">{{WORDMARK}}</svg></a>
+  </footer>
+</main>
+<div class="lab-notes">
+  <p><b>F2 · secciones + header</b> · transición: <a href="?t=cut">corte limpio</a> · <a href="?t=reveal">discreta (entrada uniforme)</a></p>
+  <p>Header: <a href="?h=geo&fx=fade">geo · fade (propuesta)</a> · <a href="?h=geo&fx=wipe">geo · wipe</a> · <a href="?h=io-mid">io-mid (producción)</a> · <a href="?h=io-band">io-band (F1)</a> · <a href="?debug=1">depuración</a> · <a href="?short=1">sección de 40 px</a></p>
+  <p><b>Placeholders ⏳:</b> copy de Contacto y su CTA (doc 22 P5) · estado de Los Fibos · «Auditoría».</p>
+</div>
+<script type="module">
+  const q = new URLSearchParams(location.search), r = document.documentElement;
+  document.querySelectorAll('.lab-notes a[href^="?"]').forEach((a) => { const u = new URL(a.href, location.href); for (const [k, v] of q) if (!u.searchParams.has(k)) u.searchParams.set(k, v); a.href = u.search; });
+  import('../shared/fonts.js');
+  const { initHeader } = await import('../shared/header.js');
+  window.__header = initHeader({ mode: q.get('h') || 'geo', fx: q.get('fx') || 'fade', debug: q.has('debug'), hold: q.has('hold') ? +q.get('hold') : 5800 });
+  if (r.dataset.t === 'reveal' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const items = [];
+    for (const s of document.querySelectorAll('main > [data-surface]:not(.hero)')) [...s.children].forEach((c, i) => { if (c.matches('.sys-list')) return; c.classList.add('rv'); c.style.setProperty('--i', i); items.push(c); });
+    document.querySelectorAll('.sys').forEach((c) => { c.classList.add('rv'); c.style.setProperty('--i', 0); items.push(c); });
+    const io = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach((c) => io.observe(c));
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verk — Specimen Instrument Sans + Geist Mono</title>
+<!--
+  Specimen tipográfico — Brand Lock v2 (docs/21 §6).
+  ESTADO: Instrument Sans = CANDIDATA. Aprobación pendiente.
+  Servir desde la raíz del repo:  npm run lab  →  http://localhost:4400/lab/type-specimen/
+  (file:// bloquea las fuentes por CORS). Fuera del bundle: no lo importa src/.
+-->
+<style>
+  @font-face {
+    font-family: 'Instrument Sans';
+    src: url('/node_modules/@fontsource-variable/instrument-sans/files/instrument-sans-latin-standard-normal.woff2') format('woff2-variations');
+    font-weight: 400 700; font-stretch: 75% 100%; font-style: normal; font-display: swap;
+  }
+  @font-face {
+    font-family: 'Instrument Sans';
+    src: url('/node_modules/@fontsource-variable/instrument-sans/files/instrument-sans-latin-standard-italic.woff2') format('woff2-variations');
+    font-weight: 400 700; font-stretch: 75% 100%; font-style: italic; font-display: swap;
+  }
+  @font-face {
+    font-family: 'Geist Mono';
+    src: url('/node_modules/@fontsource/geist-mono/files/geist-mono-latin-400-normal.woff2') format('woff2');
+    font-weight: 400; font-display: swap;
+  }
+  @font-face {
+    font-family: 'Geist Mono';
+    src: url('/node_modules/@fontsource/geist-mono/files/geist-mono-latin-500-normal.woff2') format('woff2');
+    font-weight: 500; font-display: swap;
+  }
+
+  :root {
+    --ink: #0F0F0F; --cream: #F0EEE9; --violet: #6B6AF4; --lime: #BFEA00;
+    --grey-on-light: #5C5C5C; --grey-on-dark: #8C8C8C;
+    --sans: 'Instrument Sans', system-ui, sans-serif;
+    --mono: 'Geist Mono', ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--cream); color: var(--ink); font-family: var(--sans); font-size: 18px; line-height: 1.55; }
+  section { padding: clamp(32px, 6vw, 96px) clamp(16px, 5vw, 80px); }
+  .label { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--grey-on-light); margin-bottom: 20px; display: flex; gap: 16px; flex-wrap: wrap; }
+  .on-dark .label, .on-violet .label, .on-lime .label { color: inherit; }
+  .status { background: var(--lime); color: var(--ink); padding: 2px 8px; }
+  .on-dark { background: var(--ink); color: var(--cream); }
+  .on-dark .label { color: var(--grey-on-dark); }
+  .on-violet { background: var(--violet); color: var(--ink); }
+  .on-lime { background: var(--lime); color: var(--ink); }
+  .grid { display: grid; gap: 24px 32px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .display { font-size: clamp(56px, 11vw, 176px); line-height: .92; letter-spacing: -0.045em; font-weight: 700; }
+  .w { font-size: clamp(36px, 5vw, 72px); line-height: 1; letter-spacing: -0.03em; }
+  .row { display: flex; align-items: baseline; gap: 24px; border-top: 1px solid currentColor; padding-block: 12px; flex-wrap: wrap; }
+  .row .meta { font-family: var(--mono); font-size: 12px; min-width: 140px; }
+  .mono { font-family: var(--mono); }
+  .chars { font-size: clamp(28px, 4vw, 48px); line-height: 1.25; letter-spacing: -0.01em; word-break: break-all; }
+  .prose { max-width: 62ch; }
+  .prose p + p { margin-top: 1em; }
+  .marks { display: flex; align-items: end; gap: clamp(24px, 5vw, 80px); flex-wrap: wrap; }
+  .marks svg { display: block; height: auto; }
+  .iso { width: clamp(80px, 12vw, 160px); }
+  .word { width: clamp(200px, 36vw, 520px); }
+  .tnum { font-variant-numeric: tabular-nums; }
+  .pnum { font-variant-numeric: proportional-nums; }
+  .note { font-family: var(--mono); font-size: 13px; line-height: 1.6; }
+</style>
+</head>
+<body>
+
+<section>
+  <p class="label"><span>Verk · Brand Lock v2 · docs/21 §6</span><span class="status">Candidata — aprobación pendiente</span></p>
+  <p class="display">Construimos sistemas. No sitios.</p>
+</section>
+
+<section>
+  <p class="label">Marcas oficiales (lab/brand · currentColor)</p>
+  <div class="marks">
+    <span class="iso" data-svg="../brand/isotipo.svg" style="color: var(--violet)"></span>
+    <span class="word" data-svg="../brand/wordmark.svg"></span>
+  </div>
+</section>
+
+<section>
+  <p class="label">Eje wght 400–700 · wdth 100</p>
+  <div class="row" style="font-weight:400"><span class="meta">400</span><span class="w">Infraestructura digital</span></div>
+  <div class="row" style="font-weight:500"><span class="meta">500</span><span class="w">Infraestructura digital</span></div>
+  <div class="row" style="font-weight:600"><span class="meta">600</span><span class="w">Infraestructura digital</span></div>
+  <div class="row" style="font-weight:700"><span class="meta">700 (máximo)</span><span class="w">Infraestructura digital</span></div>
+</section>
+
+<section class="on-dark">
+  <p class="label">Eje wdth 75–100 · wght 700</p>
+  <div class="row" style="font-weight:700;font-stretch:75%"><span class="meta">wdth 75</span><span class="w">Sistemas que operan solos</span></div>
+  <div class="row" style="font-weight:700;font-stretch:85%"><span class="meta">wdth 85</span><span class="w">Sistemas que operan solos</span></div>
+  <div class="row" style="font-weight:700;font-stretch:100%"><span class="meta">wdth 100</span><span class="w">Sistemas que operan solos</span></div>
+  <div class="row" style="font-weight:600;font-stretch:75%;font-style:italic"><span class="meta">600 itálica wdth 75</span><span class="w">La obra como tensión</span></div>
+</section>
+
+<section>
+  <p class="label">Caracteres del español</p>
+  <p class="chars">áéíóú ÁÉÍÓÚ ñÑ üÜ ¿? ¡! «» “” ‘’ — – · € $ % # @ &amp;</p>
+  <p class="chars mono" style="font-size:clamp(20px,2.6vw,32px)">áéíóú ÁÉÍÓÚ ñÑ ¿? ¡! — 0123456789 → ← ↓ ↑</p>
+  <p class="note" style="margin-top:16px">Nota: Instrument Sans no incluye → ← (sí ↓ ↑). Las flechas se dibujan en SVG o en Geist Mono.</p>
+</section>
+
+<section class="on-violet">
+  <p class="label">Superficie violet · texto ink (4.56:1 AA)</p>
+  <div class="grid">
+    <div class="prose">
+      <p style="font-size:clamp(28px,3.4vw,44px);line-height:1.05;letter-spacing:-0.025em;font-weight:600">De la primera visita al cliente que paga: sin seguimiento manual, sin leads perdidos, sin plantillas.</p>
+    </div>
+    <div class="prose">
+      <p>Cada tarea que se repite puede automatizarse. Construimos los flujos que ejecutan seguimientos, confirmaciones y recordatorios sin intervención.</p>
+      <p class="mono" style="font-size:14px">IA EN PRODUCCIÓN · OPERATIVO · 06:00 DIARIO</p>
+    </div>
+  </div>
+</section>
+
+<section class="on-lime">
+  <p class="label">Superficie lime · texto ink (13.68:1 AAA)</p>
+  <p style="font-size:clamp(40px,7vw,104px);line-height:.95;letter-spacing:-0.04em;font-weight:700;font-stretch:80%">Ya viste cómo pensamos.</p>
+</section>
+
+<section>
+  <p class="label">Texto corrido · 400 / 18 px / 1.55</p>
+  <div class="grid">
+    <div class="prose">
+      <p>Verk construye los sistemas digitales que conectan tu presencia en línea con tu operación real: sitios, automatizaciones, integraciones de CRM y herramientas con IA. Antes de diseñar, preguntamos. ¿Dónde se pierden los clientes? ¿Qué tarea se repite más?</p>
+      <p style="color:var(--grey-on-light)">Texto secundario sobre cream con #5C5C5C (5.77:1). El gris histórico #8C8C8C no pasa AA sobre cream (2.90:1).</p>
+    </div>
+    <div class="note">
+      <p class="tnum">tnum  1.234.567  2026-11-03  98/100</p>
+      <p class="pnum">pnum  1.234.567  2026-11-03  98/100</p>
+      <p style="margin-top:12px">Geist Mono 400 — Presentation → Logic → Processing → Storage</p>
+      <p style="font-weight:500">Geist Mono 500 — Cola de trabajos, reintentos, 700+ pruebas</p>
+    </div>
+  </div>
+</section>
+
+<script type="module">
+  // Lab-only: inline the brand SVGs so currentColor works.
+  for (const el of document.querySelectorAll('[data-svg]')) {
+    el.innerHTML = await (await fetch(el.dataset.svg)).text();
+  }
+</script>
+</body>
+</html>

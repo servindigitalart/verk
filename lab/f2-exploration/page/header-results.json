@@ -1,0 +1,821 @@
+{
+  "fecha": "2026-11-04T22:30:41.121Z",
+  "metodo": "ver cabecera del script",
+  "resultados": {
+    "escritorio 1440×900 · geo · fade (propuesta)": {
+      "continuo": {
+        "frames": 456,
+        "frames_mal_logica": 2,
+        "frames_mal_pintado": 28,
+        "peor_racha_ms": 133,
+        "peor_racha": {
+          "y": 4752,
+          "verdad": "lime",
+          "logica": "claro",
+          "frames": 8
+        },
+        "cambios_variante": 4,
+        "cambios_reales": 4
+      },
+      "rápido": {
+        "frames": 80,
+        "frames_mal_logica": 0,
+        "frames_mal_pintado": 28,
+        "peor_racha_ms": 117,
+        "peor_racha": {
+          "y": 4760,
+          "verdad": "lime",
+          "logica": "lime",
+          "frames": 7
+        },
+        "cambios_variante": 4,
+        "cambios_reales": 4
+      },
+      "saltos": {
+        "frames": 219,
+        "frames_mal_logica": 0,
+        "frames_mal_pintado": 98,
+        "peor_racha_ms": 117,
+        "peor_racha": {
+          "y": 2560,
+          "verdad": "oscuro",
+          "logica": "oscuro",
+          "frames": 7
+        },
+        "cambios_variante": 14,
+        "cambios_reales": 14
+      },
+      "rueda": {
+        "frames": 81,
+        "frames_mal_logica": 0,
+        "frames_mal_pintado": 15,
+        "peor_racha_ms": 133,
+        "peor_racha": {
+          "y": 2800,
+          "verdad": "claro",
+          "logica": "claro",
+          "frames": 8
+        },
+        "cambios_variante": 2,
+        "cambios_reales": 2
+      },
+      "sección de 40 px": {
+        "frames": 400,
+        "frames_mal_logica": 1,
+        "frames_mal_pintado": 24,
+        "peor_racha_ms": 167,
+        "peor_racha": {
+          "y": 4752,
+          "verdad": "lime",
+          "logica": "claro",
+          "frames": 10
+        },
+        "cambios_variante": 4,
+        "cambios_reales": 4
+      },
+      "cambio de alto (barra del navegador)": {
+        "frames": 56,
+        "frames_mal_logica": 0,
+        "frames_mal_pintado": 0,
+        "peor_racha_ms": 0,
+        "peor_racha": null,
+        "cambios_variante": 0,
+        "cambios_reales": 0
+      },
+      "carga en #sistemas": {
+        "frames": 72,
+        "frames_mal_logica": 0,
+        "frames_mal_pintado": 0,
+        "peor_racha_ms": 0,
+        "peor_racha": null,
+        "cambios_variante": 0,
+        "cambios_reales": 0
+      }
+    },
+    "escritorio 1440×900 · geo · wipe": {
+      "continuo": {
+        "frames": 456,
+        "frames_mal_logica": 2,
+        "frames_mal_pintado": 2,
+        "peor_racha_ms": 17,
+        "peor_racha": {
+          "y": 4752,
+          "verdad": "lime",
+          "logica": "claro",
+          "frames": 1
+        },
+        "cambios_variante": 4,
+        "cambios_reales": 4
+      },
+      "rápido": {
+        "frames": 80,
+        "frames_mal_logica": 0,
+        "frames_mal_pintado": 0,
+        "peor_racha_ms": 0,
+        "peor_racha": null,
+        "cambios_variante": 4,
+        "cambios_reales": 4
+      },
+      "saltos": {
+        "frames": 219,
+        "frames_mal_logica": 0,
+        "frames_mal_pintado": 0,
+        "peor_racha_ms": 0,
+        "peor_racha": null,
+        "cambios_variante": 14,
+        "cambios_reales": 14
+      },
+      "rueda": {
+        "frames": 80,
+        "frames_mal_logica": 0,
+        "frames_mal_pintado": 0,
+        "peor_racha_ms": 0,
+        "peor_racha": null,
+        "cambios_variante": 2,
+        "cambios_reales": 2
+      },
+      "sección de 40 px": {
+        "frames": 400,
+        "frames_mal_logica": 3,
+        "frames_mal_pintado": 3,
+        "peor_racha_ms": 50,
+        "peor_racha": {
+          "y": 4752,
+          "verdad": "lime",
+          "logica": "claro",
+          "frames": 3
+        },
+        "cambios_variante": 4,
+        "cambios_reales": 4
+      },
+      "cambio de alto (barra del navegador)": {
+        "frames": 56,
+        "frames_mal_logica": 0,
+        "frames_mal_pintado": 0,
+        "peor_racha_ms": 0,
+        "peor_racha": null,
+        "cambios_variante": 0,
+        "cambios_reales": 0
+      },
+      "carga en #sistemas": {
+        "frames": 72,
+        "frames_mal_logica": 0,
+        "frames_mal_pintado": 0,
+        "peor_racha_ms": 0,
+        "peor_racha": null,
+        "cambios_variante": 0,
+        "cambios_reales": 0
+      }
+    },
+    "escritorio 1440×900 · io-mid (producción)": {
+      "continuo": {
+        "frames": 456,
+        "frames_mal_logica": 183,
+        "frames_mal_pintado": 204,
+        "peor_racha_ms": 2950,
+        "peor_racha": {
+          "y": 2616,
+          "verdad": "claro",
+          "logica": "oscuro",
+          "frames": 177
+        },
+        "cambios_variante": 3,
+        "cambios_reales": 4
+      },
+      "rápido": {
+        "frames": 80,
+        "frames_mal_logica": 42,
+        "frames_mal_pintado": 42,
+        "peor_racha_ms": 700,
+        "peor_racha": {
+          "y": 2660,
+          "verdad": "claro",
+          "logica": "oscuro",
+          "frames": 42
+        },
+        "cambios_variante": 0,
+        "cambios_reales": 4
+      },
+      "saltos": {
+        "frames": 220,
+        "frames_mal_logica": 143,
+        "frames_mal_pintado": 143,
+        "peor_racha_ms": 850,
+        "peor_racha": {
+          "y": 4115,
+          "verdad": "claro",
+          "logica": "oscuro",
+          "frames": 51
+        },
+        "cambios_variante": 0,
+        "cambios_reales": 14
+      },
+      "rueda": {
+        "frames": 74,
+        "frames_mal_logica": 56,
+        "frames_mal_pintado": 56,
+        "peor_racha_ms": 933,
+        "peor_racha": {
+          "y": 2800,
+          "verdad": "claro",
+          "logica": "oscuro",
+          "frames": 56,
+          "hasta_el_final": true
+        },
+        "cambios_variante": 0,
+        "cambios_reales": 2
+      },
+      "sección de 40 px": {
+        "frames": 400,
+        "frames_mal_logica": 165,
+        "frames_mal_pintado": 185,
+        "peor_racha_ms": 2633,
+        "peor_racha": {
+          "y": 2616,
+          "verdad": "claro",
+          "logica": "oscuro",
+          "frames": 158
+        },
+        "cambios_variante": 2,
+        "cambios_reales": 4
+      },
+      "cambio de alto (barra del navegador)": {
+        "frames": 55,
+        "frames_mal_logica": 0,
+        "frames_mal_pintado": 0,
+        "peor_racha_ms": 0,
+        "peor_racha": null,
+        "cambios_variante": 0,
+        "cambios_reales": 0
+      },
+      "carga en #sistemas": {
+        "frames": 72,
+        "frames_mal_logica": 72,
+        "frames_mal_pintado": 72,
+        "peor_racha_ms": 1200,
+        "peor_racha": {
+          "y": 2644,
+          "verdad": "claro",
+          "logica": "oscuro",
+          "frames": 72,
+          "hasta_el_final": true
+        },
+        "cambios_variante": 0,
+        "cambios_reales": 0
+      }
+    },
+    "escritorio 1440×900 · io-mid sin retención": {
+      "continuo": {
+        "frames": 456,
+        "frames_mal_logica": 101,
+        "frames_mal_pintado": 128,
+        "peor_racha_ms": 700,
+        "peor_racha": {
+          "y": 5112,
+          "verdad": "lime",
+          "logica": "claro",
+          "frames": 42
+        },
+        "cambios_variante": 6,
+        "cambios_reales": 4
+      },
+      "rápido": {
+        "frames": 80,
+        "frames_mal_logica": 17,
+        "frames_mal_pintado": 47,
+        "peor_racha_ms": 417,
+        "peor_racha": {
+          "y": 4620,
+          "verdad": "claro",
+          "logica": "lime",
+          "frames": 25
+        },
+        "cambios_variante": 6,
+        "cambios_reales": 4
+      },
+      "saltos": {
+        "frames": 220,
+        "frames_mal_logica": 37,
+        "frames_mal_pintado": 139,
+        "peor_racha_ms": 1017,
+        "peor_racha": {
+          "y": 295,
+          "verdad": "oscuro",
+          "logica": "claro",
+          "frames": 61
+        },
+        "cambios_variante": 13,
+        "cambios_reales": 14
+      },
+      "rueda": {
+        "frames": 86,
+        "frames_mal_logica": 48,
+        "frames_mal_pintado": 58,
+        "peor_racha_ms": 817,
+        "peor_racha": {
+          "y": 4400,
+          "verdad": "claro",
+          "logica": "lime",
+          "frames": 49,
+          "hasta_el_final": true
+        },
+        "cambios_variante": 3,
+        "cambios_reales": 2
+      },
+      "sección de 40 px": {
+        "frames": 400,
+        "frames_mal_logica": 42,
+        "frames_mal_pintado": 61,
+        "peor_racha_ms": 450,
+        "peor_racha": {
+          "y": 2595,
+          "verdad": "oscuro",
+          "logica": "claro",
+          "frames": 27
+        },
+        "cambios_variante": 6,
+        "cambios_reales": 4
+      },
+      "cambio de alto (barra del navegador)": {
+        "frames": 56,
+        "frames_mal_logica": 0,
+        "frames_mal_pintado": 0,
+        "peor_racha_ms": 0,
+        "peor_racha": null,
+        "cambios_variante": 0,
+        "cambios_reales": 0
+      },
+      "carga en #sistemas": {
+        "frames": 73,
+        "frames_mal_logica": 0,
+        "frames_mal_pintado": 0,
+        "peor_racha_ms": 0,
+        "peor_racha": null,
+        "cambios_variante": 0,
+        "cambios_reales": 0
+      }
+    },
+    "escritorio 1440×900 · io-band (F1)": {
+      "continuo": {
+        "frames": 456,
+        "frames_mal_logica": 2,
+        "frames_mal_pintado": 40,
+        "peor_racha_ms": 183,
+        "peor_racha": {
+          "y": 4752,
+          "verdad": "lime",
+          "logica": "claro",
+          "frames": 11
+        },
+        "cambios_variante": 4,
+        "cambios_reales": 4
+      },
+      "rápido": {
+        "frames": 80,
+        "frames_mal_logica": 0,
+        "frames_mal_pintado": 40,
+        "peor_racha_ms": 167,
+        "peor_racha": {
+          "y": 2532,
+          "verdad": "oscuro",
+          "logica": "oscuro",
+          "frames": 10
+        },
+        "cambios_variante": 4,
+        "cambios_reales": 4
+      },
+      "saltos": {
+        "frames": 220,
+        "frames_mal_logica": 14,
+        "frames_mal_pintado": 134,
+        "peor_racha_ms": 1033,
+        "peor_racha": {
+          "y": 295,
+          "verdad": "oscuro",
+          "logica": "claro",
+          "frames": 62
+        },
+        "cambios_variante": 14,
+        "cambios_reales": 14
+      },
+      "rueda": {
+        "frames": 84,
+        "frames_mal_logica": 2,
+        "frames_mal_pintado": 22,
+        "peor_racha_ms": 183,
+        "peor_racha": {
+          "y": 2800,
+          "verdad": "claro",
+          "logica": "oscuro",
+          "frames": 11
+        },
+        "cambios_variante": 2,
+        "cambios_reales": 2
+      },
+      "sección de 40 px": {
+        "frames": 400,
+        "frames_mal_logica": 2,
+        "frames_mal_pintado": 29,
+        "peor_racha_ms": 167,
+        "peor_racha": {
+          "y": 2616,
+          "verdad": "claro",
+          "logica": "claro",
+          "frames": 10
+        },
+        "cambios_variante": 4,
+        "cambios_reales": 4
+      },
+      "cambio de alto (barra del navegador)": {
+        "frames": 56,
+        "frames_mal_logica": 0,
+        "frames_mal_pintado": 0,
+        "peor_racha_ms": 0,
+        "peor_racha": null,
+        "cambios_variante": 0,
+        "cambios_reales": 0
+      },
+      "carga en #sistemas": {
+        "frames": 72,
+        "frames_mal_logica": 0,
+        "frames_mal_pintado": 0,
+        "peor_racha_ms": 0,
+        "peor_racha": null,
+        "cambios_variante": 0,
+        "cambios_reales": 0
+      }
+    },
+    "móvil 390×844 · CPU ×4 · geo · fade (propuesta)": {
+      "continuo": {
+        "frames": 226,
+        "frames_mal_logica": 0,
+        "frames_mal_pintado": 14,
+        "peor_racha_ms": 117,
+        "peor_racha": {
+          "y": 2748,
+          "verdad": "oscuro",
+          "logica": "oscuro",
+          "frames": 7
+        },
+        "cambios_variante": 3,
+        "cambios_reales": 3
+      },
+      "rápido": {
+        "frames": 38,
+        "frames_mal_logica": 1,
+        "frames_mal_pintado": 15,
+        "peor_racha_ms": 133,
+        "peor_racha": {
+          "y": 5084,
+          "verdad": "claro",
+          "logica": "lime",
+          "frames": 8
+        },
+        "cambios_variante": 3,
+        "cambios_reales": 2
+      },
+      "saltos": {
+        "frames": 100,
+        "frames_mal_logica": 0,
+        "frames_mal_pintado": 39,
+        "peor_racha_ms": 117,
+        "peor_racha": {
+          "y": 659,
+          "verdad": "oscuro",
+          "logica": "oscuro",
+          "frames": 7
+        },
+        "cambios_variante": 8,
+        "cambios_reales": 8
+      },
+      "sección de 40 px": {
+        "frames": 203,
+        "frames_mal_logica": 0,
+        "frames_mal_pintado": 7,
+        "peor_racha_ms": 117,
+        "peor_racha": {
+          "y": 2749,
+          "verdad": "oscuro",
+          "logica": "oscuro",
+          "frames": 7
+        },
+        "cambios_variante": 2,
+        "cambios_reales": 2
+      },
+      "cambio de alto (barra del navegador)": {
+        "frames": 19,
+        "frames_mal_logica": 0,
+        "frames_mal_pintado": 0,
+        "peor_racha_ms": 0,
+        "peor_racha": null,
+        "cambios_variante": 0,
+        "cambios_reales": 0
+      },
+      "carga en #sistemas": {
+        "frames": 73,
+        "frames_mal_logica": 0,
+        "frames_mal_pintado": 0,
+        "peor_racha_ms": 0,
+        "peor_racha": null,
+        "cambios_variante": 0,
+        "cambios_reales": 0
+      }
+    },
+    "móvil 390×844 · CPU ×4 · geo · wipe": {
+      "continuo": {
+        "frames": 226,
+        "frames_mal_logica": 0,
+        "frames_mal_pintado": 0,
+        "peor_racha_ms": 0,
+        "peor_racha": null,
+        "cambios_variante": 3,
+        "cambios_reales": 3
+      },
+      "rápido": {
+        "frames": 38,
+        "frames_mal_logica": 1,
+        "frames_mal_pintado": 1,
+        "peor_racha_ms": 17,
+        "peor_racha": {
+          "y": 5084,
+          "verdad": "claro",
+          "logica": "lime",
+          "frames": 1
+        },
+        "cambios_variante": 3,
+        "cambios_reales": 2
+      },
+      "saltos": {
+        "frames": 100,
+        "frames_mal_logica": 0,
+        "frames_mal_pintado": 0,
+        "peor_racha_ms": 0,
+        "peor_racha": null,
+        "cambios_variante": 8,
+        "cambios_reales": 8
+      },
+      "sección de 40 px": {
+        "frames": 203,
+        "frames_mal_logica": 0,
+        "frames_mal_pintado": 0,
+        "peor_racha_ms": 0,
+        "peor_racha": null,
+        "cambios_variante": 2,
+        "cambios_reales": 2
+      },
+      "cambio de alto (barra del navegador)": {
+        "frames": 18,
+        "frames_mal_logica": 0,
+        "frames_mal_pintado": 0,
+        "peor_racha_ms": 0,
+        "peor_racha": null,
+        "cambios_variante": 0,
+        "cambios_reales": 0
+      },
+      "carga en #sistemas": {
+        "frames": 72,
+        "frames_mal_logica": 0,
+        "frames_mal_pintado": 0,
+        "peor_racha_ms": 0,
+        "peor_racha": null,
+        "cambios_variante": 0,
+        "cambios_reales": 0
+      }
+    },
+    "móvil 390×844 · CPU ×4 · io-mid (producción)": {
+      "continuo": {
+        "frames": 226,
+        "frames_mal_logica": 49,
+        "frames_mal_pintado": 59,
+        "peor_racha_ms": 550,
+        "peor_racha": {
+          "y": 5076,
+          "verdad": "claro",
+          "logica": "oscuro",
+          "frames": 33
+        },
+        "cambios_variante": 2,
+        "cambios_reales": 3
+      },
+      "rápido": {
+        "frames": 38,
+        "frames_mal_logica": 17,
+        "frames_mal_pintado": 17,
+        "peor_racha_ms": 283,
+        "peor_racha": {
+          "y": 5084,
+          "verdad": "claro",
+          "logica": "oscuro",
+          "frames": 17
+        },
+        "cambios_variante": 0,
+        "cambios_reales": 2
+      },
+      "saltos": {
+        "frames": 102,
+        "frames_mal_logica": 37,
+        "frames_mal_pintado": 37,
+        "peor_racha_ms": 567,
+        "peor_racha": {
+          "y": 2912,
+          "verdad": "claro",
+          "logica": "oscuro",
+          "frames": 16
+        },
+        "cambios_variante": 0,
+        "cambios_reales": 8
+      },
+      "sección de 40 px": {
+        "frames": 203,
+        "frames_mal_logica": 72,
+        "frames_mal_pintado": 92,
+        "peor_racha_ms": 1100,
+        "peor_racha": {
+          "y": 4765,
+          "verdad": "claro",
+          "logica": "oscuro",
+          "frames": 66
+        },
+        "cambios_variante": 2,
+        "cambios_reales": 2
+      },
+      "cambio de alto (barra del navegador)": {
+        "frames": 18,
+        "frames_mal_logica": 0,
+        "frames_mal_pintado": 0,
+        "peor_racha_ms": 0,
+        "peor_racha": null,
+        "cambios_variante": 0,
+        "cambios_reales": 0
+      },
+      "carga en #sistemas": {
+        "frames": 73,
+        "frames_mal_logica": 73,
+        "frames_mal_pintado": 73,
+        "peor_racha_ms": 1217,
+        "peor_racha": {
+          "y": 2803,
+          "verdad": "claro",
+          "logica": "oscuro",
+          "frames": 73,
+          "hasta_el_final": true
+        },
+        "cambios_variante": 0,
+        "cambios_reales": 0
+      }
+    },
+    "móvil 390×844 · CPU ×4 · io-mid sin retención": {
+      "continuo": {
+        "frames": 227,
+        "frames_mal_logica": 34,
+        "frames_mal_pintado": 62,
+        "peor_racha_ms": 600,
+        "peor_racha": {
+          "y": 5316,
+          "verdad": "lime",
+          "logica": "claro",
+          "frames": 36
+        },
+        "cambios_variante": 4,
+        "cambios_reales": 3
+      },
+      "rápido": {
+        "frames": 38,
+        "frames_mal_logica": 6,
+        "frames_mal_pintado": 25,
+        "peor_racha_ms": 217,
+        "peor_racha": {
+          "y": 2704,
+          "verdad": "oscuro",
+          "logica": "claro",
+          "frames": 13
+        },
+        "cambios_variante": 3,
+        "cambios_reales": 2
+      },
+      "saltos": {
+        "frames": 101,
+        "frames_mal_logica": 11,
+        "frames_mal_pintado": 53,
+        "peor_racha_ms": 850,
+        "peor_racha": {
+          "y": 289,
+          "verdad": "oscuro",
+          "logica": "claro",
+          "frames": 33,
+          "hasta_el_final": true
+        },
+        "cambios_variante": 8,
+        "cambios_reales": 8
+      },
+      "sección de 40 px": {
+        "frames": 203,
+        "frames_mal_logica": 17,
+        "frames_mal_pintado": 30,
+        "peor_racha_ms": 433,
+        "peor_racha": {
+          "y": 2749,
+          "verdad": "oscuro",
+          "logica": "claro",
+          "frames": 26
+        },
+        "cambios_variante": 4,
+        "cambios_reales": 2
+      },
+      "cambio de alto (barra del navegador)": {
+        "frames": 17,
+        "frames_mal_logica": 0,
+        "frames_mal_pintado": 0,
+        "peor_racha_ms": 0,
+        "peor_racha": null,
+        "cambios_variante": 0,
+        "cambios_reales": 0
+      },
+      "carga en #sistemas": {
+        "frames": 72,
+        "frames_mal_logica": 0,
+        "frames_mal_pintado": 0,
+        "peor_racha_ms": 0,
+        "peor_racha": null,
+        "cambios_variante": 0,
+        "cambios_reales": 0
+      }
+    },
+    "móvil 390×844 · CPU ×4 · io-band (F1)": {
+      "continuo": {
+        "frames": 226,
+        "frames_mal_logica": 1,
+        "frames_mal_pintado": 19,
+        "peor_racha_ms": 167,
+        "peor_racha": {
+          "y": 5076,
+          "verdad": "claro",
+          "logica": "claro",
+          "frames": 10
+        },
+        "cambios_variante": 3,
+        "cambios_reales": 3
+      },
+      "rápido": {
+        "frames": 38,
+        "frames_mal_logica": 0,
+        "frames_mal_pintado": 18,
+        "peor_racha_ms": 167,
+        "peor_racha": {
+          "y": 2704,
+          "verdad": "oscuro",
+          "logica": "oscuro",
+          "frames": 10
+        },
+        "cambios_variante": 2,
+        "cambios_reales": 2
+      },
+      "saltos": {
+        "frames": 103,
+        "frames_mal_logica": 3,
+        "frames_mal_pintado": 55,
+        "peor_racha_ms": 650,
+        "peor_racha": {
+          "y": 289,
+          "verdad": "oscuro",
+          "logica": "claro",
+          "frames": 18
+        },
+        "cambios_variante": 8,
+        "cambios_reales": 8
+      },
+      "sección de 40 px": {
+        "frames": 203,
+        "frames_mal_logica": 1,
+        "frames_mal_pintado": 9,
+        "peor_racha_ms": 150,
+        "peor_racha": {
+          "y": 2749,
+          "verdad": "oscuro",
+          "logica": "oscuro",
+          "frames": 9
+        },
+        "cambios_variante": 2,
+        "cambios_reales": 2
+      },
+      "cambio de alto (barra del navegador)": {
+        "frames": 18,
+        "frames_mal_logica": 0,
+        "frames_mal_pintado": 0,
+        "peor_racha_ms": 0,
+        "peor_racha": null,
+        "cambios_variante": 0,
+        "cambios_reales": 0
+      },
+      "carga en #sistemas": {
+        "frames": 73,
+        "frames_mal_logica": 0,
+        "frames_mal_pintado": 0,
+        "peor_racha_ms": 0,
+        "peor_racha": null,
+        "cambios_variante": 0,
+        "cambios_reales": 0
+      }
+    }
+  }
+}

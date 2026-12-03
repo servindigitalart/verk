@@ -1,0 +1,11 @@
+{
+  "comprobado": "2026-11-04",
+  "metodo": "curl -sS -L -D - (una petición por sitio, sin cookies); se leen X-Frame-Options y Content-Security-Policy (frame-ancestors) de la respuesta final",
+  "sites": {
+    "https://sonoro-six.vercel.app/": { "embeddable": true, "header": "sin X-Frame-Options ni CSP frame-ancestors" },
+    "https://prisma-site-eight.vercel.app/": { "embeddable": false, "header": "X-Frame-Options: DENY" },
+    "https://cleansolaraus.com/": { "embeddable": false, "header": "X-Frame-Options: SAMEORIGIN" },
+    "https://losfibos.com/": { "embeddable": true, "header": "sin X-Frame-Options ni CSP frame-ancestors", "hold": "Contenido pendiente de aprobación: no se embebe ni se captura" },
+    "https://waterlu.com.mx/": { "embeddable": false, "header": "X-Frame-Options: DENY" }
+  }
+}

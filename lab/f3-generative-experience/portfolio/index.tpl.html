@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es" data-p="index">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>F3.2 · Sistemas · portfolio</title>
+<!-- ?p=index (propuesta 1) · ?p=collection (propuesta 2). Ambas se renderizan en el HTML; sin JS se ve la 1. -->
+<script>{const p=new URLSearchParams(location.search).get('p');if(p==='collection')document.documentElement.dataset.p=p;document.documentElement.classList.add('js')}</script>
+<link rel="stylesheet" href="../../f2-exploration/shared/base.css">
+<link rel="stylesheet" href="../core/header.css">
+<link rel="stylesheet" href="./portfolio.css">
+<style>
+  [data-p="index"] [data-pf="collection"], [data-p="collection"] [data-pf="index"] { display: none; }
+  .intro { padding-block: 120px 40px; } .intro h1 { font: 700 clamp(40px, 6vw, 88px)/.95 var(--text); letter-spacing: -.045em; }
+  .switch a { margin-right: 14px; } .switch a[aria-current] { font-weight: 700; }
+</style>
+</head>
+<body>
+{{HEADER}}
+<main class="page-grid">
+  <section class="intro" id="top" data-surface="cream" aria-labelledby="t-intro">
+    <p class="label muted">F3.2 · laboratorio</p>
+    <h1 id="t-intro">Sistemas como colección.</h1>
+    <p class="switch"><a href="?p=index">Propuesta 1 · índice</a><a href="?p=collection">Propuesta 2 · colección</a><a href="../">← F3</a></p>
+  </section>
+  <section id="sistemas" data-surface="ink" aria-labelledby="t-sys">
+{{PF_INDEX}}
+{{PF_COLLECTION}}
+  </section>
+  <section id="contacto" data-surface="lime" style="padding-block: 96px" aria-label="Fin">
+    <p class="label">05 · Contacto</p>
+  </section>
+</main>
+{{PF_DATA}}
+<script type="module">
+  const r = document.documentElement;
+  document.querySelectorAll('.switch a').forEach((a) => { if (a.search.includes(r.dataset.p)) a.setAttribute('aria-current', 'page'); });
+  // el título de la propuesta no visible no debe duplicar ids
+  document.querySelectorAll(`[data-pf]:not([data-pf="${r.dataset.p}"]) [id]`).forEach((n) => n.removeAttribute('id'));
+  import('../../f2-exploration/shared/fonts.js');
+  const { initHeader } = await import('../dist/header.js'); initHeader({ indicator: 'route-mark' });
+  const { initPortfolio } = await import('../dist/portfolio.js'); initPortfolio(document);
+</script>
+</body>
+</html>

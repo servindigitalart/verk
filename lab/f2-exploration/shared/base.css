@@ -1,0 +1,93 @@
+/* F2 · base compartida (lab, fuera del bundle). Tokens: doc 21 §7–8 · Retícula: doc 22 §7.2.
+   TIPOGRAFÍA — Neue Haas Grotesk con local(): usa SOLO las copias de escritorio instaladas en este Mac
+   (~/Library/Fonts, licencia Linotype de escritorio). No se copia, convierte ni sirve ningún archivo.
+   En otro equipo no hay NHG: se ve el respaldo y la página lo avisa (shared/fonts.js).
+   Instalado: Display Pro 15 UltTh · 25 Th · 55 Roman — Text Pro 55 Roman · 65 Medium · 75 Bold.
+   NO instalado: Display 65 / 75 / 95 (ni ninguna otra). Los pesos fuertes usan el corte Text. */
+
+@font-face { font-family: 'NHG Display'; font-weight: 250; src: local('NHaasGroteskDSPro-15UltTh'), local('Neue Haas Grotesk Display Pro 15 Ultra Thin'); }
+@font-face { font-family: 'NHG Display'; font-weight: 300; src: local('NHaasGroteskDSPro-25Th'), local('Neue Haas Grotesk Display Pro 25 Thin'); }
+@font-face { font-family: 'NHG Display'; font-weight: 450; src: local('NHaasGroteskDSPro-55Rg'), local('Neue Haas Grotesk Display Pro 55 Roman'); }
+@font-face { font-family: 'NHG Text'; font-weight: 400; src: local('NHaasGroteskTXPro-55Rg'), local('Neue Haas Grotesk Text Pro 55 Roman'); }
+@font-face { font-family: 'NHG Text'; font-weight: 500; src: local('NHaasGroteskTXPro-65Md'), local('Neue Haas Grotesk Text Pro 65 Medium'); }
+@font-face { font-family: 'NHG Text'; font-weight: 700; src: local('NHaasGroteskTXPro-75Bd'), local('Neue Haas Grotesk Text Pro 75 Bold'); }
+
+@font-face { font-family: 'Geist Mono'; font-weight: 400; font-display: swap; src: url('/node_modules/@fontsource/geist-mono/files/geist-mono-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Geist Mono'; font-weight: 500; font-display: swap; src: url('/node_modules/@fontsource/geist-mono/files/geist-mono-latin-500-normal.woff2') format('woff2'); }
+
+:root {
+  --ink: #0F0F0F; --cream: #F0EEE9; --violet: #6B6AF4; --lime: #BFEA00;
+  --dark-elevated: #1A1A1A; --cream-warm: #E6E1D5;
+  --fg-2-light: #5C5C5C; --fg-2-dark: #8C8C8C; --on-lime-2: #404040;
+  /* Respaldo explícito (Helvetica Neue): solo si NHG no está instalada; fonts.js lo avisa en pantalla */
+  --display: 'NHG Display', 'Helvetica Neue', Arial, sans-serif;
+  --text: 'NHG Text', 'Helvetica Neue', Arial, sans-serif;
+  --mono: 'Geist Mono', ui-monospace, monospace;
+  --ease-ui: cubic-bezier(.23, 1, .32, 1);
+  --ease-expo: cubic-bezier(.16, 1, .3, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--cream); color: var(--ink);
+  font-family: var(--text); font-size: clamp(16px, 1.1vw + 12px, 18px); line-height: 1.55;
+  overflow-x: clip; font-kerning: normal;
+}
+h1, h2, h3, p, ol, ul, figure { margin: 0; }
+ol, ul { padding: 0; list-style: none; }
+a { color: inherit; }
+img, svg, canvas { display: block; }
+
+/* ── Superficies (doc 21 §14) ── */
+[data-surface="cream"] { background: var(--cream); color: var(--ink); }
+[data-surface="cream-warm"] { background: var(--cream-warm); color: var(--ink); }
+[data-surface="violet"] { background: var(--violet); color: var(--ink); }
+[data-surface="ink"] { background: var(--ink); color: var(--cream); }
+[data-surface="lime"] { background: var(--lime); color: var(--ink); }
+.muted { color: var(--fg-2-light); }
+[data-surface="ink"] .muted { color: var(--fg-2-dark); }
+[data-surface="violet"] .muted, [data-surface="lime"] .muted { color: var(--ink); }
+
+/* ── Retícula raíz (doc 22 §7.2) ── */
+.page-grid {
+  --max: 1440px; --margin: clamp(16px, 4vw, 64px); --cols: 4; --gutter: 16px;
+  --track-max: calc((var(--max) - (var(--cols) - 1) * var(--gutter)) / var(--cols));
+  --edge: max(0px, var(--margin) - var(--gutter));
+  display: grid; column-gap: var(--gutter);
+  grid-template-columns: [full-start] minmax(var(--edge), 1fr) [content-start] repeat(var(--cols), minmax(0, var(--track-max))) [content-end] minmax(var(--edge), 1fr) [full-end];
+}
+@media (min-width: 768px)  { .page-grid { --cols: 8;  --gutter: clamp(20px, 2.5vw, 24px); } }
+@media (min-width: 1024px) { .page-grid { --cols: 12; --gutter: clamp(24px, 2vw, 32px); } }
+:where(.page-grid) > * { grid-column: content; min-width: 0; }
+:where(.page-grid) > :where(.full, section, footer) { grid-column: full; display: grid; grid-template-columns: subgrid; }
+:where(.page-grid > section, .page-grid > .full, .page-grid > footer) > * { grid-column: content; min-width: 0; }
+
+/* ── Tipos base ── */
+.label { font-family: var(--mono); font-size: clamp(11px, .2vw + 10px, 12px); font-weight: 400; letter-spacing: .04em; text-transform: uppercase; line-height: 1.4; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Pastillas (doc 21 §7 y §12) */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5em;
+  min-height: 44px; padding: 0 22px; border-radius: 999px; border: 1px solid transparent;
+  font: 500 15px/1 var(--text); text-decoration: none; cursor: pointer;
+  transition: transform 120ms ease-out, background-color 200ms var(--ease-ui), color 200ms var(--ease-ui);
+}
+.btn:active { transform: scale(.97); }
+.btn-lime { background: var(--lime); color: var(--ink); }
+.btn-ink { background: var(--ink); color: var(--lime); }
+.btn-ghost { border-color: currentColor; background: transparent; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+[data-surface="ink"] :focus-visible { outline-color: var(--lime); }
+
+/* Notas de laboratorio: fuera de la composición */
+.lab-notes { font: 12px/1.6 var(--mono); background: var(--ink); color: var(--cream); padding: 16px clamp(16px, 4vw, 64px); }
+.lab-notes b { color: var(--lime); font-weight: 500; }
+.lab-notes a { color: var(--cream); }
+.lab-notes a[aria-current] { color: var(--lime); }
+.font-warning { position: fixed; z-index: 100; left: 12px; bottom: 12px; max-width: 360px; padding: 10px 12px; font: 12px/1.4 var(--mono); background: var(--lime); color: var(--ink); border-radius: 8px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
+}

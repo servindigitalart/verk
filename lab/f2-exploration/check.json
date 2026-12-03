@@ -1,0 +1,69 @@
+{
+  "axe": {
+    "/hero/?v=a&d=1": [],
+    "/hero/?v=a&d=2": [],
+    "/hero/?v=a&d=3": [],
+    "/hero/?v=d&d=0": [],
+    "/field/?d=1": [],
+    "/field/?d=2": [],
+    "/field/?d=3": [],
+    "/page/?t=cut": [],
+    "/page/?t=reveal&fx=wipe": []
+  },
+  "scrollX": {
+    "/hero/?v=a&d=1 @390": 0,
+    "/hero/?v=a&d=1 @1024": 0,
+    "/hero/?v=a&d=2 @390": 0,
+    "/hero/?v=a&d=2 @1024": 0,
+    "/hero/?v=a&d=3 @390": 0,
+    "/hero/?v=a&d=3 @1024": 0,
+    "/hero/?v=d&d=0 @390": 0,
+    "/hero/?v=d&d=0 @1024": 0,
+    "/field/?d=1 @390": 0,
+    "/field/?d=1 @1024": 0,
+    "/field/?d=2 @390": 0,
+    "/field/?d=2 @1024": 0,
+    "/field/?d=3 @390": 0,
+    "/field/?d=3 @1024": 0,
+    "/page/?t=cut @390": 0,
+    "/page/?t=cut @1024": 0,
+    "/page/?t=reveal&fx=wipe @390": 0,
+    "/page/?t=reveal&fx=wipe @1024": 0
+  },
+  "lcp": {
+    "hero d1 (campo)": {
+      "entradas": [
+        {
+          "t": 128,
+          "el": "SPAN.l1"
+        }
+      ],
+      "h1": {
+        "opacity": "1",
+        "visibility": "visible",
+        "animacion": "none"
+      }
+    },
+    "hero d2 (campo)": {
+      "entradas": [
+        {
+          "t": 132,
+          "el": "SPAN.l1"
+        }
+      ],
+      "h1": {
+        "opacity": "1",
+        "visibility": "visible",
+        "animacion": "none"
+      }
+    },
+    "hero sin JS": {
+      "entradas": "(sin JS no hay observador)",
+      "h1": {
+        "opacity": "1",
+        "visibility": "visible",
+        "animacion": "none"
+      }
+    }
+  }
+}

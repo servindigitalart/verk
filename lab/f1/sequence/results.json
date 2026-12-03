@@ -1,0 +1,101 @@
+{
+  "metodo": "scroll programático de arriba abajo en 6 s (mismo recorrido en todas), traza devtools.timeline",
+  "datos": {
+    "desktop-1440 · cut": {
+      "frames": 360,
+      "intervalo_ms": {
+        "media": 16.67,
+        "p95": 16.7,
+        "max": 16.8
+      },
+      "framesLentos_mas33ms": 0,
+      "paint": {
+        "eventos": 55,
+        "ms": 8.6,
+        "areaMpx": 5910974161.9
+      },
+      "layout_ms": 4.9,
+      "recalcEstilo_ms": 23.4
+    },
+    "desktop-1440 · clip": {
+      "frames": 360,
+      "intervalo_ms": {
+        "media": 16.67,
+        "p95": 16.8,
+        "max": 16.8
+      },
+      "framesLentos_mas33ms": 0,
+      "paint": {
+        "eventos": 126,
+        "ms": 18.3,
+        "areaMpx": 5910974633
+      },
+      "layout_ms": 5.1,
+      "recalcEstilo_ms": 29.1
+    },
+    "desktop-1440 · transform": {
+      "frames": 360,
+      "intervalo_ms": {
+        "media": 16.67,
+        "p95": 16.7,
+        "max": 16.8
+      },
+      "framesLentos_mas33ms": 0,
+      "paint": {
+        "eventos": 54,
+        "ms": 7.9,
+        "areaMpx": 5910974154.1
+      },
+      "layout_ms": 5.3,
+      "recalcEstilo_ms": 26.4
+    },
+    "mobile-390 · CPU ×4 · cut": {
+      "frames": 360,
+      "intervalo_ms": {
+        "media": 16.67,
+        "p95": 16.7,
+        "max": 16.8
+      },
+      "framesLentos_mas33ms": 0,
+      "paint": {
+        "eventos": 52,
+        "ms": 25.8,
+        "areaMpx": 49.9
+      },
+      "layout_ms": 19.8,
+      "recalcEstilo_ms": 82.8
+    },
+    "mobile-390 · CPU ×4 · clip": {
+      "frames": 360,
+      "intervalo_ms": {
+        "media": 16.67,
+        "p95": 16.8,
+        "max": 16.8
+      },
+      "framesLentos_mas33ms": 0,
+      "paint": {
+        "eventos": 200,
+        "ms": 73.5,
+        "areaMpx": 186.8
+      },
+      "layout_ms": 16.1,
+      "recalcEstilo_ms": 83.8
+    },
+    "mobile-390 · CPU ×4 · transform": {
+      "frames": 360,
+      "intervalo_ms": {
+        "media": 16.67,
+        "p95": 16.8,
+        "max": 16.8
+      },
+      "framesLentos_mas33ms": 0,
+      "paint": {
+        "eventos": 52,
+        "ms": 20.8,
+        "areaMpx": 49.9
+      },
+      "layout_ms": 17.8,
+      "recalcEstilo_ms": 82.7
+    }
+  }
+}

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>F2 · Isolíneas frente a Trama</title>
+<link rel="stylesheet" href="../../f2-exploration/shared/base.css">
+<style>
+  body { background: #1A1A1A; color: var(--cream); }
+  .bar { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 14px clamp(16px, 3vw, 40px); background: var(--ink); border-bottom: 1px solid #333; }
+  .bar h1 { font: 700 20px/1 var(--text); letter-spacing: -.02em; margin-right: auto; }
+  .bar a { color: var(--cream); }
+  button, .seg label { min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--cream); background: transparent; color: var(--cream); font: 500 14px var(--text); cursor: pointer; display: inline-flex; align-items: center; }
+  button.primary { background: var(--lime); color: var(--ink); border-color: var(--lime); }
+  .seg { display: inline-flex; gap: 6px; }
+  .seg input { position: absolute; opacity: 0; }
+  .seg input:checked + label { background: var(--cream); color: var(--ink); }
+  .seg input:focus-visible + label { outline: 2px solid var(--lime); outline-offset: 2px; }
+  .phase { font: 12px/1.4 var(--mono); text-transform: uppercase; letter-spacing: .04em; color: var(--lime); min-width: 30ch; }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 16px clamp(16px, 3vw, 40px); }
+  [data-dev="390"] .duo { grid-template-columns: repeat(2, minmax(0, 390px)); justify-content: center; }
+  .panel h2 { display: flex; justify-content: space-between; align-items: baseline; font: 700 18px/1.2 var(--text); margin-bottom: 8px; }
+  .panel h2 a { font: 12px var(--mono); color: var(--fg-2-dark); }
+  .frame { position: relative; overflow: hidden; aspect-ratio: var(--w) / var(--h); border-radius: 8px; background: #000; }
+  .frame iframe { position: absolute; left: 0; top: 0; width: calc(var(--w) * 1px); height: calc(var(--h) * 1px); border: 0; transform-origin: 0 0; transform: scale(var(--s, .4)); }
+  section.block { padding: 24px clamp(16px, 3vw, 40px) 48px; border-top: 1px solid #333; }
+  section.block h2 { font: 700 28px/1.1 var(--text); letter-spacing: -.02em; margin-bottom: 12px; }
+  .videos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .videos.m { grid-template-columns: repeat(2, minmax(0, 300px)); }
+  video { width: 100%; border-radius: 8px; background: #000; }
+  figcaption { font: 12px var(--mono); color: var(--fg-2-dark); margin-top: 6px; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th, td { text-align: left; vertical-align: top; padding: 12px 10px; border-bottom: 1px solid #333; }
+  th { font: 12px var(--mono); text-transform: uppercase; letter-spacing: .04em; color: var(--fg-2-dark); }
+  td:first-child { font-weight: 700; width: 18%; }
+  .note { color: var(--fg-2-dark); max-width: 80ch; margin-top: 12px; }
+  @media (max-width: 900px) { .duo, .videos { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body data-dev="1440">
+<div class="bar">
+  <h1>Escultura · finalistas</h1>
+  <button class="primary" id="tour" type="button">▶ Recorrido sincronizado</button>
+  <button id="replay" type="button">Repetir aparición</button>
+  <span class="seg" role="radiogroup" aria-label="Dispositivo">
+    <input type="radio" name="dev" id="dev-d" value="1440" checked><label for="dev-d">Escritorio 1440</label>
+    <input type="radio" name="dev" id="dev-m" value="390"><label for="dev-m">Móvil 390</label>
+  </span>
+  <span class="phase" id="phase" aria-live="polite">Listo: pasa el cursor sobre cada panel o lanza el recorrido</span>
+  <a href="../">← decisiones</a>
+</div>
+<main>
+  <div class="duo">
+    <div class="panel"><h2>1 · Isolíneas <a href="../hero/?d=1" target="_blank">tamaño real ↗</a></h2><div class="frame"><iframe title="Isolíneas en el hero" data-d="1"></iframe></div></div>
+    <div class="panel"><h2>3 · Trama <a href="../hero/?d=3" target="_blank">tamaño real ↗</a></h2><div class="frame"><iframe title="Trama en el hero" data-d="3"></iframe></div></div>
+  </div>
+  <p class="note" style="padding: 0 clamp(16px, 3vw, 40px)">Los dos paneles corren en vivo, con el hero aprobado (jerarquía A en NHG Text 75 Bold, header geo + wipe) y a su tamaño real de layout, escalados para caber. El recorrido envía a ambos el mismo cursor sintético (anillo rojo) y el mismo scroll en el mismo instante. Para juzgar la legibilidad y la textura a tamaño real, abre «tamaño real ↗». NHG solo se ve en un equipo con las fuentes instaladas.</p>
+
+  <section class="block">
+    <h2>Grabaciones del mismo recorrido</h2>
+    <p class="note" style="margin: 0 0 12px">Capturadas del navegador (screencast de Chrome por CDP, codificadas con el ffmpeg del sistema) con el mismo guion. Sirven como referencia estable; la grabación puede perder cuadros respecto al vivo.</p>
+    <p style="margin-bottom: 12px"><button id="play-d" type="button">▶ Reproducir ambas (escritorio)</button> <button id="play-m" type="button">▶ Reproducir ambas (móvil)</button></p>
+    <div class="videos" id="vd">
+      <figure><video src="../media/isolineas-1440.mp4" muted playsinline controls preload="metadata"></video><figcaption>1 · Isolíneas · 1440×900</figcaption></figure>
+      <figure><video src="../media/trama-1440.mp4" muted playsinline controls preload="metadata"></video><figcaption>3 · Trama · 1440×900</figcaption></figure>
+    </div>
+    <div class="videos m" id="vm" style="margin-top: 16px">
+      <figure><video src="../media/isolineas-390.mp4" muted playsinline controls preload="metadata"></video><figcaption>1 · Isolíneas · 390×844</figcaption></figure>
+      <figure><video src="../media/trama-390.mp4" muted playsinline controls preload="metadata"></video><figcaption>3 · Trama · 390×844</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>Qué observar · hechos medidos, sin veredicto</h2>
+    <table>
+      <thead><tr><th>Criterio</th><th>1 · Isolíneas (cream)</th><th>3 · Trama (violet)</th></tr></thead>
+      <tbody id="facts"></tbody>
+    </table>
+    <p class="note">Las cifras salen de <code>lab/f2-presentation/results.json</code> (variante con un SDF por barra y tope de DPR 1.5) y de <code>lab/f2-exploration/field/results.json</code>. GPU de esta máquina: AMD Radeon R9 M370X. No es una elección: la decisión es tuya.</p>
+  </section>
+</main>
+<script type="module">
+  import { run } from './tour.js';
+  const frames = [...document.querySelectorAll('iframe')];
+  const setDev = (w) => {
+    const h = w === 1440 ? 900 : 844;
+    document.body.dataset.dev = w;
+    for (const f of frames) { f.parentElement.style.setProperty('--w', w); f.parentElement.style.setProperty('--h', h); f.src = `../hero/?d=${f.dataset.d}&tour=1`; }
+    fit();
+  };
+  const fit = () => frames.forEach((f) => f.parentElement.style.setProperty('--s', f.parentElement.clientWidth / +f.parentElement.style.getPropertyValue('--w')));
+  new ResizeObserver(fit).observe(document.querySelector('.duo'));
+  document.querySelectorAll('[name=dev]').forEach((r) => r.addEventListener('change', () => setDev(+r.value)));
+  setDev(1440);
+  const phase = document.getElementById('phase');
+  let stop = null;
+  document.getElementById('tour').addEventListener('click', () => {
+    stop?.();
+    stop = run(frames.map((f) => f.contentWindow), (ph, i) => { phase.textContent = ph ? `${i + 1}/5 · ${ph.label}` : 'Recorrido terminado'; });
+  });
+  document.getElementById('replay').addEventListener('click', () => frames.forEach((f) => { f.contentWindow.scrollTo(0, 0); f.contentWindow.__replay?.(); }));
+  const both = (id) => { const vs = [...document.querySelectorAll(`#${id} video`)]; vs.forEach((v) => { v.currentTime = 0; }); Promise.all(vs.map((v) => v.play())).catch(() => {}); };
+  document.getElementById('play-d').addEventListener('click', () => both('vd'));
+  document.getElementById('play-m').addEventListener('click', () => both('vm'));
+  // Hechos: datos medidos (results.json de esta carpeta) + observaciones verificables, sin recomendación
+  const R = await fetch('../results.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  const g = (k) => R?.perf?.[k];
+  const fmt = (k) => { const m = g(k); return m ? `GPU ${m.gpuFrame_ms?.media ?? '—'} ms/frame (p95 ${m.gpuFrame_ms?.p95 ?? '—'}) · ${m.fps_medio} fps · escala ${m.escalaFinal}` : '(pendiente de medir)'; };
+  const rows = [
+    ['Movimiento continuo', 'Deriva lenta de las líneas (ruido fbm). Junto a la marca las líneas son regulares; lejos, orgánicas.', 'El «papel» (ruido) cambia muy despacio; la retícula de puntos permanece fija.'],
+    ['Cursor', 'Masa que curva las líneas alrededor del puntero (lente gravitatoria).', 'Lupa que amplía la trama; la marca no se amplía.'],
+    ['Scroll', 'Las isolíneas se propagan hacia fuera; las barras salen 1-2-3 por su eje y el campo las sigue.', 'La sombra se alarga; las barras salen 1-2-3 por su eje y la sombra las sigue.'],
+    ['Aparición / desaparición', 'Entrada 1-2-3, 900 ms ease-out-expo, escalonado 80 ms. Las líneas «descubren» cada barra al llegar.', 'Igual coreografía; la sombra aparece con cada barra.'],
+    ['Textura ↔ geometría', 'La primera isolínea rodea al grupo de barras con un margen constante: la geometría oficial se lee por contraste.', 'La marca es una mancha sólida ink sobre trama ink: se lee por la sombra a 45° y por el recorte limpio.'],
+    ['Legibilidad del H1', 'H1 ink sobre cream (16.53:1). Detrás del texto el campo baja al 20 %: líneas finas y claras.', 'H1 ink sobre violet (4.56:1, AA). Detrás del texto los puntos bajan al 20 % pero siguen siendo ink: más ruido bajo la etiqueta mono y el subtítulo.'],
+    ['Zonas de calma (detrás del texto)', 'Casi imperceptibles: las líneas se aclaran de forma gradual.', 'Se perciben como rectángulos más claros en la trama (visible en las grabaciones, detrás del subtítulo y los CTA).'],
+    ['Superficie', 'Cream: la recomendada por el doc 22 para el hero.', 'Violet: superficie BOLD; obliga a que la sección siguiente no sea violet.'],
+    ['Rendimiento · escritorio DPR 1.5', fmt('escritorio 1440×900 · D1'), fmt('escritorio 1440×900 · D3')],
+    ['Rendimiento · móvil emulado (CPU ×4)', fmt('móvil 390×844 · D1'), fmt('móvil 390×844 · D3')],
+  ];
+  document.getElementById('facts').innerHTML = rows.map((r) => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+</script>
+</body>
+</html>

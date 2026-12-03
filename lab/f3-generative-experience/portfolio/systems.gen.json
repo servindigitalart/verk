@@ -1,0 +1,456 @@
+{
+  "nota": "GENERADO por tools/build.mjs desde lab/f1/systems/data.mjs + portfolio/embed.json + portfolio/assets/logos.json. No editar.",
+  "systems": [
+    {
+      "id": "SIS-01",
+      "name": "Sonoro",
+      "state": "op",
+      "cap": [
+        "Sistemas distribuidos",
+        "IA en producción"
+      ],
+      "glosa": "Convertir contenido extenso en audio no es narrar un texto. Es construir un pipeline que no falle.",
+      "system": "Una plataforma que transforma documentos en audiolibros narrados con IA, de principio a fin.",
+      "layers": [
+        [
+          "Presentation",
+          "Astro, React Islands"
+        ],
+        [
+          "Logic",
+          "FastAPI"
+        ],
+        [
+          "Processing",
+          "Redis, async workers"
+        ],
+        [
+          "Storage",
+          "PostgreSQL, S3"
+        ],
+        [
+          "Infrastructure",
+          "Stripe billing"
+        ],
+        [
+          "AI",
+          "Google TTS"
+        ]
+      ],
+      "tech": "Astro, React, TypeScript, Python, FastAPI, PostgreSQL, Redis, S3-compatible storage, Google Cloud Text-to-Speech, Google Books API, Open Library API, Stripe",
+      "url": "https://sonoro-six.vercel.app/",
+      "logo": "/public/project-logos/sonoro/favicon.svg",
+      "stateLabel": "Operativo",
+      "embed": {
+        "embeddable": true,
+        "header": "sin X-Frame-Options ni CSP frame-ancestors"
+      },
+      "logoOpt": {
+        "src": "/public/project-logos/sonoro/favicon.svg",
+        "w": 640,
+        "h": 640,
+        "kind": "icon",
+        "plate": "#111110",
+        "source": "public/project-logos/sonoro/favicon.svg",
+        "originalKB": 0.4,
+        "servedKB": 0.4
+      }
+    },
+    {
+      "id": "SIS-02",
+      "name": "DocLink",
+      "state": "evo",
+      "cap": [
+        "Plataforma"
+      ],
+      "glosa": "Las clínicas tienen potencial de crecimiento digital que nadie identifica ni convierte en clientes.",
+      "system": "Un ecosistema que prospecta, califica y convierte clínicas en suscriptores, en una sola plataforma.",
+      "layers": [
+        [
+          "Presentation",
+          "Next.js, Astro"
+        ],
+        [
+          "Logic",
+          "FastAPI microservices"
+        ],
+        [
+          "Automation",
+          "automation engine"
+        ],
+        [
+          "Storage",
+          "PostgreSQL, Supabase"
+        ],
+        [
+          "Infrastructure",
+          "Railway, Clerk, Paddle"
+        ],
+        [
+          "AI",
+          "scoring & enrichment engines"
+        ]
+      ],
+      "tech": "Python, FastAPI, Next.js, React, Clerk, Astro, Railway, Redis, PostgreSQL, Supabase, Paddle, Resend",
+      "url": null,
+      "urlNote": "URL pública pendiente ⏳ (la actual es un preview que expone un usuario)",
+      "logo": "/public/project-logos/doclink/doclink-logo-dark.png",
+      "stateLabel": "En Evolución",
+      "embed": null,
+      "logoOpt": {
+        "src": "/public/project-logos/doclink/doclink-logo-dark.png",
+        "w": 640,
+        "h": 213,
+        "kind": "wordmark",
+        "plate": "#F0EEE9",
+        "source": "public/project-logos/doclink/doclink-logo-dark.png",
+        "originalKB": 20,
+        "servedKB": 20
+      }
+    },
+    {
+      "id": "SIS-03",
+      "name": "PRISMA",
+      "state": "evo",
+      "cap": [
+        "Arquitectura de conocimiento"
+      ],
+      "glosa": "El cine siempre se organiza por género, director o país. Nunca por cómo se siente.",
+      "system": "Una plataforma que explora cine a través de una taxonomía visual propia: color, ritmo, abstracción.",
+      "layers": [
+        [
+          "Presentation",
+          "Astro, SSR"
+        ],
+        [
+          "Data",
+          "Supabase auth & APIs"
+        ],
+        [
+          "Enrichment",
+          "Python pipeline + AI scoring"
+        ],
+        [
+          "Storage",
+          "PostgreSQL"
+        ]
+      ],
+      "tech": "Astro, TypeScript, Supabase, PostgreSQL, Python, TMDB API, Vercel",
+      "url": "https://prisma-site-eight.vercel.app/",
+      "logo": "/public/project-logos/prisma/logo.png",
+      "stateLabel": "En Evolución",
+      "embed": {
+        "embeddable": false,
+        "header": "X-Frame-Options: DENY"
+      },
+      "logoOpt": {
+        "src": "../portfolio/assets/sis-03.webp",
+        "w": 640,
+        "h": 640,
+        "kind": "cover",
+        "plate": "#000000",
+        "source": "public/project-logos/prisma/logo.png",
+        "originalKB": 31.1,
+        "servedKB": 6.6
+      }
+    },
+    {
+      "id": "SIS-04",
+      "name": "UX Analyzer",
+      "state": "inv",
+      "cap": [
+        "Arquitectura de conocimiento"
+      ],
+      "glosa": "Diseñar por inspiración es subjetivo. Antes de construir, hay que entender cómo funcionan los sitios premium.",
+      "system": "Una herramienta interna que analiza sitios existentes y convierte lo observado en datos estructurados.",
+      "layers": [
+        [
+          "Automation",
+          "Playwright"
+        ],
+        [
+          "Analysis",
+          "Gemini visual analysis"
+        ],
+        [
+          "Output",
+          "JSON, Markdown, screenshots"
+        ]
+      ],
+      "tech": "Python, FastAPI, Playwright, Gemini",
+      "url": null,
+      "urlNote": "Herramienta interna: sin URL pública",
+      "logo": null,
+      "stateLabel": "Investigación",
+      "embed": null,
+      "logoOpt": null
+    },
+    {
+      "id": "SIS-05",
+      "name": "CleanSolarAus",
+      "state": "op",
+      "cap": [
+        "IA en producción"
+      ],
+      "glosa": "Publicar suficiente contenido para ganar autoridad en un tema no es sostenible a mano.",
+      "system": "Una operación de contenido programático que investiga, escribe, revisa y publica sola, todos los días.",
+      "layers": [
+        [
+          "Research",
+          "Python agents, Search Console"
+        ],
+        [
+          "Writing",
+          "Claude Sonnet 4.5"
+        ],
+        [
+          "Deployment",
+          "GitHub Actions → Cloudflare Pages"
+        ]
+      ],
+      "tech": "Astro, Cloudflare Pages, Supabase, PostgreSQL, Python 3.11, Anthropic Claude Sonnet 4.5, GitHub Actions, Google Search Console",
+      "url": "https://cleansolaraus.com/",
+      "logo": "/public/project-logos/cleansolaraus/favicon.svg",
+      "stateLabel": "Operativo",
+      "embed": {
+        "embeddable": false,
+        "header": "X-Frame-Options: SAMEORIGIN"
+      },
+      "logoOpt": {
+        "src": "/public/project-logos/cleansolaraus/favicon.svg",
+        "w": 640,
+        "h": 640,
+        "kind": "icon",
+        "plate": "#1a6b3a",
+        "source": "public/project-logos/cleansolaraus/favicon.svg",
+        "originalKB": 1.4,
+        "servedKB": 1.4,
+        "preview": {
+          "src": "../portfolio/assets/sis-05-preview.webp",
+          "w": 1200,
+          "h": 630,
+          "label": "Tarjeta Open Graph del sitio (recurso del proyecto)",
+          "kb": 26.4
+        }
+      }
+    },
+    {
+      "id": "SIS-06",
+      "name": "Riot",
+      "state": "evo",
+      "cap": [
+        "Producto a largo plazo"
+      ],
+      "glosa": "Las apps de eventos tratan cada evento como un anuncio, no como algo a lo que alguien te invita.",
+      "system": "Una plataforma social para descubrir y organizar eventos reales, construida alrededor de comunidades.",
+      "layers": [
+        [
+          "Presentation",
+          "Flutter, feature-first"
+        ],
+        [
+          "Realtime",
+          "Firestore, Cloud Functions"
+        ],
+        [
+          "Access Control",
+          "Firebase Auth, Rules, QR check-in"
+        ]
+      ],
+      "tech": "Flutter, Dart, Firebase (Firestore, Cloud Functions, Authentication, Cloud Messaging), Realtime Database",
+      "url": null,
+      "logo": "/public/project-logos/riot/riot-logo.png",
+      "stateLabel": "En Evolución",
+      "embed": null,
+      "logoOpt": {
+        "src": "../portfolio/assets/sis-06.webp",
+        "w": 640,
+        "h": 640,
+        "kind": "cover",
+        "plate": "#00060b",
+        "source": "public/project-logos/riot/riot-logo.png",
+        "originalKB": 405.9,
+        "servedKB": 11.8
+      }
+    },
+    {
+      "id": "SIS-07",
+      "name": "Bufón",
+      "state": "evo",
+      "cap": [
+        "Producto a largo plazo"
+      ],
+      "glosa": "Un juego de fiesta no sobrevive por sus funciones. Sobrevive por cómo se siente jugarlo.",
+      "system": "Un juego social multijugador diseñado alrededor del ritmo emocional de una sesión en vivo.",
+      "layers": [
+        [
+          "Presentation",
+          "Flutter, Riverpod"
+        ],
+        [
+          "Realtime",
+          "Firestore: rooms, rounds, voting"
+        ],
+        [
+          "Experience",
+          "audio, haptics, timed reveal"
+        ]
+      ],
+      "tech": "Flutter, Dart, Riverpod, Firebase (Firestore, Anonymous Authentication)",
+      "url": null,
+      "logo": "/public/project-logos/bufon/BUFON-LOGO.png",
+      "stateLabel": "En Evolución",
+      "embed": null,
+      "logoOpt": {
+        "src": "../portfolio/assets/sis-07.webp",
+        "w": 640,
+        "h": 388,
+        "kind": "cover",
+        "plate": "#f8e867",
+        "source": "public/project-logos/bufon/BUFON-LOGO.png",
+        "originalKB": 985.5,
+        "servedKB": 10.3
+      }
+    },
+    {
+      "id": "SIS-08",
+      "name": "Los Fibos",
+      "state": "op",
+      "statePending": true,
+      "cap": [
+        "Plataforma"
+      ],
+      "pending": true,
+      "title": "Una tienda propia. Un sistema completo de comercio.",
+      "glosa": "Una banda necesita vender su mercancía con un sistema propio, no con un enlace a una plataforma ajena.",
+      "system": "Una plataforma de ecommerce desarrollada a medida para una banda independiente. Desde el catálogo y el inventario hasta los pagos, pedidos y administración, cada componente forma parte de una infraestructura propia.",
+      "layers": [
+        [
+          "Frontend",
+          "Astro 5, React, TypeScript"
+        ],
+        [
+          "Backend",
+          "Astro API Routes, Netlify SSR"
+        ],
+        [
+          "Payments",
+          "Stripe Checkout, signed webhooks"
+        ],
+        [
+          "Inventory",
+          "SELECT … FOR UPDATE, reservations"
+        ],
+        [
+          "Persistence",
+          "Neon PostgreSQL, Drizzle ORM"
+        ],
+        [
+          "Admin",
+          "/admin, HttpOnly cookie"
+        ]
+      ],
+      "tech": "Astro 5, React, TypeScript, Neon PostgreSQL, Drizzle ORM, Stripe, Resend, Netlify, GitHub",
+      "url": "https://losfibos.com/",
+      "urlNote": "URL a verificar antes del deploy ⏳",
+      "logo": "/public/project-logos/fibos/isonegro.png",
+      "stateLabel": "Operativo",
+      "embed": {
+        "embeddable": true,
+        "header": "sin X-Frame-Options ni CSP frame-ancestors",
+        "hold": "Contenido pendiente de aprobación: no se embebe ni se captura"
+      },
+      "logoOpt": {
+        "src": "../portfolio/assets/sis-08.webp",
+        "w": 622,
+        "h": 640,
+        "kind": "icon",
+        "plate": "#F0EEE9",
+        "source": "public/project-logos/fibos/isonegro.png",
+        "originalKB": 11.9,
+        "servedKB": 11.7
+      }
+    },
+    {
+      "id": "SIS-09",
+      "name": "Bloom Undies",
+      "state": "dev",
+      "cap": [
+        "Producto a largo plazo"
+      ],
+      "glosa": "Las apps de salud femenina suelen optimizar el engagement, en una categoría que necesita privacidad.",
+      "system": "Una app de seguimiento de ciclo y salud hormonal, local y privada por diseño.",
+      "layers": [
+        [
+          "Presentation",
+          "Flutter, Clean Architecture"
+        ],
+        [
+          "Storage",
+          "Hive, local, encrypted"
+        ],
+        [
+          "Roadmap",
+          "Firebase + Gemini moderation, planned"
+        ]
+      ],
+      "tech": "Flutter, Dart, Riverpod, Hive, Firebase (planificado), Gemini (planificado)",
+      "url": null,
+      "logo": "/public/project-logos/bloom%20undies/bloom%20undies%20logo%20simplificado%20con%20coral.png",
+      "stateLabel": "Desarrollo Activo",
+      "embed": null,
+      "logoOpt": {
+        "src": "../portfolio/assets/sis-09.webp",
+        "w": 640,
+        "h": 310,
+        "kind": "cover",
+        "plate": "#fff2e1",
+        "source": "public/project-logos/bloom undies/bloom undies logo simplificado con coral.png",
+        "originalKB": 52.1,
+        "servedKB": 12.4
+      }
+    },
+    {
+      "id": "SIS-10",
+      "name": "WATERLÜ",
+      "state": "op",
+      "cap": [
+        "Ejecución real"
+      ],
+      "glosa": "Convencer a restaurantes de adoptar un sistema de filtración exige marca y conversión, para un negocio real.",
+      "system": "Un sitio de adquisición B2B con identidad de marca completa, refinado en varias iteraciones.",
+      "layers": [
+        [
+          "Presentation",
+          "Astro, Tailwind, GSAP"
+        ],
+        [
+          "Interaction",
+          "Netlify Forms, scroll storytelling"
+        ],
+        [
+          "Infrastructure",
+          "Netlify, GitHub CI/CD"
+        ]
+      ],
+      "tech": "Astro 4, Tailwind CSS, GSAP, Netlify Forms, Netlify, GitHub",
+      "url": "https://waterlu.com.mx/",
+      "logo": "/public/project-logos/waterlu/waterlu-logo-negro-rectangulo.png",
+      "stateLabel": "Operativo",
+      "embed": {
+        "embeddable": false,
+        "header": "X-Frame-Options: DENY"
+      },
+      "logoOpt": {
+        "src": "../portfolio/assets/sis-10.webp",
+        "w": 640,
+        "h": 312,
+        "kind": "wordmark",
+        "plate": "#F0EEE9",
+        "source": "public/project-logos/waterlu/waterlu-logo-naranja-transparente.png",
+        "originalKB": 38.7,
+        "servedKB": 22.7
+      }
+    }
+  ]
+}

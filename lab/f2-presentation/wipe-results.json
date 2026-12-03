@@ -1,0 +1,142 @@
+{
+  "fecha": "2026-11-04T23:33:10.733Z",
+  "metodo": "Recorrido completo abajo y arriba dentro de la página (scrollBy por frame: lento 6 px, rápido 140 px). JS del header = tiempo dentro de sus listeners de scroll. Estilo + layout = (RecalcStyleDuration + LayoutDuration) de CDP / frames. Frame lento = intervalo de rAF > 20 ms. Chrome, este Mac (AMD R9 M370X).",
+  "resultados": {
+    "escritorio 1440 · lento · wipe": {
+      "frames": 1823,
+      "framesLentos": 1,
+      "headerScroll_ms": {
+        "n": 1824,
+        "media": 0.06,
+        "p95": 0.1,
+        "max": 0.3
+      },
+      "estiloLayoutPorFrame_ms": 0.032,
+      "scriptTotal_ms": 264.5,
+      "tareasLargas": []
+    },
+    "escritorio 1440 · lento · fade": {
+      "frames": 1823,
+      "framesLentos": 0,
+      "headerScroll_ms": {
+        "n": 1824,
+        "media": 0.063,
+        "p95": 0.1,
+        "max": 0.9
+      },
+      "estiloLayoutPorFrame_ms": 0.018,
+      "scriptTotal_ms": 254.4,
+      "tareasLargas": []
+    },
+    "escritorio 1440 · lento · base sin detección": {
+      "frames": 1823,
+      "framesLentos": 0,
+      "headerScroll_ms": null,
+      "estiloLayoutPorFrame_ms": 0,
+      "scriptTotal_ms": 172.3,
+      "tareasLargas": []
+    },
+    "escritorio 1440 · rápido · wipe": {
+      "frames": 79,
+      "framesLentos": 0,
+      "headerScroll_ms": {
+        "n": 79,
+        "media": 0.153,
+        "p95": 0.3,
+        "max": 0.3
+      },
+      "estiloLayoutPorFrame_ms": 0.241,
+      "scriptTotal_ms": 14,
+      "tareasLargas": []
+    },
+    "escritorio 1440 · rápido · fade": {
+      "frames": 79,
+      "framesLentos": 0,
+      "headerScroll_ms": {
+        "n": 79,
+        "media": 0.399,
+        "p95": 0.9,
+        "max": 0.9
+      },
+      "estiloLayoutPorFrame_ms": 0.394,
+      "scriptTotal_ms": 13,
+      "tareasLargas": []
+    },
+    "escritorio 1440 · rápido · base sin detección": {
+      "frames": 79,
+      "framesLentos": 0,
+      "headerScroll_ms": null,
+      "estiloLayoutPorFrame_ms": 0,
+      "scriptTotal_ms": 7.5,
+      "tareasLargas": []
+    },
+    "móvil 390 · CPU ×4 · lento · wipe": {
+      "frames": 1787,
+      "framesLentos": 0,
+      "headerScroll_ms": {
+        "n": 1788,
+        "media": 0.115,
+        "p95": 0.5,
+        "max": 1
+      },
+      "estiloLayoutPorFrame_ms": 0.06,
+      "scriptTotal_ms": 574.1,
+      "tareasLargas": []
+    },
+    "móvil 390 · CPU ×4 · lento · fade": {
+      "frames": 1787,
+      "framesLentos": 1,
+      "headerScroll_ms": {
+        "n": 1788,
+        "media": 0.112,
+        "p95": 0.4,
+        "max": 2.8
+      },
+      "estiloLayoutPorFrame_ms": 0.03,
+      "scriptTotal_ms": 549.4,
+      "tareasLargas": []
+    },
+    "móvil 390 · CPU ×4 · lento · base sin detección": {
+      "frames": 1787,
+      "framesLentos": 0,
+      "headerScroll_ms": null,
+      "estiloLayoutPorFrame_ms": 0,
+      "scriptTotal_ms": 272.2,
+      "tareasLargas": []
+    },
+    "móvil 390 · CPU ×4 · rápido · wipe": {
+      "frames": 77,
+      "framesLentos": 0,
+      "headerScroll_ms": {
+        "n": 77,
+        "media": 0.194,
+        "p95": 0.7,
+        "max": 0.9
+      },
+      "estiloLayoutPorFrame_ms": 0.19,
+      "scriptTotal_ms": 27.1,
+      "tareasLargas": []
+    },
+    "móvil 390 · CPU ×4 · rápido · fade": {
+      "frames": 77,
+      "framesLentos": 0,
+      "headerScroll_ms": {
+        "n": 77,
+        "media": 0.743,
+        "p95": 2.1,
+        "max": 2.4
+      },
+      "estiloLayoutPorFrame_ms": 0.702,
+      "scriptTotal_ms": 32.5,
+      "tareasLargas": []
+    },
+    "móvil 390 · CPU ×4 · rápido · base sin detección": {
+      "frames": 77,
+      "framesLentos": 0,
+      "headerScroll_ms": null,
+      "estiloLayoutPorFrame_ms": 0,
+      "scriptTotal_ms": 12.2,
+      "tareasLargas": []
+    }
+  }
+}

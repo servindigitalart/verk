@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es" data-d="1" data-layers="both">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>F2 · Campo generativo</title>
+<script>{const q=new URLSearchParams(location.search),d=q.get('d'),l=q.get('layers'),r=document.documentElement;if(/^[123]$/.test(d))r.dataset.d=d;if(/^(mark|field|both)$/.test(l))r.dataset.layers=l;r.classList.add('js')}</script>
+<link rel="stylesheet" href="../shared/base.css">
+<style>
+  .stage { position: relative; height: 100svh; min-height: 560px; overflow: hidden; isolation: isolate; }
+  [data-d="1"] .stage { background: var(--cream); color: var(--violet); }
+  [data-d="2"] .stage { background: var(--ink); color: var(--violet); }
+  [data-d="3"] .stage { background: var(--violet); color: var(--ink); }
+  /* Los absolutos de un grid toman su área de grid como bloque contenedor: se fuerzan a la fila y columnas completas */
+  .stage > * { grid-column: full; grid-row: 1; }
+  .field-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
+  /* Capa 1 · marca oficial: SVG intacto, siempre encima del campo */
+  .mark { position: absolute; z-index: 1; height: 64%; width: auto; aspect-ratio: 567 / 739; right: 14%; top: 18%; }
+  @media (max-width: 767px) { .mark { height: 40%; right: 50%; translate: 50% 0; top: 30%; } }
+  .cap { position: absolute; z-index: 2; left: clamp(16px, 4vw, 64px); top: clamp(20px, 4vw, 48px); max-width: 30ch; }
+  [data-d="1"] .cap { color: var(--fg-2-light); } [data-d="2"] .cap { color: var(--fg-2-dark); } [data-d="3"] .cap { color: var(--ink); }
+  .cap b { display: block; font: 700 clamp(28px, 3.4vw, 48px)/1 var(--text); letter-spacing: -.03em; text-transform: none; margin-top: 8px; }
+  [data-d="1"] .cap b { color: var(--ink); } [data-d="2"] .cap b { color: var(--cream); }
+  .field-pause { position: absolute; z-index: 2; right: clamp(16px, 4vw, 64px); bottom: clamp(16px, 3vw, 32px); min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid currentColor; background: transparent; cursor: pointer; }
+  [data-d="1"] .field-pause { color: var(--ink); } [data-d="2"] .field-pause { color: var(--cream); } [data-d="3"] .field-pause { color: var(--ink); }
+  /* Separación de capas (?layers=mark|field) */
+  [data-layers="mark"] .field-canvas { visibility: hidden; }
+  [data-layers="field"] .mark { fill: none; }
+  [data-layers="field"] .mark path { fill: none; stroke: #ff2d55; stroke-width: 2; stroke-dasharray: 6 6; vector-effect: non-scaling-stroke; }
+  [data-only] { display: none; }
+  [data-d="1"] [data-only="1"], [data-d="2"] [data-only="2"], [data-d="3"] [data-only="3"] { display: revert; }
+  .about { padding-block: clamp(64px, 10vw, 140px); min-height: 110svh; align-content: start; row-gap: 20px; }
+  .about h2 { font: 700 clamp(32px, 4vw, 56px)/1 var(--text); letter-spacing: -.03em; }
+  .about dl { display: grid; gap: 14px; max-width: 70ch; margin: 0; }
+  .about dt { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--fg-2-light); }
+  .about dd { margin: 0; }
+  @media (min-width: 1024px) { .about > * { grid-column: content-start / span 8; } }
+</style>
+</head>
+<body>
+<main class="page-grid">
+  <section class="stage full" data-field aria-label="Campo generativo">
+    <svg class="mark" viewBox="0 0 567 739" fill="currentColor" aria-hidden="true"><path class="bar-1" d="M298.9 6.1C291.9 7.1 284.4 10.1 277.7 14.4C274.8 16.2 256.3 34.1 236.5 54.1C216.7 74.2 158.8 132.6 107.9 184C21.7 271.1 15.1 278 12.1 284.3C6.2 296.7 6 298.7 6 361.5C6 424.2 6.1 425.1 12.1 435.7C24.5 457.4 51.9 465 75.6 453.4C82.2 450.1 87.2 445.4 159.1 373.2C271.6 260.4 339.6 191.9 341.9 188.9C346.1 183.5 351.1 172.1 352.5 164.6C353.7 158.3 354 146.3 354 102.5C354 66.6 353.6 46.3 352.9 42.8C349.1 24.4 334.8 10.5 315.8 6.6C307.4 4.9 307.1 4.9 298.9 6.1Z"/>
+  <path class="bar-2" d="M516.5 131.3C512.6 132.6 508.3 134.4 506.9 135.4C505.4 136.3 477.1 164.6 443.9 198.3C410.7 232 368 275.2 349 294.5C330 313.7 313.6 330.6 312.7 332C311.6 333.6 311 336.4 311 340.2C311 345.2 311.4 346.4 314.1 349.5C315.9 351.6 318.7 353.4 321.1 354C323.7 354.7 347.8 355 393.8 354.8C470.3 354.4 467.1 354.7 479.1 347.4C487 342.7 551.9 276.2 555.3 269.3C561.5 257.2 561.5 257 561.5 203.5C561.5 154.7 561.5 154.5 559.2 148.8C552.8 133 534.3 125.4 516.5 131.3Z"/>
+  <path class="bar-3" d="M268.9 475.4C257 478.7 254.1 481.2 214.3 521.8C95.4 643 60.7 678.8 58.5 682.6C52.6 692.7 51.5 707.4 56 717.8C59 724.7 66.4 731.5 73.3 733.5C80.9 735.7 203.4 735.7 213 733.4C221.1 731.5 233 724.8 237.8 719.5C239.7 717.3 262.8 693.7 289 667C315.2 640.3 346.3 608.7 358.1 596.7C386.8 567.4 392.5 558 393.7 537.9C395.4 510 377.9 484.5 351.5 476.5C343.5 474 342.9 474 308.4 474.1C283.6 474.2 272.2 474.5 268.9 475.4Z"/></svg>
+    <p class="cap label">
+      <span data-only="1">fig. 01 — campo de potencial</span><span data-only="2">fig. 02 — flujo</span><span data-only="3">fig. 03 — impresión</span>
+      <b><span data-only="1">Isolíneas</span><span data-only="2">Corriente</span><span data-only="3">Trama</span></b>
+    </p>
+    <button class="field-pause label" type="button" aria-pressed="false">Pausar</button>
+  </section>
+  <section class="about" data-surface="cream" aria-label="Notas de la dirección">
+    <p class="label muted">Desplaza para ver la respuesta al scroll ↓</p>
+    <div data-only="1">
+      <h2>Isolíneas</h2>
+      <dl>
+        <dt>Idea</dt><dd>La marca es la fuente de un campo de potencial. Sus isolíneas se dibujan como un grabado: precisas y regulares junto a la marca, orgánicas lejos de ella. Es la tensión entre precisión de ingeniería y oficio (doc 21 §2).</dd>
+        <dt>Profundidad</dt><dd>Relieve sin 3D: el grosor de cada trazo sigue la pendiente del campo iluminada a 45°, como en el grabado en talla dulce. Cada quinta línea es una curva maestra en violet.</dd>
+        <dt>Interacción</dt><dd>El cursor es una masa que curva las líneas (una lente gravitatoria). El scroll propaga las líneas hacia fuera, sin duración. En reposo derivan con lentitud.</dd>
+        <dt>Técnica</dt><dd>Un shader de fragmento a pantalla completa en WebGL2: SDF de la marca, ruido fbm con domain warping y antialias analítico con <code>fwidth</code>.</dd>
+      </dl>
+    </div>
+    <div data-only="2">
+      <h2>Corriente</h2>
+      <dl>
+        <dt>Idea</dt><dd>La infraestructura como flujo. Miles de micro-barras redondeadas a 45° (eco de la geometría, no la marca) corren por carriles paralelos al eje de las barras. La marca es un obstáculo: la corriente se abre y acelera a su alrededor.</dd>
+        <dt>Profundidad</dt><dd>Tres planos de partículas con tamaño, brillo y velocidad distintos dan paralaje sin mover la cámara ni la marca en Z.</dd>
+        <dt>Interacción</dt><dd>El cursor desvía y arrastra la corriente según su velocidad. El scroll la acelera de forma momentánea.</dd>
+        <dt>Técnica</dt><dd>WebGL2 sin estado: la posición de cada partícula se calcula en el vertex shader a partir de su índice y del tiempo, y lee el SDF de la marca para desviarse. No hay buffers de simulación.</dd>
+      </dl>
+    </div>
+    <div data-only="3">
+      <h2>Trama</h2>
+      <dl>
+        <dt>Idea</dt><dd>Impresión. Un semitono rotado a 45°, el ángulo clásico de la tinta negra y también el eje de la marca. Es la dirección más editorial: papel, tinta, retícula.</dd>
+        <dt>Profundidad</dt><dd>La marca, apoyada sobre el papel, proyecta una sombra larga por su propio eje. La sombra se calcula sobre su SDF (híbrido 2D/3D) y se imprime en semitono.</dd>
+        <dt>Interacción</dt><dd>El cursor es la lupa del impresor y amplía la trama. Al hacer scroll la sombra se alarga, como si la marca se levantara del papel.</dd>
+        <dt>Técnica</dt><dd>Un shader de fragmento: retícula de semitono rotada, sombra suave por marcha sobre el SDF (32 pasos como máximo) y ruido fbm como textura de papel.</dd>
+      </dl>
+    </div>
+    <dl>
+      <dt>Capas</dt><dd><b>1 · Marca oficial:</b> SVG intacto de <code>lab/brand/isotipo.svg</code>, encima de todo. No rota, no se deforma, no se redibuja. <b>2 · Campo experimental:</b> el canvas. Solo «sabe» dónde está la marca por su SDF. Compruébalo con <a href="?layers=field">solo campo</a> (la marca se muestra como contorno discontinuo) y <a href="?layers=mark">solo marca</a>.</dd>
+    </dl>
+  </section>
+</main>
+<footer class="lab-notes">
+  <p><b>F2 · campo</b> · dirección: <a href="?d=1">1 Isolíneas</a> · <a href="?d=2">2 Corriente</a> · <a href="?d=3">3 Trama</a> · capas: <a href="?layers=both">ambas</a> · <a href="?layers=field">solo campo</a> · <a href="?layers=mark">solo marca</a> · en contexto: <a href="../hero/">hero</a></p>
+  <p>Pausa visible (WCAG 2.2.2) · rAF solo con el campo visible y la pestaña activa · reduced-motion: un frame fijo · Save-Data o sin WebGL2: solo la marca.</p>
+</footer>
+<script type="module">
+  const q = new URLSearchParams(location.search), keep = (a) => { const u = new URL(a.href, location.href); for (const [k, v] of q) if (!u.searchParams.has(k)) u.searchParams.set(k, v); a.href = u.search; };
+  document.querySelectorAll('.lab-notes a[href^="?"], .about a[href^="?"]').forEach(keep);
+  document.querySelector('[data-field]').dataset.field = document.documentElement.dataset.d;
+  import('./dist/field.js'); import('../shared/fonts.js');
+</script>
+</body>
+</html>
